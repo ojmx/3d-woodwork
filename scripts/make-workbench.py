@@ -14,6 +14,8 @@ assert LEG == 803
 SB = 880           # saw / flat-bench boundary: widened from 800 so the saw fits between the legs
 TOP_D = 1018       # top depth: 1000 frame + 18 back panel, so the top covers the panel edge
 PC = 2050          # router plate centre (was 'about 2100'), set so trimmers sit between dog-hole columns
+PLATE_T = 8         # router insert plate thickness (assumed – measure yours)
+VICE_JAW_T = 25     # depth of the front-rail notch for the vice's fixed jaw (assumed)
 DOG_X0 = 1086      # first dog-hole column; grid clears every rail under the top
 
 parts, steps = [], []
@@ -48,7 +50,8 @@ for x,lab in [(38,"left end"),(SB,f"{SB} mm"),(1692,"1800 mm"),(2273,"right end"
     legs.append(part(f"LEG-F{x}", f"Leg – front, {lab}", "C07", "upright-x", [x,38,RAIL_Z]))
     legs.append(part(f"LEG-B{x}", f"Leg – back, {lab}", "C07", "upright-x", [x,924,RAIL_Z]))
 toprails = [part("TR-B","Top long rail – back","C08","edge-x",[0,962,TR_Z]),
-            part("TR-F",f"Front top rail ({SB}–2400 only)","C09","edge-x",[SB,0,TR_Z])]
+            part("TR-F",f"Front top rail ({SB}–2400 only)","C09","edge-x",[SB,0,TR_Z],
+                 cutouts=[{"from":[150,0],"size":[180,89],"depth":VICE_JAW_T,"side":"bottom","note":"notch in the front face for the vice's fixed jaw – depth and width to suit your vice"}])]
 for x,lab in [(SB+89,f"{SB} mm (bench side of the legs, clear of the saw)"),(1321,"1340 mm (mid flat bench)"),(1781,"1800 mm"),(2362,"right end")]:
     toprails.append(part(f"TX-{lab.split()[0]}", f"Top cross rail – {lab}", "C10", "edge-y", [x,38,TR_Z]))
 trimmers = [part("TRIM-1","Router trimmer – left","C10","edge-y",[1883,38,TR_Z]),
@@ -70,10 +73,12 @@ dogs = [
 lower = part("TOP-L","Top – lower layer","C01","flat-x",[0,0,LEG_TOP],
   cutouts=[saw_open, {"from":[PC-100,200],"size":[200,200],"note":"router body opening (lower layer only)"}]+dogs)
 upper = part("TOP-U","Top – upper layer (replaceable)","C01","flat-x",[0,0,LEG_TOP+18],
-  cutouts=[saw_open, {"from":[PC-139,193.5],"size":[278,213],"note":"router plate opening, inside the 11 mm lip (the plate rebate isn't drawn)"}]+dogs)
+  cutouts=[saw_open, {"from":[PC-139,193.5],"size":[278,213],"note":"router plate opening, inside the 11 mm lip"},
+  {"from":[PC-150,182.5],"size":[300,235],"depth":PLATE_T,"note":"router plate rebate – depth = your plate's thickness"},
+  {"from":[900,35],"size":[1450,30],"depth":12.5,"note":"T-track groove – track depth + 0.5 mm"}]+dogs)
 
 # Stage 4
-track = hw("TTRACK","T-track (front edge)","hw","flat-x",[900,35,H-11.7],1450,30,12,notes="Sits in a routed groove 50 mm in from the front edge; the groove isn't drawn.")
+track = hw("TTRACK","T-track (front edge)","hw","flat-x",[900,35,H-12.5],1450,30,12,notes="Sits in a routed groove 50 mm in from the front edge, about 0.5 mm below the surface.")
 
 # Stage 5 - saw
 cleat_z = H - SAW["height"] - 18 - 89   # cleat top = 975-330-18 = 627
@@ -84,7 +89,7 @@ saw = hw("SAW","Table saw (Evolution R255TBL+) – approx. size","tool","flat-x"
          notes="Drawn as a block using the guide's expected sizes. Turned so its switch and wheels face the left end.")
 
 # Stage 6 - router
-plate = hw("PLATE","Router insert plate","hw","flat-x",[PC-150,182.5,H-7.7],300,235,8)
+plate = hw("PLATE","Router insert plate","hw","flat-x",[PC-150,182.5,H-PLATE_T],300,235,PLATE_T,notes="Thickness assumed 8 mm – the rebate depth must match your plate.")
 router = hw("ROUTER","Router (Bosch POF 1400 ACE) – approx. size","tool","flat-x",[PC-75,225,H-8-260],150,150,260)
 nvr = hw("NVR","NVR paddle switch","hw","edge-x",[PC-50,-60,860],100,80,60)
 fence = [part("FEN-B","Router fence – base","C15","flat-x",[PC-300,335,H],cutouts=[{"from":[265,0],"size":[70,40],"note":"bit notch"}]),
@@ -92,7 +97,7 @@ fence = [part("FEN-B","Router fence – base","C15","flat-x",[PC-300,335,H],cuto
 
 # Stage 7 - vice
 vice = hw("VICE","7in quick-release vice – approx. size","hw","flat-x",[SB+150,0,LEG_TOP-30-99],180,330,99,
-          notes="Fixed jaw sits in a notch in the front top rail (notch not drawn).")
+          notes="Fixed jaw sits in a notch in the front top rail.")
 jaw = [part("JAW-1","Vice outer jaw – front layer","C12","edge-x",[SB+150+90-225,-76,H-89]),
        part("JAW-2","Vice outer jaw – back layer","C12","edge-x",[SB+150+90-225,-38,H-89])]
 

@@ -80,7 +80,7 @@ The viewer warns you if the quantity doesn't match the number of parts using tha
 | `notes` | *Optional* |
 
 ### Cut-outs
-Cut-outs go right through the part's thickness. They are measured on the part's face: **a** along its length and **b** along its width, from the end and edge nearest the origin (left / front / bottom).
+By default a cut-out goes right through the part's thickness. Add `depth` to cut only part-way in (see below). They are measured on the part's face: **a** along its length and **b** along its width, from the end and edge nearest the origin (left / front / bottom).
 
 ```json
 "cutouts": [
@@ -93,7 +93,14 @@ Cut-outs go right through the part's thickness. They are measured on the part's 
 - A rectangle can run off an edge. That makes a notch or an opening.
 - A circle must sit fully inside the part.
 - `repeat` makes a grid: `count` is [along the length, along the width], and `spacing` is the gap between centres in mm.
-- Rebates and grooves (part-depth cuts) can't be drawn yet. Describe them in `notes`.
+- **Part-depth cuts** (rebates, grooves, housings, notches into a face): add `"depth"` in mm. It's measured from the face furthest from the origin (top, back or right) unless you add `"side": "bottom"`, which measures from the face nearest the origin (bottom, front or left). Which face that is depends on the part's orientation: it's the face across its thickness.
+
+```json
+{ "from": [900, 35], "size": [1450, 30], "depth": 12.5, "note": "T-track groove" },
+{ "from": [150, 0], "size": [180, 89], "depth": 25, "side": "bottom", "note": "notch in the front face for the vice jaw" }
+```
+
+- A part-depth cut can sit inside a through cut. For example, a router-plate rebate can surround a smaller opening, which leaves a lip for the plate to rest on.
 
 ### `fixings`
 `id`, `type` (e.g. `"Countersunk wood screw"`), `size` (e.g. `"4.0 × 30 mm"`), `quantity` (total for the project), `joins` (list of part ids), `notes`.

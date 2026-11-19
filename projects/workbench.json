@@ -679,6 +679,21 @@
     880,
     0,
     875
+   ],
+   "cutouts": [
+    {
+     "from": [
+      150,
+      0
+     ],
+     "size": [
+      180,
+      89
+     ],
+     "depth": 25,
+     "side": "bottom",
+     "note": "notch in the front face for the vice's fixed jaw – depth and width to suit your vice"
+    }
    ]
   },
   {
@@ -945,7 +960,31 @@
       278,
       213
      ],
-     "note": "router plate opening, inside the 11 mm lip (the plate rebate isn't drawn)"
+     "note": "router plate opening, inside the 11 mm lip"
+    },
+    {
+     "from": [
+      1900,
+      182.5
+     ],
+     "size": [
+      300,
+      235
+     ],
+     "depth": 8,
+     "note": "router plate rebate – depth = your plate's thickness"
+    },
+    {
+     "from": [
+      900,
+      35
+     ],
+     "size": [
+      1450,
+      30
+     ],
+     "depth": 12.5,
+     "note": "T-track groove – track depth + 0.5 mm"
     },
     {
      "circle": 20,
@@ -1066,12 +1105,12 @@
    "position": [
     900,
     35,
-    988.3
+    987.5
    ],
    "length": 1450,
    "width": 30,
    "thickness": 12,
-   "notes": "Sits in a routed groove 50 mm in from the front edge; the groove isn't drawn."
+   "notes": "Sits in a routed groove 50 mm in from the front edge, about 0.5 mm below the surface."
   },
   {
    "id": "CLT-L",
@@ -1131,11 +1170,12 @@
    "position": [
     1900,
     182.5,
-    992.3
+    992
    ],
    "length": 300,
    "width": 235,
-   "thickness": 8
+   "thickness": 8,
+   "notes": "Thickness assumed 8 mm – the rebate depth must match your plate."
   },
   {
    "id": "ROUTER",
@@ -1229,7 +1269,7 @@
    "length": 180,
    "width": 330,
    "thickness": 99,
-   "notes": "Fixed jaw sits in a notch in the front top rail (notch not drawn)."
+   "notes": "Fixed jaw sits in a notch in the front top rail."
   },
   {
    "id": "JAW-1",
