@@ -844,12 +844,66 @@
      "circle": 20,
      "centre": [
       1086,
-      630
+      438
+     ],
+     "repeat": {
+      "count": [
+       9,
+       1
+      ],
+      "spacing": [
+       96,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      2334,
+      438
+     ],
+     "repeat": {
+      "count": [
+       1,
+       1
+      ],
+      "spacing": [
+       0,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1086,
+      534
      ],
      "repeat": {
       "count": [
        14,
-       3
+       1
+      ],
+      "spacing": [
+       96,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1086,
+      726
+     ],
+     "repeat": {
+      "count": [
+       14,
+       2
       ],
       "spacing": [
        96,
@@ -933,12 +987,66 @@
      "circle": 20,
      "centre": [
       1086,
-      630
+      438
+     ],
+     "repeat": {
+      "count": [
+       9,
+       1
+      ],
+      "spacing": [
+       96,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      2334,
+      438
+     ],
+     "repeat": {
+      "count": [
+       1,
+       1
+      ],
+      "spacing": [
+       0,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1086,
+      534
      ],
      "repeat": {
       "count": [
        14,
-       3
+       1
+      ],
+      "spacing": [
+       96,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1086,
+      726
+     ],
+     "repeat": {
+      "count": [
+       14,
+       2
       ],
       "spacing": [
        96,
@@ -1584,7 +1692,7 @@
     },
     "F08"
    ],
-   "tip": "The model leaves the outfeed strip at about 450–550 mm from the front – set it from your saw's actual blade line."
+   "tip": "The outfeed strip (no holes) is about 590–690 mm from the front, as in the guide's top view – check it against your saw's actual blade line."
   },
   {
    "number": 10,
