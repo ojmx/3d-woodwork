@@ -75,7 +75,25 @@ The viewer warns you if the quantity doesn't match the number of parts using tha
 | `position` | `[x, y, z]` in mm |
 | `rotation` | *Optional*, degrees |
 | `explode` | *Optional* `[x, y, z]` in mm: overrides how far this part moves in exploded view |
+| `cutouts` | *Optional*: openings, holes and notches (see below) |
+| `bought` | *Optional* `true` for bought-in items (a saw, castors, a vice). They need `length`, `width`, `thickness` and `material` of their own and don't need a cut-list row |
 | `notes` | *Optional* |
+
+### Cut-outs
+Cut-outs go right through the part's thickness. They are measured on the part's face: **a** along its length and **b** along its width, from the end and edge nearest the origin (left / front / bottom).
+
+```json
+"cutouts": [
+  { "from": [0, 0], "size": [775, 960], "note": "saw opening" },
+  { "from": [19, 0], "size": [89, 38], "note": "notch round leg" },
+  { "circle": 20, "centre": [860, 630], "repeat": { "count": [16, 4], "spacing": [96, 96] }, "note": "dog holes" }
+]
+```
+
+- A rectangle can run off an edge. That makes a notch or an opening.
+- A circle must sit fully inside the part.
+- `repeat` makes a grid: `count` is [along the length, along the width], and `spacing` is the gap between centres in mm.
+- Rebates and grooves (part-depth cuts) can't be drawn yet. Describe them in `notes`.
 
 ### `fixings`
 `id`, `type` (e.g. `"Countersunk wood screw"`), `size` (e.g. `"4.0 × 30 mm"`), `quantity` (total for the project), `joins` (list of part ids), `notes`.

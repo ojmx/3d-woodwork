@@ -1,0 +1,161 @@
+# Generates projects/workbench.json from the Budget Workbench Build Guide.
+# Change the key numbers below (benchtop height, saw size) and re-run: python3 scripts/make-workbench.py
+import json
+# ---- Key numbers from "Budget Workbench Build Guide" (Before you start) ----
+H = 975            # benchtop height
+TOP = 36           # two 18 mm MDF layers
+RAIL_Z = 125 + 36  # floor to underside of bottom rails: castor 125 + OSB pad 36
+LEG = H - TOP - RAIL_Z   # 778
+LEG_TOP = RAIL_Z + LEG   # 939
+TR_Z = LEG_TOP - 89      # top rails 850..939
+SAW = dict(depth=730, width=920, height=330)   # expected sizes (doc: 730, 880-965, 330)
+assert LEG == 778
+
+parts, steps = [], []
+def part(id, name, cut, orient, pos, **kw):
+    d = dict(id=id, name=name, cutListId=cut, orientation=orient, position=pos); d.update(kw); parts.append(d); return id
+def hw(id, name, mat, orient, pos, L, W, T, **kw):
+    d = dict(id=id, name=name, bought=True, material=mat, orientation=orient, position=pos, length=L, width=W, thickness=T); d.update(kw); parts.append(d); return id
+
+# Stage 1 - base frame
+s1 = [part("BR-F","Bottom long rail – front","C08","edge-x",[0,0,RAIL_Z]),
+      part("BR-B","Bottom long rail – back","C08","edge-x",[0,962,RAIL_Z])]
+for x,lab in [(0,"left end"),(781,"800 mm"),(1781,"1800 mm"),(2362,"right end")]:
+    s1.append(part(f"BX-{lab.split()[0]}", f"Bottom cross rail – {lab}", "C10", "edge-y", [x,38,RAIL_Z]))
+# castor pads (2 layers each) + castors
+pads, castors = [], []
+for cx,cy,lab in [(0,0,"front left"),(2280,0,"front right"),(0,880,"back left"),(2280,880,"back right")]:
+    tag = "".join(w[0] for w in lab.split()).upper()
+    pads.append(part(f"PAD-{tag}1", f"Castor pad – {lab} (lower)", "C06", "flat-x", [cx,cy,125]))
+    pads.append(part(f"PAD-{tag}2", f"Castor pad – {lab} (upper)", "C06", "flat-x", [cx,cy,143]))
+    castors.append(hw(f"CAS-{tag}", f"Castor – {lab}", "hw", "flat-x", [cx+15,cy+15,0], 90, 90, 125))
+# foot blocks (2 x 38 layers, under the long rail, ~150 in from each corner) + feet
+blocks, feet = [], []
+for bx,by,lab in [(150,0,"front left"),(2130,0,"front right"),(150,911,"back left"),(2130,911,"back right")]:
+    tag = "".join(w[0] for w in lab.split()).upper()
+    blocks.append(part(f"FB-{tag}1", f"Foot block – {lab} (lower)", "C13", "flat-x", [bx,by,RAIL_Z-76]))
+    blocks.append(part(f"FB-{tag}2", f"Foot block – {lab} (upper)", "C13", "flat-x", [bx,by,RAIL_Z-38]))
+    feet.append(hw(f"FOOT-{tag}", f"Levelling foot – {lab}", "hw", "flat-x", [bx+35,by+19.5,0], 50, 50, RAIL_Z-76))
+
+# Stage 2 - legs, top rails, back panel
+legs = []
+for x,lab in [(38,"left end"),(819,"800 mm"),(1692,"1800 mm"),(2273,"right end")]:
+    legs.append(part(f"LEG-F{x}", f"Leg – front, {lab}", "C07", "upright-x", [x,38,RAIL_Z]))
+    legs.append(part(f"LEG-B{x}", f"Leg – back, {lab}", "C07", "upright-x", [x,924,RAIL_Z]))
+toprails = [part("TR-B","Top long rail – back","C08","edge-x",[0,962,TR_Z]),
+            part("TR-F","Front top rail (800–2400 only)","C09","edge-x",[800,0,TR_Z])]
+for x,lab in [(781,"800 mm"),(1281,"1300 mm"),(1781,"1800 mm"),(2362,"right end")]:
+    toprails.append(part(f"TX-{lab.split()[0]}", f"Top cross rail – {lab}", "C10", "edge-y", [x,38,TR_Z]))
+trimmers = [part("TRIM-1","Router trimmer – left","C10","edge-y",[1931,38,TR_Z]),
+            part("TRIM-2","Router trimmer – right","C10","edge-y",[2231,38,TR_Z])]
+back = part("BACK","Back panel","C02","edge-x",[0,1000,RAIL_Z],
+            cutouts=[{"from":[2025,200],"size":[150,150],"note":"150 mm vac hose hole behind the router bay (round in reality)"}])
+
+# Stage 3 - top. Openings measured along length (x) and width (y, from the front edge)
+saw_open = {"from":[0,0],"size":[775,960],"note":"saw opening – check against your saw + 5 mm all round"}
+dogs = [
+  {"circle":20,"centre":[860,150],"repeat":{"count":[1,3],"spacing":[0,96]},"note":"dog holes, 96 mm grid"},
+  {"circle":20,"centre":[1628,150],"repeat":{"count":[3,3],"spacing":[96,96]},"note":"dog holes, 96 mm grid"},
+  {"circle":20,"centre":[860,630],"repeat":{"count":[16,4],"spacing":[96,96]},"note":"dog holes, 96 mm grid"},
+]
+lower = part("TOP-L","Top – lower layer","C01","flat-x",[0,0,LEG_TOP],
+  cutouts=[saw_open, {"from":[2000,200],"size":[200,200],"note":"router body opening (lower layer only)"}]+dogs)
+upper = part("TOP-U","Top – upper layer (replaceable)","C01","flat-x",[0,0,LEG_TOP+18],
+  cutouts=[saw_open, {"from":[1961,193.5],"size":[278,213],"note":"router plate opening, inside the 11 mm lip (the plate rebate isn't drawn)"}]+dogs)
+
+# Stage 4
+track = hw("TTRACK","T-track (front edge)","hw","flat-x",[900,35,H-11.7],1450,30,12,notes="Sits in a routed groove 50 mm in from the front edge; the groove isn't drawn.")
+
+# Stage 5 - saw
+cleat_z = H - SAW["height"] - 18 - 89   # cleat top = 975-330-18 = 627
+cleats = [part("CLT-L","Saw shelf cleat – left","C11","edge-y",[127,38,cleat_z]),
+          part("CLT-R","Saw shelf cleat – right","C11","edge-y",[781,38,cleat_z])]
+sawshelf = part("SAWSH","Saw shelf (adjustable)","C04","flat-x",[127,38,cleat_z+89])
+saw = hw("SAW","Table saw (Evolution R255TBL+) – approx. size","tool","flat-x",[30,35,cleat_z+89+18],SAW["depth"],SAW["width"],SAW["height"]+1,
+         notes="Drawn as a block using the guide's expected sizes. Turned so its switch and wheels face the left end.")
+
+# Stage 6 - router
+plate = hw("PLATE","Router insert plate","hw","flat-x",[1950,182.5,H-7.7],300,235,8)
+router = hw("ROUTER","Router (Bosch POF 1400 ACE) – approx. size","tool","flat-x",[2025,225,H-8-260],150,150,260)
+nvr = hw("NVR","NVR paddle switch","hw","edge-x",[2050,-60,860],100,80,60)
+fence = [part("FEN-B","Router fence – base","C15","flat-x",[1800,335,H],cutouts=[{"from":[265,0],"size":[70,40],"note":"bit notch"}]),
+         part("FEN-F","Router fence – face","C14","edge-x",[1800,317,H],cutouts=[{"from":[265,0],"size":[70,40],"note":"bit notch"}])]
+
+# Stage 7 - vice
+vice = hw("VICE","7in quick-release vice – approx. size","hw","flat-x",[950,0,840],180,330,99,
+          notes="Fixed jaw sits in a notch in the front top rail (notch not drawn).")
+jaw = [part("JAW-1","Vice outer jaw – front layer","C12","edge-x",[740,-76,H-89]),
+       part("JAW-2","Vice outer jaw – back layer","C12","edge-x",[740,-38,H-89])]
+
+# Stage 8 - storage
+legnotch = lambda a: [{"from":[a,0],"size":[89,38],"note":"notch round leg"},{"from":[a,886],"size":[89,38],"note":"notch round leg"}]
+shelf = part("SHELF","Bottom shelf (800–2400)","C03","flat-x",[800,38,RAIL_Z+89],
+             cutouts=legnotch(19)+legnotch(892)+legnotch(1473))
+undersaw = part("USHELF","Small shelf under the saw","C05","flat-x",[0,260,RAIL_Z+89])
+
+doc = {
+ "format":"woodwork-project/1",
+ "project":{
+  "name":"Budget workbench – saw, flat bench and router",
+  "description":f"2400 × 1000 mm mobile workbench: table saw at the left end, flat bench with dog holes, T-track and vice in the middle, router table at the right. CLS frame, OSB back panel and shelves, two-layer 18 mm MDF top. Benchtop height {H} mm, legs {LEG} mm – both still to be confirmed against your own measurements (see 'Before you start' in the build guide).",
+  "author":"Oli","version":"1 (from the Budget Workbench Build Guide)","positionsFrom":"corner","explodeFactor":0.35},
+ "materials":[
+  {"id":"cls","name":"CLS 38 × 89 mm","type":"timber","colour":"#e8cd98"},
+  {"id":"mdf18","name":"18 mm MDF","type":"sheet","colour":"#b8946a"},
+  {"id":"osb18","name":"18 mm OSB3","type":"sheet","colour":"#cfa65c"},
+  {"id":"dowel20","name":"20 mm hardwood dowel","type":"timber","colour":"#c58f55"},
+  {"id":"hw","name":"Bought-in hardware","type":"hardware","colour":"#8c939b"},
+  {"id":"tool","name":"Power tool","type":"hardware","colour":"#5c6f86"}],
+ "cutList":[
+  {"id":"C01","name":"Top layer (lower and upper)","material":"mdf18","length":2400,"width":1000,"thickness":18,"quantity":2,"notes":"Ask the merchant to cut both sheets to 2400 × 1000. Saw opening in both; router opening differs per layer (Stages 3 and 6)."},
+  {"id":"C02","name":"Back panel","material":"osb18","length":2400,"width":LEG,"thickness":18,"quantity":1,"notes":"Height = your leg length. 150 mm hose hole behind the router bay."},
+  {"id":"C03","name":"Bottom shelf","material":"osb18","length":1600,"width":924,"thickness":18,"quantity":1,"notes":"Needs six 89 × 38 mm notches to clear the legs at 800, 1800 and 2400 mm."},
+  {"id":"C04","name":"Saw shelf","material":"osb18","length":692,"width":924,"thickness":18,"quantity":1,"notes":"The guide says 'about 800', but only ~692 mm fits between the legs. Slot 4 bolt holes ~10 × 30 mm."},
+  {"id":"C05","name":"Small shelf under the saw","material":"osb18","length":800,"width":440,"thickness":18,"quantity":1,"notes":"From the back-panel offcut (442 mm wide strip). Rests on the bottom cross rails at 0 and 800."},
+  {"id":"C06","name":"Castor pad layer","material":"osb18","length":120,"width":120,"thickness":18,"quantity":8,"notes":"Glue in pairs to make four 36 mm pads."},
+  {"id":"C07","name":"Leg","material":"cls","length":LEG,"width":89,"thickness":38,"quantity":8,"notes":"Your leg length. Clamp all eight together to check they match."},
+  {"id":"C08","name":"Long rail (back top, back bottom, front bottom)","material":"cls","length":2400,"width":89,"thickness":38,"quantity":3,"notes":""},
+  {"id":"C09","name":"Front top rail","material":"cls","length":1600,"width":89,"thickness":38,"quantity":1,"notes":"800–2400 mm only; saw section left open."},
+  {"id":"C10","name":"Cross rail","material":"cls","length":924,"width":89,"thickness":38,"quantity":10,"notes":"4 bottom, 4 top, 2 router trimmers. Check 924 against your rails first."},
+  {"id":"C11","name":"Saw shelf cleat","material":"cls","length":924,"width":89,"thickness":38,"quantity":2,"notes":""},
+  {"id":"C12","name":"Vice outer jaw layer","material":"cls","length":600,"width":89,"thickness":38,"quantity":2,"notes":"Glue face to face (76 × 89 mm)."},
+  {"id":"C13","name":"Levelling-foot block layer","material":"cls","length":120,"width":89,"thickness":38,"quantity":8,"notes":"Two per foot, glued face to face."},
+  {"id":"C14","name":"Router fence face","material":"mdf18","length":600,"width":100,"thickness":18,"quantity":1,"notes":"70 mm bit notch in the middle. From the MDF offcut strips."},
+  {"id":"C15","name":"Router fence base","material":"mdf18","length":600,"width":100,"thickness":18,"quantity":1,"notes":"70 mm bit notch in the middle."},
+  {"id":"C16","name":"Bench dog","material":"dowel20","length":100,"width":20,"thickness":20,"quantity":6,"notes":"Chamfer both ends. Not drawn in the model."}],
+ "parts":parts,
+ "fixings":[
+  {"id":"F01","type":"Wood screw","size":"5 × 80 mm","quantity":120,"joins":s1+legs+toprails+trimmers+cleats,"notes":"Estimate – buy a box of 200. Pre-drill near ends."},
+  {"id":"F02","type":"Wood screw","size":"4 × 50 mm","quantity":150,"joins":[back,lower,shelf,undersaw]+pads,"notes":"Estimate – back panel every 150 mm, lower top every 200–250 mm, shelves."},
+  {"id":"F03","type":"Wood screw","size":"4 × 30 mm","quantity":60,"joins":[upper,lower,track],"notes":"Upper layer from below on a 300 mm grid, plus T-track."},
+  {"id":"F04","type":"M8 coach bolt, washer, nut","size":"M8","quantity":16,"joins":castors+pads,"notes":"4 per castor."},
+  {"id":"F05","type":"M8 bolt, large washer, nylon lock nut","size":"M8","quantity":8,"joins":[sawshelf,saw]+cleats,"notes":"4 for the shelf slots, 4 for the saw's roll cage."},
+  {"id":"F06","type":"M12 levelling foot + T-nut","size":"M12, ~60 mm thread","quantity":4,"joins":feet+blocks},
+  {"id":"F07","type":"M10 coach bolt, washer, nut","size":"M10","quantity":4,"joins":[vice,upper,lower]},
+  {"id":"F08","type":"M6 hex bolt, washer, wing nut","size":"M6","quantity":6,"joins":[track],"notes":"T-bolts for the track and featherboards."},
+  {"id":"F09","type":"Countersunk machine screw","size":"to match router sub-base","quantity":4,"joins":[router,plate]},
+  {"id":"F10","type":"PVA wood glue, D3","size":"1 litre","quantity":1,"joins":[]},
+  {"id":"F11","type":"MDF sealer or varnish","size":"1 litre","quantity":1,"joins":[upper,lower]}],
+ "steps":[
+  {"number":1,"title":"Base frame","instruction":"Stage 1. On a flat floor, stand the two 2400 mm long rails on edge, 1000 mm apart outside to outside.\n- Set the four 924 mm cross rails between them at 0, 800, 1800 and 2400 mm.\n- Pre-drill, then drive two 5 × 80 mm screws through the long rail into the end of each cross rail.\n- Square it: diagonals equal within 2 mm, then glue and add a third screw at each corner.","add":s1,"fixings":[{"id":"F01","quantity":24},"F10"],"tip":"Check the 924 mm against your actual rails before cutting all four."},
+  {"number":2,"title":"Castor pads and castors","instruction":"Glue the 120 × 120 mm OSB pieces in pairs to make four 36 mm pads. Glue and screw one under each corner, turn the frame over, and bolt a castor through each pad with four M8 coach bolts.","add":pads+castors,"fixings":["F04","F10"]},
+  {"number":3,"title":"Foot blocks and levelling feet","instruction":"Glue two 120 mm CLS offcuts face to face to make each 76 mm block. Fix one under the bottom long rail beside each castor, about 150 mm in from the corner.\n- Drill for the M12 T-nut, hammer it in from above, screw the foot in from below.\n- Turn the frame upright, wind the feet down until the wheels just lift, and level it both ways with the 1200 mm level.","add":blocks+feet,"fixings":["F06","F10"],"tip":"Mark the floor round each foot with tape so you can return to the same level spot."},
+  {"number":4,"title":"Legs","instruction":"Stage 2. Cut all eight legs to your leg length and check they match.\n- Stand each leg inside the base frame against the long rail, at 0, 800, 1800 and 2400 mm, 89 mm face along the bench.\n- Two 5 × 80 mm screws through the long rail and two through the cross rail.\n- Check each leg plumb on two faces before the glue grabs.","add":legs,"fixings":[{"id":"F01","quantity":32},"F10"]},
+  {"number":5,"title":"Top rails and router trimmers","instruction":"Screw the 2400 mm back top rail to the outside of the back legs, flush with their tops. Fit the 1600 mm front top rail from 800 to 2400 mm only.\n- Top cross rails at 800, 1300, 1800 and 2400 mm – none at the left end.\n- Two router trimmers about 150 mm either side of 2100 mm; confirm against your plate first.","add":toprails+trimmers,"fixings":[{"id":"F01","quantity":40}],"warning":"Leave the saw section's front top rail and left-end top cross rail out – the saw's controls and extension need the space."},
+  {"number":6,"title":"Back panel","instruction":"Cut the OSB to 2400 mm × leg length. Glue and screw it to the back of the frame every 150 mm with 4 × 50 mm screws. Cut the 150 mm hose hole behind the router bay, about 200 mm up. Re-check the diagonals of each section.","add":[back],"fixings":[{"id":"F02","quantity":60},"F10"],"tip":"Don't skip this – the back panel is what stops the frame racking."},
+  {"number":7,"title":"Lower top layer","instruction":"Stage 3. Clamp both MDF sheets together on the frame and jigsaw the saw opening through both, from your saw measurements plus 5 mm clearance.\n- Cut the ~200 mm router-body opening in the lower sheet only, centred about 2100 mm along and 300 mm back.\n- Screw the lower sheet into every rail every 200–250 mm with countersunk 4 × 50 mm screws.","add":[lower],"fixings":[{"id":"F02","quantity":50}],"tip":"The model already shows the dog holes; you drill those in step 9."},
+  {"number":8,"title":"Upper top layer","instruction":"Seal the upper sheet's underside and edges (two coats) and the lower sheet's edges. Lay it on, edges flush, and fix it from underneath only with 4 × 30 mm screws on a 300 mm grid – no glue, so it can be replaced.\n- Keep screws clear of the dog holes, T-track groove and router plate.\n- Seal the top (2–3 coats, 180 grit between) and round over the edges.","add":[upper],"fixings":[{"id":"F03","quantity":40},"F11"],"warning":"MDF dust is very fine: FFP3 mask and the vac running whenever you cut, sand or rout it."},
+  {"number":9,"title":"T-track and dog holes","instruction":"Stage 4. Rout the T-track groove 50 mm in from the front edge, 900–2350 mm, so the track sits about 0.5 mm below the surface. Screw the track in.\n- Make the CLS drilling guide and 96 mm template strip.\n- Drill 20 mm dog holes on the 96 mm grid, starting 150 mm back and about 860 mm from the left end.\n- Leave out the vice area (950–1550 mm, front 350 mm), the router plate area and the saw's outfeed strip.","add":[track],"highlight":[track,upper],"fixings":[{"id":"F03","quantity":20},"F08"],"tip":"The model leaves the outfeed strip at about 450–550 mm from the front – set it from your saw's actual blade line."},
+  {"number":10,"title":"Saw cleats and shelf","instruction":"Stage 5. Cleat top = benchtop height − saw height − 18 mm (627 mm with the guide's figures).\n- Screw a cleat front to back on the inside faces of the legs at 0 and at 800 mm; check each is level.\n- Slot four holes in the shelf ends, lay it on the cleats and bolt finger-tight.","add":cleats+[sawshelf],"fixings":[{"id":"F05","quantity":4},{"id":"F01","quantity":8}]},
+  {"number":11,"title":"Install the saw","instruction":"With a helper (about 23 kg), lift the saw in with its switch and wheels facing the left end, pushed towards the back.\n- Slide the extension fully out – it must not catch on the legs.\n- Pack the shelf until the saw table is 1–2 mm above the bench along the blade line, then tighten.\n- Bolt the roll cage down, fit MDF filler strips, and check you can reach the switch and wheels from the left end.","add":[saw],"highlight":[saw,sawshelf],"fixings":[{"id":"F05","quantity":4}],"warning":"Check the fit before you build Stage 2: with the guide's expected sizes the saw is about 730 mm front to back, but the gap between the legs at 0 and 800 mm is only about 692 mm. The model shows the saw overlapping the left-hand legs."},
+  {"number":12,"title":"Router plate and router","instruction":"Stage 6. Drill the plate to match the router's sub-base. Rout the rebate in the upper layer with battens and a flush-trim bit to exactly the plate's thickness, then jigsaw the centre leaving a 10–12 mm lip.\n- Screw the router to the plate, drop it in, and level it flush with the levelling screws.\n- Check at least 350 mm clear below the top.","add":[plate,router],"highlight":[plate,router,upper],"fixings":["F09"]},
+  {"number":13,"title":"NVR switch and router fence","instruction":"Screw the NVR paddle switch to the front rail of the router section where you can knock it off with your knee. Lock the router's own trigger on and test: after a power cut it must not restart.\n- Make the fence: 600 × 100 mm face and base with a 70 mm notch, glued and screwed into an L, braced, with a dust box and T-track.\n- Make two CLS featherboards (not drawn).","add":[nvr]+fence,"fixings":["F10"]},
+  {"number":14,"title":"Front vice","instruction":"Stage 7. Glue the two 600 mm CLS lengths into a 76 × 89 mm outer jaw.\n- Position the vice under the front of the top, left edge about 950 mm from the left end; notch the front rail so the fixed jaw is flush.\n- Pack it so the metal jaws sit about 10 mm below the surface, recess the bolt heads and bolt through with M10 coach bolts.\n- Fix the outer jaw, top edge flush with the bench, and check the quick-release.","add":[vice]+jaw,"fixings":["F07","F10"]},
+  {"number":15,"title":"Storage, dust and electrics","instruction":"Stage 8. Screw the 1600 × 924 mm bottom shelf onto the bottom cross rails from 800 to 2400 mm (notched round the legs), and the small OSB shelf under the saw.\n- Saw: adaptors on both ports to a Y-piece, hose clipped along the back panel.\n- Router: router port and fence dust box to a second Y-piece.\n- RCD-protected supply; clip all cables inside the back panel.","add":[shelf,undersaw],"fixings":[{"id":"F02","quantity":40}]},
+  {"number":16,"title":"Commission and first cuts","instruction":"Stage 9, on scrap and in this order:\n- Level the bench on its feet (wheels off the floor).\n- Blade 90° to the table; rip fence parallel.\n- Bench 1–2 mm below the saw along the whole blade line; test rip a 1 m CLS offcut.\n- Router plate flush in four directions; fence square; 3 mm test groove.\n- Run the vac with each tool; wax the saw table, plate and top.","add":[],"highlight":[saw,router,plate,upper]+feet,"warning":"Never run the saw or router with the bench on its wheels."}
+ ]
+}
+import os
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "projects", "workbench.json")
+with open(out,"w") as f: json.dump(doc,f,indent=1,ensure_ascii=False)
+print(len(parts),"parts")

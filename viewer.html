@@ -4606,6 +4606,39 @@ function vec3(v, fallback = [0, 0, 0]) {
   if (!Array.isArray(v) || v.length !== 3) return fallback.slice();
   return v.map((n) => { const x = toNum(n); return Number.isFinite(x) ? x : 0; });
 }
+// Cut-outs are measured on the part's face, along its length (a) and width (b),
+// from the end/edge nearest the origin. Rectangles may run off an edge (notches);
+// circles must sit fully inside the part. Either may repeat in a grid.
+function parseCutouts(list, id, L, W, warn) {
+  const out = [];
+  if (!Array.isArray(list)) return out;
+  list.forEach((c, i) => {
+    const rep = c.repeat || {};
+    const [nx, ny] = Array.isArray(rep.count) ? rep.count.map((n) => Math.max(1, toNum(n) | 0)) : [1, 1];
+    const [sx, sy] = Array.isArray(rep.spacing) ? rep.spacing.map(toNum) : [0, 0];
+    const note = c.note || '';
+    if (c.circle != null) {
+      const d = toNum(c.circle), ctr = Array.isArray(c.centre || c.center) ? (c.centre || c.center).map(toNum) : null;
+      if (!(d > 0) || !ctr || !ctr.every(Number.isFinite)) { warn.push(`Part "${id}" cut-out #${i + 1}: a circle needs "circle" (diameter) and "centre": [a, b].`); return; }
+      for (let ix = 0; ix < nx; ix++) for (let iy = 0; iy < ny; iy++) {
+        const a = ctr[0] + ix * sx, b = ctr[1] + iy * sy;
+        if (a - d / 2 <= 0 || b - d / 2 <= 0 || a + d / 2 >= L || b + d / 2 >= W) { warn.push(`Part "${id}" cut-out #${i + 1}: circle at ${a}, ${b} isn't fully inside the part – skipped.`); continue; }
+        out.push({ kind: 'circle', a, b, d, note, group: i });
+      }
+    } else {
+      const from = Array.isArray(c.from) ? c.from.map(toNum) : null, size = Array.isArray(c.size) ? c.size.map(toNum) : null;
+      if (!from || !size || ![...from, ...size].every(Number.isFinite) || size[0] <= 0 || size[1] <= 0) { warn.push(`Part "${id}" cut-out #${i + 1}: a rectangle needs "from": [a, b] and "size": [length, width].`); return; }
+      for (let ix = 0; ix < nx; ix++) for (let iy = 0; iy < ny; iy++) {
+        const a0 = Math.max(0, from[0] + ix * sx), b0 = Math.max(0, from[1] + iy * sy);
+        const a1 = Math.min(L, from[0] + ix * sx + size[0]), b1 = Math.min(W, from[1] + iy * sy + size[1]);
+        if (a1 <= a0 || b1 <= b0) { warn.push(`Part "${id}" cut-out #${i + 1} is outside the part – skipped.`); continue; }
+        out.push({ kind: 'rect', a0, b0, a1, b1, note, group: i });
+      }
+    }
+  });
+  return out;
+}
+
 function stepFixRef(f) { return typeof f === 'string' ? { id: f, quantity: null } : { id: f?.id, quantity: f?.quantity ?? null }; }
 
 function loadProject(data, sourceLabel) {
@@ -4650,8 +4683,9 @@ function loadProject(data, sourceLabel) {
     const id = String(p.id);
     if (partById.has(id)) { warn.push(`Part id "${id}" is used twice – second one skipped.`); return; }
     const row = p.cutListId != null ? cutById.get(String(p.cutListId)) : null;
-    if (p.cutListId == null) warn.push(`Part "${id}" has no "cutListId".`);
-    else if (!row) warn.push(`Part "${id}" points to cut-list row "${p.cutListId}", which doesn't exist.`);
+    const bought = !!p.bought;
+    if (p.cutListId == null && !bought) warn.push(`Part "${id}" has no "cutListId" (add "bought": true if it isn't cut from stock).`);
+    else if (p.cutListId != null && !row) warn.push(`Part "${id}" points to cut-list row "${p.cutListId}", which doesn't exist.`);
     const dim = (k) => { const v = p[k] != null ? toNum(p[k]) : (row ? row[k] : NaN); return v; };
     const L = dim('length'), W = dim('width'), T = dim('thickness');
     if (![L, W, T].every((v) => Number.isFinite(v) && v > 0)) { warn.push(`Part "${id}" is missing a valid length, width or thickness – skipped.`); return; }
@@ -4668,8 +4702,9 @@ function loadProject(data, sourceLabel) {
     const anchor = (p.positionFrom || anchorDefault).toLowerCase();
     const centre = anchor.startsWith('centre') || anchor.startsWith('center') ? pos : pos.map((v, k) => v + size[k] / 2);
     const material = ensureMaterial(p.material || row?.material || '') || { id: '', name: '—', colour: FALLBACK_COLOURS[i % FALLBACK_COLOURS.length], type: '' };
+    const cutouts = parseCutouts(p.cutouts, id, L, W, warn);
     const part = {
-      id, name: p.name || id, cutListId: row ? row.id : (p.cutListId ?? null), row, material,
+      id, name: p.name || id, bought, cutouts, cutListId: row ? row.id : (p.cutListId ?? null), row, material,
       length: L, width: W, thickness: T, orientation: orient, size, centre, notes: p.notes || '',
       rotation: Array.isArray(p.rotation) ? vec3(p.rotation) : null,
       explode: Array.isArray(p.explode) ? vec3(p.explode) : null,
@@ -4734,18 +4769,98 @@ function disposeGroup(g) {
   g.clear();
 }
 
+// Plain box, or a flat outline with cut-outs extruded through the thickness.
+function partGeometry(p) {
+  if (!p.cutouts.length) return new THREE.BoxGeometry(p.size[0], p.size[1], p.size[2]);
+  const L = p.length, W = p.width, T = p.thickness;
+  const rects = p.cutouts.filter((c) => c.kind === 'rect');
+  const uniq = (arr) => [...new Set(arr.map((v) => Math.round(v * 1000) / 1000))].sort((m, n) => m - n);
+  const xs = uniq([0, L, ...rects.flatMap((r) => [r.a0, r.a1])]);
+  const ys = uniq([0, W, ...rects.flatMap((r) => [r.b0, r.b1])]);
+  const filled = (i, j) => {
+    if (i < 0 || j < 0 || i >= xs.length - 1 || j >= ys.length - 1) return false;
+    const cx = (xs[i] + xs[i + 1]) / 2, cy = (ys[j] + ys[j + 1]) / 2;
+    return !rects.some((r) => cx > r.a0 && cx < r.a1 && cy > r.b0 && cy < r.b1);
+  };
+  // Trace the boundary of the remaining material (solid on the left of each edge).
+  const edges = new Map();
+  const key = (x, y) => x + ',' + y;
+  const addEdge = (x0, y0, x1, y1) => { const k = key(x0, y0); if (!edges.has(k)) edges.set(k, []); edges.get(k).push([x1, y1]); };
+  for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < ys.length - 1; j++) {
+    if (!filled(i, j)) continue;
+    const [x0, x1, y0, y1] = [xs[i], xs[i + 1], ys[j], ys[j + 1]];
+    if (!filled(i, j - 1)) addEdge(x0, y0, x1, y0);
+    if (!filled(i + 1, j)) addEdge(x1, y0, x1, y1);
+    if (!filled(i, j + 1)) addEdge(x1, y1, x0, y1);
+    if (!filled(i - 1, j)) addEdge(x0, y1, x0, y0);
+  }
+  const loops = [];
+  while (edges.size) {
+    const [startKey, outs] = edges.entries().next().value;
+    let [x, y] = startKey.split(',').map(Number);
+    const loop = [];
+    let k = startKey;
+    while (edges.has(k)) {
+      const list = edges.get(k);
+      const nxt = list.pop();
+      if (!list.length) edges.delete(k);
+      loop.push([x, y]);
+      [x, y] = nxt; k = key(x, y);
+    }
+    // drop points in the middle of straight runs
+    const pts = loop.filter((pt, idx) => {
+      const pr = loop[(idx - 1 + loop.length) % loop.length], nx = loop[(idx + 1) % loop.length];
+      return (pt[0] - pr[0]) * (nx[1] - pt[1]) - (pt[1] - pr[1]) * (nx[0] - pt[0]) !== 0;
+    });
+    if (pts.length >= 3) loops.push(pts);
+  }
+  const area = (pts) => pts.reduce((s2, pt, idx) => { const q = pts[(idx + 1) % pts.length]; return s2 + pt[0] * q[1] - q[0] * pt[1]; }, 0) / 2;
+  const inside = (pt, poly) => {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < ((xj - xi) * (pt[1] - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  const outers = loops.filter((l) => area(l) > 0), holes = loops.filter((l) => area(l) < 0);
+  const shapes = outers.map((l) => ({ poly: l, shape: new THREE.Shape(l.map(([a, b]) => new THREE.Vector2(a, b))) }));
+  const owner = (pt) => shapes.find((sh) => inside(pt, sh.poly)) || shapes[0];
+  holes.forEach((h) => { const o = owner([(h[0][0] + h[1][0]) / 2 + 1e-3, (h[0][1] + h[1][1]) / 2 + 1e-3]); o?.shape.holes.push(new THREE.Path(h.map(([a, b]) => new THREE.Vector2(a, b)))); });
+  p.cutouts.filter((c) => c.kind === 'circle').forEach((c) => {
+    const o = owner([c.a, c.b]);
+    if (!o) return;
+    const path = new THREE.Path(); path.absarc(c.a, c.b, c.d / 2, 0, Math.PI * 2, true); o.shape.holes.push(path);
+  });
+  if (!shapes.length) return new THREE.BoxGeometry(p.size[0], p.size[1], p.size[2]);
+  let geo = new THREE.ExtrudeGeometry(shapes.map((sh) => sh.shape), { depth: T, bevelEnabled: false, curveSegments: 6 });
+  geo.translate(-L / 2, -W / 2, -T / 2);
+  const unit = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
+  const ax = ORIENTATIONS[p.orientation];
+  const m = new THREE.Matrix4().makeBasis(unit[ax[0]], unit[ax[1]], unit[ax[2]]);
+  geo.applyMatrix4(m);
+  if (m.determinant() < 0) { // mirrored axes: put the triangle winding back the right way round
+    geo = geo.index ? geo.toNonIndexed() : geo;
+    Object.values(geo.attributes).forEach((attr) => {
+      const n = attr.itemSize, arr = attr.array;
+      for (let t = 0; t < attr.count; t += 3) for (let q = 0; q < n; q++) { const i1 = (t + 1) * n + q, i2 = (t + 2) * n + q; [arr[i1], arr[i2]] = [arr[i2], arr[i1]]; }
+    });
+  }
+  return geo;
+}
+
 function buildScene() {
   disposeGroup(partsGroup);
   S.objs.clear();
   const box = new THREE.Box3();
   S.parts.forEach((p) => {
     const g = new THREE.Group();
-    const geo = new THREE.BoxGeometry(p.size[0], p.size[1], p.size[2]);
+    const geo = partGeometry(p);
     const mat = new THREE.MeshStandardMaterial({ color: p.material.colour, roughness: 0.78, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.userData.partId = p.id;
     const edgeMat = new THREE.LineBasicMaterial({ color: theme.edge });
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), edgeMat);
     g.add(mesh, edges);
     g.position.set(...p.centre);
     if (p.rotation) g.rotation.set(...p.rotation.map(THREE.MathUtils.degToRad), 'ZYX');
@@ -4984,14 +5099,26 @@ function renderPart() {
         ${st ? `<dt>Fitted in</dt><dd><button class="btn" style="min-height:32px;padding:0 10px" data-goto="${stepIdx}">Step ${esc(st.number)}${st.title ? ' – ' + esc(st.title) : ''}</button></dd>` : ''}
       </dl>
       ${p.notes ? `<p class="small">${esc(p.notes)}</p>` : ''}
+      ${cutoutSummary(p)}
       <h3>Cut-list entry</h3>
       ${r ? `<table><tbody><tr class="click" data-cut="${esc(r.id)}" tabindex="0">
         <td><b>${esc(r.id)}</b></td><td>${esc(r.name)}<span class="sub">${esc(S.materials.get(r.material)?.name || r.material)}</span></td>
         <td class="num">${num(r.quantity)}×</td><td class="num">${num(r.length)} × ${num(r.width)} × ${num(r.thickness)}</td></tr></tbody></table>
-        ${r.notes ? `<p class="small muted" style="margin-top:6px">${esc(r.notes)}</p>` : ''}` : '<p class="muted small">Not linked to a cut-list row.</p>'}
+        ${r.notes ? `<p class="small muted" style="margin-top:6px">${esc(r.notes)}</p>` : ''}` : p.bought ? '<p class="muted small">Bought-in item – not cut from stock. Sizes are approximate, for layout only.</p>' : '<p class="muted small">Not linked to a cut-list row.</p>'}
       ${fixes.length ? `<h3>Fixings</h3>${fixes.map((f) => fixLine(f, f.quantity)).join('')}` : ''}
     </div>`;
   }).join('');
+}
+
+function cutoutSummary(p) {
+  if (!p.cutouts.length) return '';
+  const groups = new Map();
+  p.cutouts.forEach((c) => { const g = groups.get(c.group) || { c, n: 0 }; g.n++; groups.set(c.group, g); });
+  const items = [...groups.values()].map(({ c, n }) => {
+    const what = c.kind === 'circle' ? `${n > 1 ? n + ' × ' : ''}Ø${num(c.d)} hole${n > 1 ? 's' : ''}` : `${n > 1 ? n + ' × ' : ''}${num(c.a1 - c.a0)} × ${num(c.b1 - c.b0)} cut-out${n > 1 ? 's' : ''}`;
+    return `<li>${what}${c.note ? ' – ' + esc(c.note) : ''}</li>`;
+  }).join('');
+  return `<h3>Cut-outs</h3><ul class="small">${items}</ul>`;
 }
 
 function renderCut() {
