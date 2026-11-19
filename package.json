@@ -1,0 +1,13 @@
+{
+  "name": "3d-woodwork",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable 3D woodworking project viewer (single HTML file)",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

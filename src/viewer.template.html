@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2620">
+<title>Woodwork Viewer</title>
+<style>
+:root {
+  --bg: #f5f2ec; --surface: #ffffff; --surface-2: #efebe3; --text: #1f1c18; --muted: #6a645a;
+  --border: #dcd6ca; --accent: #b4540f; --accent-ink: #ffffff; --accent-soft: #fbe9dc;
+  --select: #1d5fd6; --select-soft: #e3ecfb; --canvas: #e9e5dc; --grid: #cfc8ba;
+  --ghost: #c4c0b8; --ghost-edge: #8f8a80; --edge: #3a3128; --dim: #1d5fd6;
+  --warn-bg: #fff3d4; --warn-ink: #7a4f00; --tip-bg: #e6f2e8; --tip-ink: #23602f;
+  --danger-bg: #fde4e1; --danger-ink: #9b1c12;
+  --shadow: 0 1px 3px rgba(0,0,0,.12), 0 4px 14px rgba(0,0,0,.08);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1916; --surface: #24211d; --surface-2: #2d2924; --text: #eee9e1; --muted: #a59e92;
+    --border: #3d3832; --accent: #e7823d; --accent-ink: #1b1916; --accent-soft: #3d2a1b;
+    --select: #6ea0ff; --select-soft: #1f2b44; --canvas: #2a2622; --grid: #46403a;
+    --ghost: #5f5b55; --ghost-edge: #8a857c; --edge: #1a1612; --dim: #8fb5ff;
+    --warn-bg: #3a2f14; --warn-ink: #f0cd7a; --tip-bg: #1d3323; --tip-ink: #9fd8aa;
+    --danger-bg: #3e1d1a; --danger-ink: #f3a49b;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1916; --surface: #24211d; --surface-2: #2d2924; --text: #eee9e1; --muted: #a59e92;
+  --border: #3d3832; --accent: #e7823d; --accent-ink: #1b1916; --accent-soft: #3d2a1b;
+  --select: #6ea0ff; --select-soft: #1f2b44; --canvas: #2a2622; --grid: #46403a;
+  --ghost: #5f5b55; --ghost-edge: #8a857c; --edge: #1a1612; --dim: #8fb5ff;
+  --warn-bg: #3a2f14; --warn-ink: #f0cd7a; --tip-bg: #1d3323; --tip-ink: #9fd8aa;
+  --danger-bg: #3e1d1a; --danger-ink: #f3a49b;
+  --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  height: 100dvh; display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+.btn {
+  min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--text); font-weight: 600; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn:focus-visible, .tab:focus-visible, tr:focus-visible, .chip:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; }
+
+/* Header */
+header {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  padding-top: max(8px, env(safe-area-inset-top));
+  background: var(--surface); border-bottom: 1px solid var(--border); min-width: 0;
+}
+header h1 { font-size: 16px; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+header .logo { width: 26px; height: 26px; flex: none; color: var(--accent); }
+
+main { display: grid; grid-template-columns: minmax(0,1fr) 400px; min-height: 0; }
+
+/* 3D viewport */
+#viewport { position: relative; min-height: 0; min-width: 0; background: var(--canvas); overflow: hidden; touch-action: none; }
+#viewport canvas { display: block; width: 100%; height: 100%; }
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.overlay { position: absolute; display: flex; gap: 8px; z-index: 2; }
+.overlay.tl { top: 10px; left: 10px; flex-wrap: wrap; right: 64px; }
+.overlay.tr { top: 10px; right: 10px; }
+.overlay .btn { box-shadow: var(--shadow); min-height: 44px; }
+.icon-btn { width: 44px; padding: 0; justify-content: center; }
+.hint {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2;
+  background: rgba(0,0,0,.62); color: #fff; font-size: 13px; padding: 6px 12px; border-radius: 99px;
+  pointer-events: none; transition: opacity .6s; width: max-content; max-width: calc(100% - 24px); text-align: center;
+}
+.hint.gone { opacity: 0; }
+.selbar {
+  position: absolute; left: 10px; bottom: 10px; z-index: 3; max-width: calc(100% - 20px);
+  display: none; align-items: center; gap: 4px; background: var(--select); color: #fff;
+  border-radius: 12px; box-shadow: var(--shadow); padding-left: 12px;
+}
+.selbar.show { display: flex; }
+.selbar button { background: none; border: 0; color: #fff; min-height: 44px; cursor: pointer; }
+.selbar .what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; padding: 0; font-weight: 600; }
+.selbar .x { width: 44px; font-size: 20px; flex: none; }
+
+/* Labels in 3D */
+.dim-label {
+  background: var(--dim); color: #fff; font-size: 12px; font-weight: 600; padding: 2px 7px;
+  border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.part-label {
+  background: var(--surface); color: var(--text); border: 1.5px solid var(--accent); font-size: 11.5px;
+  padding: 2px 7px; border-radius: 6px; white-space: nowrap; line-height: 1.25; text-align: center;
+  font-variant-numeric: tabular-nums; box-shadow: var(--shadow);
+}
+.part-label b { display: block; font-size: 11px; }
+.part-label.sel { border-color: var(--select); }
+
+/* Side / bottom panel */
+#panel { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-left: 1px solid var(--border); }
+.stepbar { padding: 10px 12px 8px; border-bottom: 1px solid var(--border); }
+.stepbar .row { display: flex; align-items: center; gap: 8px; }
+.stepbar .label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.stepbar .label strong { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stepbar .label span { color: var(--muted); font-size: 13px; flex: none; }
+.stepbar .btn { min-height: 44px; flex: none; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); height: 44px; margin: 0; }
+.collapse-btn { display: none; }
+
+.tabs { display: flex; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.tab {
+  flex: 1; min-height: 44px; border: 0; background: none; cursor: pointer; padding: 0 10px;
+  color: var(--muted); border-bottom: 3px solid transparent; font-weight: 600; font-size: 14px; white-space: nowrap;
+}
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.tab .badge[hidden] { display: none; }
+.tab .badge { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 99px; background: var(--warn-bg); color: var(--warn-ink); font-size: 11px; margin-left: 4px; }
+
+.content { flex: 1; overflow-y: auto; padding: 14px 14px 24px; overscroll-behavior: contain; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.content[hidden] { display: none; }
+.content h2 { font-size: 18px; margin: 0 0 8px; line-height: 1.25; }
+.content h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 18px 0 6px; }
+.content p { margin: 0 0 10px; }
+.content ul { margin: 0 0 10px; padding-left: 20px; }
+.content li { margin-bottom: 4px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.note { padding: 10px 12px; border-radius: 10px; margin: 10px 0; font-size: 14px; }
+.note.tip { background: var(--tip-bg); color: var(--tip-ink); }
+.note.warn { background: var(--warn-bg); color: var(--warn-ink); }
+.note.danger { background: var(--danger-bg); color: var(--danger-ink); }
+.note b { display: block; margin-bottom: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1px solid var(--border); background: var(--surface-2); border-radius: 99px;
+  padding: 6px 12px; font-size: 13.5px; cursor: pointer; min-height: 36px;
+}
+.chip.on { background: var(--accent-soft); border-color: var(--accent); }
+.chip.sel { background: var(--select-soft); border-color: var(--select); }
+.swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid rgba(0,0,0,.25); }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 6px; border-bottom: 1px solid var(--border); }
+td { padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: var(--surface-2); }
+tr.sel td { background: var(--select-soft) !important; }
+td .sub { display: block; font-size: 12px; color: var(--muted); }
+tfoot td { font-size: 13px; color: var(--muted); border-bottom: 0; }
+dl.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 10px; font-size: 14px; }
+dl.kv dt { color: var(--muted); }
+dl.kv dd { margin: 0; font-variant-numeric: tabular-nums; }
+.card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+.card.sel { border-color: var(--select); }
+.fixrow { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.fixrow .qty { font-weight: 700; min-width: 42px; font-variant-numeric: tabular-nums; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.empty { color: var(--muted); padding: 20px 4px; text-align: center; }
+
+.toast {
+  position: fixed; left: 50%; top: 70px; transform: translateX(-50%) translateY(-10px); z-index: 50;
+  background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; max-width: calc(100% - 32px); font-size: 14px;
+}
+.toast.show { opacity: 1; transform: translateX(-50%); }
+.toast.error { background: var(--danger-ink); color: #fff; }
+.drop {
+  position: fixed; inset: 0; z-index: 60; display: none; place-items: center; background: rgba(0,0,0,.45);
+  color: #fff; font-size: 20px; font-weight: 600;
+}
+.drop.show { display: grid; }
+
+/* Phone layout: 3D view on top, panel below */
+@media (max-width: 820px) {
+  main { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(160px,1fr) auto; }
+  #panel { border-left: 0; border-top: 1px solid var(--border); height: 48dvh; }
+  body.collapsed #panel { height: auto; }
+  body.collapsed #panel .tabs, body.collapsed #panel .content { display: none; }
+  .collapse-btn { display: inline-flex; }
+  header .wide { display: none; }
+  .content { padding: 12px 12px 24px; }
+}
+@media (max-width: 380px) {
+  .overlay .btn .txt { display: none; }
+  .overlay .btn { padding: 0 11px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+  <h1 id="title">Woodwork Viewer</h1>
+  <button class="btn" id="openBtn" title="Open a project file (.json)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    Open<span class="wide"> project</span>
+  </button>
+</header>
+
+<main>
+  <div id="viewport">
+    <div class="overlay tl">
+      <button class="btn" id="explodeBtn" aria-pressed="false" title="Exploded view">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM10 10l4 4M14 4h6v6M4 14v6h6"/></svg>
+        <span class="txt">Exploded</span>
+      </button>
+      <button class="btn" id="dimsBtn" aria-pressed="false" title="Show dimensions">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17h18M3 14v6M21 14v6M7 17l-2-2M7 17l-2 2M17 17l2-2M17 17l2 2M6 4h12v6H6z"/></svg>
+        <span class="txt">Dimensions</span>
+      </button>
+    </div>
+    <div class="overlay tr">
+      <button class="btn icon-btn" id="resetBtn" title="Reset view" aria-label="Reset view">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>
+      </button>
+    </div>
+    <div class="hint" id="hint">Drag to rotate · pinch or scroll to zoom · two fingers / right-drag to pan</div>
+    <div class="selbar" id="selbar">
+      <button class="what" id="selWhat" title="Show details"></button>
+      <button class="x" id="selClear" aria-label="Clear selection">×</button>
+    </div>
+  </div>
+
+  <aside id="panel">
+    <div class="stepbar">
+      <div class="label"><strong id="stepTitle">Overview</strong><span id="stepCount"></span></div>
+      <div class="row">
+        <button class="btn" id="prevBtn" aria-label="Previous step">‹ Prev</button>
+        <input type="range" id="stepSlider" min="0" max="0" value="0" aria-label="Step">
+        <button class="btn primary" id="nextBtn" aria-label="Next step">Next ›</button>
+        <button class="btn icon-btn collapse-btn" id="collapseBtn" aria-label="Hide or show panel" title="Hide / show panel">▾</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="step" aria-selected="true">Step</button>
+      <button class="tab" role="tab" data-tab="part" aria-selected="false">Part</button>
+      <button class="tab" role="tab" data-tab="cut" aria-selected="false">Cut list</button>
+      <button class="tab" role="tab" data-tab="fix" aria-selected="false">Fixings</button>
+      <button class="tab" role="tab" data-tab="info" aria-selected="false">Info<span class="badge" id="warnBadge" hidden></span></button>
+    </nav>
+    <section class="content" id="tab-step"></section>
+    <section class="content" id="tab-part" hidden></section>
+    <section class="content" id="tab-cut" hidden></section>
+    <section class="content" id="tab-fix" hidden></section>
+    <section class="content" id="tab-info" hidden></section>
+  </aside>
+</main>
+
+<input type="file" id="fileInput" accept=".json,application/json,text/plain" hidden>
+<div class="toast" id="toast" role="status"></div>
+<div class="drop" id="drop">Drop project file to open</div>
+
+<script type="application/json" id="sample-project">/*@SAMPLE_PROJECT@*/</script>
+<script>/*@THREE_BUNDLE@*/</script>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Woodwork Viewer
+   Reads a project file (JSON) and shows the build in 3D with a cut list,
+   fixings and step-by-step guide. All measurements are millimetres.
+   Coordinates: x = left→right, y = front→back, z = floor→up,
+   origin = front-left corner at floor level.
+   ===================================================================== */
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const mm = (n) => (Math.round(n * 10) / 10).toLocaleString('en-GB') + ' mm';
+const num = (n) => (Math.round(n * 10) / 10).toLocaleString('en-GB');
+const STORE_KEY = 'woodwork-viewer:last-project';
+
+// Which world axis the part's length, width and thickness run along.
+const ORIENTATIONS = {
+  'flat-x':    ['x', 'y', 'z'],  // lying flat, length left–right
+  'flat-y':    ['y', 'x', 'z'],  // lying flat, length front–back
+  'edge-x':    ['x', 'z', 'y'],  // on edge, length left–right (front/back panels, rails)
+  'edge-y':    ['y', 'z', 'x'],  // on edge, length front–back (side panels, rails)
+  'upright-x': ['z', 'x', 'y'],  // standing up, face to the front (legs, posts)
+  'upright-y': ['z', 'y', 'x'],  // standing up, face to the side
+};
+const ORIENT_ALIASES = { flat: 'flat-x', edge: 'edge-x', 'on-edge': 'edge-x', upright: 'upright-x', vertical: 'upright-x' };
+const AXIS = { x: 0, y: 1, z: 2 };
+const FALLBACK_COLOURS = ['#d4a86f', '#e6c48e', '#b98a55', '#c9a27a', '#a8774a', '#e0b97f', '#9c6b3f'];
+
+/* ---------------- state ---------------- */
+const S = {
+  project: null, parts: [], partById: new Map(), cut: [], cutById: new Map(), fix: [], fixById: new Map(),
+  materials: new Map(), steps: [], partStep: new Map(), objs: new Map(), warnings: [],
+  step: 0, exploded: false, explodeT: 0, dims: false,
+  selected: new Set(), selCut: null, selFix: null, tab: 'step',
+  centre: new THREE.Vector3(), size: new THREE.Vector3(),
+};
+
+/* ---------------- 3D setup ---------------- */
+const viewport = $('#viewport');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+viewport.prepend(renderer.domElement);
+const labelRenderer = new THREE.CSS2DRenderer();
+labelRenderer.domElement.className = 'labels';
+viewport.appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 5, 200000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.12;
+controls.screenSpacePanning = true;
+controls.maxPolarAngle = Math.PI * 0.98;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a66, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(0.6, 1, 0.8);
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.5);
+fill.position.set(-0.8, 0.3, -0.6);
+scene.add(fill);
+
+// Everything is built in "workshop" coordinates (z up) inside this group,
+// which is turned so that z points up on screen.
+const root = new THREE.Group();
+root.rotation.x = -Math.PI / 2;
+scene.add(root);
+const partsGroup = new THREE.Group();
+const dimGroup = new THREE.Group();
+root.add(partsGroup, dimGroup);
+let grid = null;
+
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+let theme = {};
+function readTheme() {
+  theme = {
+    canvas: new THREE.Color(css('--canvas')), grid: new THREE.Color(css('--grid')),
+    ghost: new THREE.Color(css('--ghost')), ghostEdge: new THREE.Color(css('--ghost-edge')),
+    edge: new THREE.Color(css('--edge')), accent: new THREE.Color(css('--accent')),
+    select: new THREE.Color(css('--select')), dim: new THREE.Color(css('--dim')),
+  };
+  scene.background = theme.canvas;
+}
+readTheme();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { readTheme(); applyStyles(); buildDims(); requestRender(); });
+
+let needsRender = true;
+const requestRender = () => { needsRender = true; };
+controls.addEventListener('change', requestRender);
+
+function resize() {
+  const w = viewport.clientWidth, h = viewport.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  labelRenderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  requestRender();
+}
+new ResizeObserver(resize).observe(viewport);
+
+/* ---------------- loading & checking a project ---------------- */
+function toNum(v) { const n = Number(v); return Number.isFinite(n) ? n : NaN; }
+function vec3(v, fallback = [0, 0, 0]) {
+  if (!Array.isArray(v) || v.length !== 3) return fallback.slice();
+  return v.map((n) => { const x = toNum(n); return Number.isFinite(x) ? x : 0; });
+}
+function stepFixRef(f) { return typeof f === 'string' ? { id: f, quantity: null } : { id: f?.id, quantity: f?.quantity ?? null }; }
+
+function loadProject(data, sourceLabel) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('The file does not contain a project (expected { … } at the top level).');
+  const warn = [];
+  const P = data.project || {};
+  const anchorDefault = (P.positionsFrom || 'corner').toLowerCase();
+
+  // Materials
+  const materials = new Map();
+  (data.materials || []).forEach((m, i) => {
+    if (!m || !m.id) { warn.push(`Material #${i + 1} has no "id".`); return; }
+    materials.set(m.id, { id: m.id, name: m.name || m.id, type: (m.type || '').toLowerCase(), colour: m.colour || m.color || FALLBACK_COLOURS[i % FALLBACK_COLOURS.length] });
+  });
+  const ensureMaterial = (id) => {
+    if (!id) return null;
+    if (!materials.has(id)) {
+      if (materials.size) warn.push(`Material "${id}" is used but not listed under "materials".`);
+      materials.set(id, { id, name: id, type: '', colour: FALLBACK_COLOURS[materials.size % FALLBACK_COLOURS.length] });
+    }
+    return materials.get(id);
+  };
+
+  // Cut list
+  const cut = [], cutById = new Map();
+  (data.cutList || []).forEach((c, i) => {
+    if (!c || !c.id) { warn.push(`Cut-list row #${i + 1} has no "id".`); return; }
+    if (cutById.has(c.id)) { warn.push(`Cut-list id "${c.id}" is used twice.`); return; }
+    const row = {
+      id: String(c.id), name: c.name || c.id, material: c.material || '', notes: c.notes || '',
+      length: toNum(c.length), width: toNum(c.width), thickness: toNum(c.thickness),
+      quantity: c.quantity == null ? null : toNum(c.quantity), parts: [],
+    };
+    ensureMaterial(row.material);
+    cut.push(row); cutById.set(row.id, row);
+  });
+
+  // Parts
+  const parts = [], partById = new Map();
+  (data.parts || []).forEach((p, i) => {
+    if (!p || p.id == null) { warn.push(`Part #${i + 1} has no "id" – skipped.`); return; }
+    const id = String(p.id);
+    if (partById.has(id)) { warn.push(`Part id "${id}" is used twice – second one skipped.`); return; }
+    const row = p.cutListId != null ? cutById.get(String(p.cutListId)) : null;
+    if (p.cutListId == null) warn.push(`Part "${id}" has no "cutListId".`);
+    else if (!row) warn.push(`Part "${id}" points to cut-list row "${p.cutListId}", which doesn't exist.`);
+    const dim = (k) => { const v = p[k] != null ? toNum(p[k]) : (row ? row[k] : NaN); return v; };
+    const L = dim('length'), W = dim('width'), T = dim('thickness');
+    if (![L, W, T].every((v) => Number.isFinite(v) && v > 0)) { warn.push(`Part "${id}" is missing a valid length, width or thickness – skipped.`); return; }
+    if (row) ['length', 'width', 'thickness'].forEach((k) => {
+      if (p[k] != null && Number.isFinite(row[k]) && Math.abs(toNum(p[k]) - row[k]) > 0.01) warn.push(`Part "${id}" ${k} (${p[k]} mm) differs from cut-list row ${row.id} (${row[k]} mm).`);
+    });
+    let orient = (p.orientation || 'flat-x').toLowerCase();
+    orient = ORIENT_ALIASES[orient] || orient;
+    if (!ORIENTATIONS[orient]) { warn.push(`Part "${id}" has unknown orientation "${p.orientation}" – using flat-x.`); orient = 'flat-x'; }
+    const size = [0, 0, 0];
+    const axes = ORIENTATIONS[orient];
+    size[AXIS[axes[0]]] = L; size[AXIS[axes[1]]] = W; size[AXIS[axes[2]]] = T;
+    const pos = vec3(p.position);
+    const anchor = (p.positionFrom || anchorDefault).toLowerCase();
+    const centre = anchor.startsWith('centre') || anchor.startsWith('center') ? pos : pos.map((v, k) => v + size[k] / 2);
+    const material = ensureMaterial(p.material || row?.material || '') || { id: '', name: '—', colour: FALLBACK_COLOURS[i % FALLBACK_COLOURS.length], type: '' };
+    const part = {
+      id, name: p.name || id, cutListId: row ? row.id : (p.cutListId ?? null), row, material,
+      length: L, width: W, thickness: T, orientation: orient, size, centre, notes: p.notes || '',
+      rotation: Array.isArray(p.rotation) ? vec3(p.rotation) : null,
+      explode: Array.isArray(p.explode) ? vec3(p.explode) : null,
+    };
+    parts.push(part); partById.set(id, part);
+    if (row) row.parts.push(id);
+  });
+  cut.forEach((r) => {
+    if (r.quantity != null && r.parts.length && r.parts.length !== r.quantity) warn.push(`Cut-list row ${r.id} says quantity ${r.quantity}, but ${r.parts.length} part(s) use it.`);
+    if (r.quantity == null) r.quantity = r.parts.length || 1;
+  });
+
+  // Fixings
+  const fix = [], fixById = new Map();
+  (data.fixings || []).forEach((f, i) => {
+    if (!f || !f.id) { warn.push(`Fixing #${i + 1} has no "id".`); return; }
+    const item = { id: String(f.id), type: f.type || 'Fixing', size: f.size || '', quantity: toNum(f.quantity) || 0, joins: (f.joins || []).map(String), notes: f.notes || '' };
+    item.joins.forEach((pid) => { if (!partById.has(pid)) warn.push(`Fixing ${item.id} joins part "${pid}", which doesn't exist.`); });
+    fix.push(item); fixById.set(item.id, item);
+  });
+
+  // Steps
+  const steps = (data.steps || []).map((s, i) => ({
+    number: toNum(s.number) || i + 1, title: s.title || '', instruction: s.instruction || '',
+    add: (s.add || s.partsAdded || []).map(String),
+    highlight: s.highlight ? s.highlight.map(String) : null,
+    fixings: (s.fixings || []).map(stepFixRef),
+    tip: s.tip || '', warning: s.warning || '', tools: s.tools || [],
+  })).sort((a, b) => a.number - b.number);
+  const partStep = new Map();
+  steps.forEach((s, idx) => {
+    s.add.forEach((pid) => {
+      if (!partById.has(pid)) warn.push(`Step ${s.number} adds part "${pid}", which doesn't exist.`);
+      else if (partStep.has(pid)) warn.push(`Part "${pid}" is added in more than one step.`);
+      else partStep.set(pid, idx + 1);
+    });
+    (s.highlight || []).forEach((pid) => { if (!partById.has(pid)) warn.push(`Step ${s.number} highlights part "${pid}", which doesn't exist.`); });
+    s.fixings.forEach((f) => { if (!fixById.has(f.id)) warn.push(`Step ${s.number} uses fixing "${f.id}", which doesn't exist.`); });
+  });
+  if (steps.length) parts.forEach((p) => { if (!partStep.has(p.id)) warn.push(`Part "${p.id}" isn't added in any step (it only shows in the overview).`); });
+
+  Object.assign(S, {
+    project: { name: P.name || 'Untitled project', description: P.description || '', author: P.author || '', version: P.version || '', explodeFactor: toNum(P.explodeFactor) || 0.45, source: sourceLabel, format: data.format || '' },
+    parts, partById, cut, cutById, fix, fixById, materials, steps, partStep, warnings: warn,
+    step: 0, selected: new Set(), selCut: null, selFix: null,
+  });
+  buildScene();
+  document.title = S.project.name + ' – Woodwork Viewer';
+  $('#title').textContent = S.project.name;
+  $('#stepSlider').max = String(steps.length);
+  const badge = $('#warnBadge');
+  badge.hidden = !warn.length; badge.textContent = warn.length;
+  renderCut(); renderFix(); renderInfo();
+  setStep(0, { keepTab: true });
+  fitCamera();
+  setTab('step');
+}
+
+/* ---------------- building the 3D model ---------------- */
+function disposeGroup(g) {
+  g.traverse((o) => { o.geometry?.dispose?.(); if (o.material) [].concat(o.material).forEach((m) => m.dispose()); });
+  g.clear();
+}
+
+function buildScene() {
+  disposeGroup(partsGroup);
+  S.objs.clear();
+  const box = new THREE.Box3();
+  S.parts.forEach((p) => {
+    const g = new THREE.Group();
+    const geo = new THREE.BoxGeometry(p.size[0], p.size[1], p.size[2]);
+    const mat = new THREE.MeshStandardMaterial({ color: p.material.colour, roughness: 0.78, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.userData.partId = p.id;
+    const edgeMat = new THREE.LineBasicMaterial({ color: theme.edge });
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
+    g.add(mesh, edges);
+    g.position.set(...p.centre);
+    if (p.rotation) g.rotation.set(...p.rotation.map(THREE.MathUtils.degToRad), 'ZYX');
+    partsGroup.add(g);
+    g.updateMatrix();
+    geo.computeBoundingBox();
+    box.union(geo.boundingBox.clone().applyMatrix4(g.matrix));
+    const label = new THREE.CSS2DObject(document.createElement('div'));
+    label.element.className = 'part-label';
+    label.element.innerHTML = `<b>${esc(p.name)}</b>${num(p.length)} × ${num(p.width)} × ${num(p.thickness)}`;
+    label.visible = false;
+    g.add(label);
+    S.objs.set(p.id, { group: g, mesh, edges, mat, edgeMat, label, base: new THREE.Vector3(...p.centre), dir: new THREE.Vector3() });
+  });
+  if (box.isEmpty()) box.set(new THREE.Vector3(-300, -300, 0), new THREE.Vector3(300, 300, 600));
+  box.getCenter(S.centre); box.getSize(S.size);
+  // Exploded-view offsets: push each part away from the middle of the build.
+  const f = S.project.explodeFactor;
+  S.parts.forEach((p) => {
+    const o = S.objs.get(p.id);
+    if (p.explode) o.dir.set(...p.explode);
+    else o.dir.copy(o.base).sub(S.centre).multiplyScalar(f);
+  });
+  // Floor grid (100 mm squares)
+  if (grid) { scene.remove(grid); grid.geometry.dispose(); grid.material.dispose(); }
+  const span = Math.ceil((Math.max(S.size.x, S.size.y) * 2.2) / 200) * 200 + 400;
+  grid = new THREE.GridHelper(span, span / 100, theme.grid, theme.grid);
+  grid.material.transparent = true; grid.material.opacity = 0.7;
+  grid.position.set(S.centre.x, -0.5, -S.centre.y); // root turns (x,y,z) into (x,z,-y)
+  scene.add(grid);
+  applyExplode();
+}
+
+function fitCamera() {
+  const r = Math.max(S.size.length() / 2, 100);
+  const target = new THREE.Vector3(S.centre.x, S.centre.z, -S.centre.y);
+  const vfov = THREE.MathUtils.degToRad(camera.fov);
+  const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
+  const grow = S.exploded ? 1 + S.project.explodeFactor * 1.6 : 1;
+  const dist = (r * grow) / Math.sin(Math.min(vfov, hfov) / 2) * 1.12;
+  const dir = new THREE.Vector3(0.75, 0.62, 1.15).normalize();
+  camera.position.copy(target).addScaledVector(dir, dist);
+  camera.near = Math.max(1, dist / 200); camera.far = dist * 50;
+  camera.updateProjectionMatrix();
+  controls.target.copy(target);
+  controls.minDistance = r * 0.15; controls.maxDistance = dist * 6;
+  controls.update();
+  requestRender();
+}
+
+/* ---------------- step / selection display ---------------- */
+function stepStatus(pid) {
+  if (S.step === 0) return 'normal';
+  const added = S.partStep.get(pid);
+  if (added == null || added > S.step) return 'hidden';
+  const st = S.steps[S.step - 1];
+  const hl = st.highlight || st.add;
+  return hl.includes(pid) ? 'current' : 'context';
+}
+
+function applyStyles() {
+  const anySel = S.selected.size > 0;
+  S.parts.forEach((p) => {
+    const o = S.objs.get(p.id);
+    const status = stepStatus(p.id);
+    const sel = S.selected.has(p.id);
+    o.group.visible = status !== 'hidden' || sel;
+    const ghost = status === 'hidden' && sel;
+    const m = o.mat;
+    m.transparent = ghost; m.opacity = ghost ? 0.35 : 1; m.depthWrite = !ghost;
+    m.emissive.setRGB(0, 0, 0); m.emissiveIntensity = 1;
+    if (status === 'context' && !sel) {
+      m.color.copy(theme.ghost); o.edgeMat.color.copy(theme.ghostEdge);
+    } else {
+      m.color.set(p.material.colour);
+      o.edgeMat.color.copy(theme.edge);
+    }
+    if (status === 'current' && !sel) { m.emissive.copy(theme.accent); m.emissiveIntensity = 0.12; o.edgeMat.color.copy(theme.accent); }
+    if (sel) { m.color.lerp(theme.select, 0.55); m.emissive.copy(theme.select); m.emissiveIntensity = 0.2; o.edgeMat.color.copy(theme.select); }
+    m.needsUpdate = true;
+    // Part size labels (only when "Dimensions" is on)
+    let showLabel = false;
+    if (S.dims) showLabel = anySel ? sel : status === 'current';
+    o.label.visible = showLabel && o.group.visible;
+    o.label.element.classList.toggle('sel', sel);
+  });
+  // Selection bar
+  const bar = $('#selbar');
+  if (anySel) {
+    let text;
+    if (S.selCut) { const r = S.cutById.get(S.selCut); text = `${r.id} · ${r.name} (${S.selected.size})`; }
+    else if (S.selFix) { const f = S.fixById.get(S.selFix); text = `${f.type} ${f.size}`; }
+    else { const p = S.partById.get([...S.selected][0]); text = S.selected.size === 1 ? `${p.name} · ${num(p.length)} × ${num(p.width)} × ${num(p.thickness)}` : `${S.selected.size} parts`; }
+    $('#selWhat').textContent = text;
+    bar.classList.add('show');
+  } else bar.classList.remove('show');
+  requestRender();
+}
+
+function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+function applyExplode() {
+  const k = easeInOut(S.explodeT);
+  S.objs.forEach((o) => { o.group.position.copy(o.base).addScaledVector(o.dir, k); });
+}
+
+/* ---------------- dimension lines ---------------- */
+function makeLabel(text, cls, pos) {
+  const el = document.createElement('div');
+  el.className = cls; el.textContent = text;
+  const obj = new THREE.CSS2DObject(el);
+  obj.position.copy(pos);
+  return obj;
+}
+function buildDims() {
+  dimGroup.children.slice().forEach((c) => { c.geometry?.dispose?.(); c.material?.dispose?.(); });
+  dimGroup.clear();
+  if (!S.dims) { requestRender(); return; }
+  const box = new THREE.Box3();
+  S.objs.forEach((o) => {
+    if (!o.group.visible || o.mat.transparent) return;
+    o.group.updateMatrix();
+    box.union(o.mesh.geometry.boundingBox.clone().applyMatrix4(o.group.matrix));
+  });
+  // Overall sizes only make sense when assembled; part labels still show when exploded.
+  if (box.isEmpty() || S.explodeT > 0) { requestRender(); return; }
+  const { min, max } = box;
+  const size = box.getSize(new THREE.Vector3());
+  const off = Math.max(40, Math.max(size.x, size.y, size.z) * 0.1);
+  const t = off * 0.18;
+  const pts = [];
+  const seg = (a, b) => pts.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+  // Width (x) along the front, at floor level
+  const yF = min.y - off;
+  seg([min.x, min.y, min.z], [min.x, yF - t, min.z]); seg([max.x, min.y, min.z], [max.x, yF - t, min.z]);
+  seg([min.x, yF, min.z], [max.x, yF, min.z]);
+  seg([min.x - t, yF + t, min.z], [min.x + t, yF - t, min.z]); seg([max.x - t, yF + t, min.z], [max.x + t, yF - t, min.z]);
+  // Depth (y) along the right-hand side, at floor level
+  const xR = max.x + off;
+  seg([max.x, min.y, min.z], [xR + t, min.y, min.z]); seg([max.x, max.y, min.z], [xR + t, max.y, min.z]);
+  seg([xR, min.y, min.z], [xR, max.y, min.z]);
+  seg([xR - t, min.y - t, min.z], [xR + t, min.y + t, min.z]); seg([xR - t, max.y - t, min.z], [xR + t, max.y + t, min.z]);
+  // Height (z) up the front-right corner
+  seg([max.x, min.y, max.z], [xR + t, min.y, max.z]);
+  seg([xR, min.y, min.z], [xR, min.y, max.z]);
+  seg([xR - t, min.y, min.z - t], [xR + t, min.y, min.z + t]); seg([xR - t, min.y, max.z - t], [xR + t, min.y, max.z + t]);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: theme.dim, depthTest: false, transparent: true }));
+  lines.renderOrder = 10;
+  dimGroup.add(lines);
+  dimGroup.add(makeLabel('W ' + mm(size.x), 'dim-label', new THREE.Vector3((min.x + max.x) / 2, yF, min.z)));
+  dimGroup.add(makeLabel('D ' + mm(size.y), 'dim-label', new THREE.Vector3(xR, (min.y + max.y) / 2, min.z)));
+  dimGroup.add(makeLabel('H ' + mm(size.z), 'dim-label', new THREE.Vector3(xR, min.y, (min.z + max.z) / 2)));
+  requestRender();
+}
+
+/* ---------------- panel rendering ---------------- */
+function formatInstruction(text) {
+  const lines = [].concat(text).join('\n').split(/\n/);
+  let html = '', list = false;
+  lines.forEach((ln) => {
+    const t = ln.trim();
+    const bullet = /^[-•*]\s+/.test(t);
+    if (bullet && !list) { html += '<ul>'; list = true; }
+    if (!bullet && list) { html += '</ul>'; list = false; }
+    if (!t) return;
+    html += bullet ? `<li>${esc(t.replace(/^[-•*]\s+/, ''))}</li>` : `<p>${esc(t)}</p>`;
+  });
+  if (list) html += '</ul>';
+  return html;
+}
+function partChip(pid, on) {
+  const p = S.partById.get(pid);
+  if (!p) return '';
+  const sel = S.selected.has(pid) && !S.selCut && !S.selFix;
+  return `<button class="chip ${on ? 'on' : ''} ${sel ? 'sel' : ''}" data-part="${esc(pid)}"><span class="swatch" style="background:${esc(p.material.colour)}"></span>${esc(p.name)}</button>`;
+}
+function fixLine(f, qty) {
+  return `<div class="fixrow"><span class="qty">${qty != null ? num(qty) + '×' : ''}</span><span><b>${esc(f.size)}</b> ${esc(f.type)}${f.notes ? `<span class="sub muted small"> – ${esc(f.notes)}</span>` : ''}</span></div>`;
+}
+
+function renderStep() {
+  const el = $('#tab-step');
+  if (S.step === 0) {
+    const d = S.size;
+    el.innerHTML = `
+      <h2>${esc(S.project.name)}</h2>
+      ${S.project.description ? `<p>${esc(S.project.description)}</p>` : ''}
+      <dl class="kv">
+        <dt>Overall size</dt><dd>${num(d.x)} W × ${num(d.y)} D × ${num(d.z)} H mm</dd>
+        <dt>Parts</dt><dd>${S.parts.length} (${S.cut.length} cut-list rows)</dd>
+        <dt>Steps</dt><dd>${S.steps.length}</dd>
+      </dl>
+      ${S.steps.length ? `<p class="muted">This is the finished build. Press <b>Next</b> to start step 1.</p>
+      <div class="btnrow"><button class="btn primary" data-goto="1">Start step 1 ›</button></div>` : '<p class="muted">This project has no steps.</p>'}
+      ${S.warnings.length ? `<div class="note warn"><b>${S.warnings.length} problem(s) found in the project file</b>See the Info tab for details.</div>` : ''}`;
+    return;
+  }
+  const st = S.steps[S.step - 1];
+  const hl = st.highlight || st.add;
+  const extra = hl.filter((id) => !st.add.includes(id));
+  el.innerHTML = `
+    <h2>Step ${esc(st.number)}${st.title ? ': ' + esc(st.title) : ''}</h2>
+    ${formatInstruction(st.instruction)}
+    ${st.warning ? `<div class="note danger"><b>Safety</b>${esc(st.warning)}</div>` : ''}
+    ${st.tip ? `<div class="note tip"><b>Tip</b>${esc(st.tip)}</div>` : ''}
+    ${st.add.length ? `<h3>Parts added</h3><div class="chips">${st.add.map((id) => partChip(id, true)).join('')}</div>` : ''}
+    ${extra.length ? `<h3>Also look at</h3><div class="chips">${extra.map((id) => partChip(id, true)).join('')}</div>` : ''}
+    ${st.fixings.length ? `<h3>Fixings</h3>${st.fixings.map((r) => { const f = S.fixById.get(r.id); return f ? fixLine(f, r.quantity ?? f.quantity) : ''; }).join('')}` : ''}
+    ${st.tools && st.tools.length ? `<h3>Tools</h3><ul>${[].concat(st.tools).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    <div class="btnrow" style="margin-top:16px">
+      ${S.step < S.steps.length ? `<button class="btn primary" data-goto="${S.step + 1}">Next step ›</button>` : `<button class="btn" data-goto="0">Back to overview</button>`}
+    </div>`;
+}
+
+function renderPart() {
+  const el = $('#tab-part');
+  if (!S.selected.size) { el.innerHTML = `<div class="empty">Tap a part in the 3D view, or a row in the cut list, to see its details here.</div>`; return; }
+  const ids = [...S.selected];
+  const head = S.selCut ? `<p class="muted small">Cut-list row ${esc(S.selCut)} – ${ids.length} part(s)</p>`
+    : S.selFix ? `<p class="muted small">Parts joined by ${esc(S.fixById.get(S.selFix).size)} ${esc(S.fixById.get(S.selFix).type)}</p>` : '';
+  el.innerHTML = head + ids.map((pid) => {
+    const p = S.partById.get(pid);
+    const r = p.row;
+    const stepIdx = S.partStep.get(pid);
+    const st = stepIdx ? S.steps[stepIdx - 1] : null;
+    const fixes = S.fix.filter((f) => f.joins.includes(pid));
+    return `<div class="card sel">
+      <h2>${esc(p.name)}</h2>
+      <dl class="kv">
+        <dt>Part ID</dt><dd>${esc(p.id)}</dd>
+        <dt>Material</dt><dd><span class="swatch" style="background:${esc(p.material.colour)}"></span>${esc(p.material.name)}</dd>
+        <dt>Length</dt><dd>${mm(p.length)}</dd>
+        <dt>Width</dt><dd>${mm(p.width)}</dd>
+        <dt>Thickness</dt><dd>${mm(p.thickness)}</dd>
+        ${st ? `<dt>Fitted in</dt><dd><button class="btn" style="min-height:32px;padding:0 10px" data-goto="${stepIdx}">Step ${esc(st.number)}${st.title ? ' – ' + esc(st.title) : ''}</button></dd>` : ''}
+      </dl>
+      ${p.notes ? `<p class="small">${esc(p.notes)}</p>` : ''}
+      <h3>Cut-list entry</h3>
+      ${r ? `<table><tbody><tr class="click" data-cut="${esc(r.id)}" tabindex="0">
+        <td><b>${esc(r.id)}</b></td><td>${esc(r.name)}<span class="sub">${esc(S.materials.get(r.material)?.name || r.material)}</span></td>
+        <td class="num">${num(r.quantity)}×</td><td class="num">${num(r.length)} × ${num(r.width)} × ${num(r.thickness)}</td></tr></tbody></table>
+        ${r.notes ? `<p class="small muted" style="margin-top:6px">${esc(r.notes)}</p>` : ''}` : '<p class="muted small">Not linked to a cut-list row.</p>'}
+      ${fixes.length ? `<h3>Fixings</h3>${fixes.map((f) => fixLine(f, f.quantity)).join('')}` : ''}
+    </div>`;
+  }).join('');
+}
+
+function renderCut() {
+  const el = $('#tab-cut');
+  if (!S.cut.length) { el.innerHTML = '<div class="empty">This project has no cut list.</div>'; return; }
+  // Totals by material: sheet = area, timber = length
+  const totals = new Map();
+  S.cut.forEach((r) => {
+    const m = S.materials.get(r.material) || { id: r.material, name: r.material || '—', type: '' };
+    const t = totals.get(m.id) || { m, area: 0, len: 0, pieces: 0 };
+    t.area += (r.length * r.width * r.quantity) / 1e6; t.len += (r.length * r.quantity) / 1000; t.pieces += r.quantity;
+    totals.set(m.id, t);
+  });
+  el.innerHTML = `
+    <p class="muted small">All sizes in mm: length × width × thickness. Tap a row to highlight the part.</p>
+    <table>
+      <thead><tr><th>Ref</th><th>Part</th><th class="num">Qty</th><th class="num">L × W × T</th></tr></thead>
+      <tbody>${S.cut.map((r) => `
+        <tr class="click ${S.selCut === r.id ? 'sel' : ''}" data-cut="${esc(r.id)}" tabindex="0">
+          <td><b>${esc(r.id)}</b></td>
+          <td>${esc(r.name)}<span class="sub"><span class="swatch" style="background:${esc(S.materials.get(r.material)?.colour || '#ccc')}"></span>${esc(S.materials.get(r.material)?.name || r.material)}</span>${r.notes ? `<span class="sub">${esc(r.notes)}</span>` : ''}</td>
+          <td class="num">${num(r.quantity)}</td>
+          <td class="num">${num(r.length)} × ${num(r.width)} × ${num(r.thickness)}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    <h3>Material totals (before waste)</h3>
+    <table><tbody>${[...totals.values()].map((t) => `<tr><td><span class="swatch" style="background:${esc(t.m.colour || '#ccc')}"></span>${esc(t.m.name)}</td>
+      <td class="num">${t.m.type === 'sheet' ? t.area.toFixed(2) + ' m²' : t.m.type === 'timber' ? t.len.toFixed(2) + ' m run' : t.pieces + ' pcs'}</td></tr>`).join('')}</tbody></table>
+    <p class="muted small" style="margin-top:8px">Add 10–15% for saw kerf, offcuts and defects.</p>`;
+}
+
+function renderFix() {
+  const el = $('#tab-fix');
+  if (!S.fix.length) { el.innerHTML = '<div class="empty">This project lists no fixings.</div>'; return; }
+  const shop = new Map();
+  S.fix.forEach((f) => { const k = f.type + '|' + f.size; const s = shop.get(k) || { type: f.type, size: f.size, qty: 0 }; s.qty += f.quantity; shop.set(k, s); });
+  el.innerHTML = `
+    <h3 style="margin-top:0">Shopping list</h3>
+    ${[...shop.values()].map((s) => `<div class="fixrow"><span class="qty">${num(s.qty)}×</span><span><b>${esc(s.size)}</b> ${esc(s.type)}</span></div>`).join('')}
+    <h3>Where each fixing goes</h3>
+    <p class="muted small">Tap one to highlight the parts it joins.</p>
+    ${S.fix.map((f) => `<div class="card click ${S.selFix === f.id ? 'sel' : ''}" data-fix="${esc(f.id)}" tabindex="0" style="cursor:pointer">
+      <div><b>${num(f.quantity)}× ${esc(f.size)}</b> ${esc(f.type)} <span class="muted small">(${esc(f.id)})</span></div>
+      ${f.joins.length ? `<div class="small muted">Joins: ${f.joins.map((id) => esc(S.partById.get(id)?.name || id)).join(', ')}</div>` : ''}
+      ${f.notes ? `<div class="small">${esc(f.notes)}</div>` : ''}
+    </div>`).join('')}`;
+}
+
+function renderInfo() {
+  const el = $('#tab-info');
+  const P = S.project;
+  el.innerHTML = `
+    <h2>${esc(P.name)}</h2>
+    <dl class="kv">
+      ${P.author ? `<dt>Author</dt><dd>${esc(P.author)}</dd>` : ''}
+      ${P.version ? `<dt>Version</dt><dd>${esc(P.version)}</dd>` : ''}
+      <dt>Loaded from</dt><dd>${esc(P.source)}</dd>
+    </dl>
+    <div class="btnrow">
+      <button class="btn primary" data-action="open">Open project file…</button>
+      <button class="btn" data-action="sample">Load test project</button>
+    </div>
+    <h3>Project file check</h3>
+    ${S.warnings.length ? S.warnings.map((w) => `<div class="note warn">${esc(w)}</div>`).join('') : '<div class="note tip">No problems found.</div>'}
+    <h3>Using the viewer</h3>
+    <ul class="small">
+      <li><b>Rotate:</b> drag with one finger (or left mouse).</li>
+      <li><b>Zoom:</b> pinch (or mouse wheel).</li>
+      <li><b>Pan:</b> drag with two fingers (or right mouse).</li>
+      <li><b>Steps:</b> Prev / Next or the slider. Parts for the current step are in colour, earlier parts grey, later parts hidden. Step 0 is the finished build.</li>
+      <li><b>Tap a part</b> for its size and cut-list entry. Tap empty space to clear.</li>
+      <li><b>Exploded</b> pulls the parts apart; <b>Dimensions</b> shows overall sizes and labels the step's parts.</li>
+      <li>On a computer you can also drag a project file onto the page, and use the ← → keys for steps.</li>
+      <li>The last project you opened is remembered on this device.</li>
+    </ul>
+    <p class="muted small">All measurements in millimetres.</p>`;
+}
+
+function renderAllDynamic() { renderStep(); renderPart(); renderCut(); renderFix(); }
+
+/* ---------------- actions ---------------- */
+function setTab(name) {
+  S.tab = name;
+  document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+  document.querySelectorAll('.content').forEach((c) => { c.hidden = c.id !== 'tab-' + name; });
+  if (document.body.classList.contains('collapsed')) toggleCollapse(false);
+}
+
+function setStep(n, opts = {}) {
+  n = Math.max(0, Math.min(S.steps.length, n | 0));
+  S.step = n;
+  S.selected = new Set(); S.selCut = null; S.selFix = null;
+  $('#stepSlider').value = String(n);
+  $('#prevBtn').disabled = n === 0;
+  $('#nextBtn').disabled = n === S.steps.length;
+  const st = n ? S.steps[n - 1] : null;
+  $('#stepTitle').textContent = st ? `Step ${st.number}${st.title ? ': ' + st.title : ''}` : 'Overview – finished build';
+  $('#stepCount').textContent = S.steps.length ? `${n} / ${S.steps.length}` : '';
+  applyStyles(); buildDims(); renderAllDynamic();
+  if (!opts.keepTab) setTab('step');
+  $('#tab-step').scrollTop = 0;
+}
+
+function select(ids, { cut = null, fix = null, source = '' } = {}) {
+  S.selected = new Set(ids); S.selCut = cut; S.selFix = fix;
+  applyStyles(); buildDims(); renderAllDynamic();
+  if (source === 'model' || source === 'chip' || source === 'bar') setTab('part');
+}
+function clearSelection() { if (S.selected.size) select([]); }
+
+function toggleCollapse(force) {
+  const c = document.body.classList.toggle('collapsed', force);
+  $('#collapseBtn').textContent = c ? '▴' : '▾';
+}
+
+function showToast(msg, error = false) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.toggle('error', error); t.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => t.classList.remove('show'), error ? 7000 : 3000);
+}
+
+function openText(text, label, remember = true) {
+  let data;
+  try { data = JSON.parse(text); }
+  catch (e) { showToast('That file isn\'t a valid project file (JSON error: ' + e.message + ')', true); return false; }
+  try { loadProject(data, label); }
+  catch (e) { console.error(e); showToast('Could not open project: ' + e.message, true); return false; }
+  if (remember) { try { localStorage.setItem(STORE_KEY, JSON.stringify({ label, text })); } catch (e) { /* storage unavailable or full */ } }
+  showToast('Opened “' + S.project.name + '”' + (S.warnings.length ? ` – ${S.warnings.length} problem(s), see Info` : ''));
+  return true;
+}
+function openFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => openText(String(reader.result), file.name);
+  reader.onerror = () => showToast('Could not read that file.', true);
+  reader.readAsText(file);
+}
+function loadSample(remember = true) {
+  const text = $('#sample-project').textContent;
+  if (remember) { try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ } }
+  try { loadProject(JSON.parse(text), 'Built-in test project'); }
+  catch (e) { showToast('The built-in test project failed to load: ' + e.message, true); }
+}
+
+/* ---------------- events ---------------- */
+$('#openBtn').addEventListener('click', () => $('#fileInput').click());
+$('#fileInput').addEventListener('change', (e) => { openFile(e.target.files[0]); e.target.value = ''; });
+$('#prevBtn').addEventListener('click', () => setStep(S.step - 1));
+$('#nextBtn').addEventListener('click', () => setStep(S.step + 1));
+$('#stepSlider').addEventListener('input', (e) => setStep(Number(e.target.value)));
+$('#collapseBtn').addEventListener('click', () => { toggleCollapse(); });
+$('#resetBtn').addEventListener('click', fitCamera);
+$('#explodeBtn').addEventListener('click', (e) => {
+  S.exploded = !S.exploded; e.currentTarget.setAttribute('aria-pressed', String(S.exploded));
+  // Pull the camera back (or in) so the spread-out parts stay on screen; keeps your viewing angle.
+  const k = 1 + S.project.explodeFactor * 1.6;
+  const off = camera.position.clone().sub(controls.target).multiplyScalar(S.exploded ? k : 1 / k);
+  camera.position.copy(controls.target).add(off);
+  controls.maxDistance = Math.max(controls.maxDistance, off.length() * 2);
+  controls.update(); requestRender();
+});
+$('#dimsBtn').addEventListener('click', (e) => { S.dims = !S.dims; e.currentTarget.setAttribute('aria-pressed', String(S.dims)); applyStyles(); buildDims(); });
+$('#selClear').addEventListener('click', clearSelection);
+$('#selWhat').addEventListener('click', () => setTab('part'));
+document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => setTab(t.dataset.tab)));
+
+// Clicks inside the panel (chips, rows, buttons) – one handler for everything
+$('#panel').addEventListener('click', (e) => {
+  const t = e.target.closest('[data-part],[data-cut],[data-fix],[data-goto],[data-action]');
+  if (!t) return;
+  if (t.dataset.goto != null) return setStep(Number(t.dataset.goto));
+  if (t.dataset.action === 'open') return $('#fileInput').click();
+  if (t.dataset.action === 'sample') return loadSample(true);
+  if (t.dataset.part) return select([t.dataset.part], { source: 'chip' });
+  if (t.dataset.cut) {
+    const r = S.cutById.get(t.dataset.cut);
+    if (S.selCut === r.id) return clearSelection();
+    if (!r.parts.length) return showToast('No parts in the model use cut-list row ' + r.id);
+    return select(r.parts, { cut: r.id, source: S.tab === 'part' ? 'bar' : 'cut' });
+  }
+  if (t.dataset.fix) {
+    const f = S.fixById.get(t.dataset.fix);
+    if (S.selFix === f.id) return clearSelection();
+    return select(f.joins.filter((id) => S.partById.has(id)), { fix: f.id, source: 'fix' });
+  }
+});
+$('#panel').addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-cut],[data-fix]')) { e.preventDefault(); e.target.click(); }
+});
+
+// Tap/click a part in 3D (ignored if the pointer moved – that was a rotate)
+const raycaster = new THREE.Raycaster();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
+  $('#hint').classList.add('gone');
+});
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!down || down.id !== e.pointerId) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+  const quick = performance.now() - down.t < 600;
+  down = null;
+  if (moved > 6 || !quick || e.button > 0) return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  const ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const meshes = [];
+  S.objs.forEach((o) => { if (o.group.visible && !o.mat.transparent) meshes.push(o.mesh); });
+  const hit = raycaster.intersectObjects(meshes, false)[0];
+  if (hit) {
+    const pid = hit.object.userData.partId;
+    if (S.selected.size === 1 && S.selected.has(pid) && !S.selCut && !S.selFix) clearSelection();
+    else select([pid], { source: 'model' });
+  } else clearSelection();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input,textarea')) return;
+  if (e.key === 'ArrowRight') setStep(S.step + 1);
+  else if (e.key === 'ArrowLeft') setStep(S.step - 1);
+  else if (e.key === 'Escape') clearSelection();
+});
+
+// Drag & drop a project file (desktop)
+let dragDepth = 0;
+window.addEventListener('dragenter', (e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { dragDepth++; $('#drop').classList.add('show'); e.preventDefault(); } });
+window.addEventListener('dragover', (e) => e.preventDefault());
+window.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $('#drop').classList.remove('show'); });
+window.addEventListener('drop', (e) => { e.preventDefault(); dragDepth = 0; $('#drop').classList.remove('show'); openFile(e.dataTransfer?.files?.[0]); });
+
+/* ---------------- render loop ---------------- */
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const target = S.exploded ? 1 : 0;
+  if (S.explodeT !== target) {
+    const stepAmt = dt * 1.6;
+    S.explodeT = target > S.explodeT ? Math.min(1, S.explodeT + stepAmt) : Math.max(0, S.explodeT - stepAmt);
+    applyExplode();
+    if (S.dims) buildDims();
+    needsRender = true;
+  }
+  if (controls.update()) needsRender = true;
+  if (needsRender) {
+    renderer.render(scene, camera);
+    labelRenderer.render(scene, camera);
+    needsRender = false;
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------------- start-up ---------------- */
+async function start() {
+  resize();
+  requestAnimationFrame(frame);
+  const url = new URLSearchParams(location.search).get('project');
+  if (url) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (openText(await res.text(), url, false)) return;
+    } catch (e) { showToast('Could not load ' + url + ' (' + e.message + '). Showing the test project.', true); }
+  } else {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { saved = null; }
+    if (saved && saved.text) {
+      try { loadProject(JSON.parse(saved.text), saved.label + ' (remembered)'); return; }
+      catch (e) { /* fall back to sample */ }
+    }
+  }
+  loadSample(false);
+}
+start();
+setTimeout(() => $('#hint').classList.add('gone'), 7000);
+})();
+</script>
+</body>
+</html>
