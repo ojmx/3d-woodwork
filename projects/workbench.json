@@ -1389,7 +1389,7 @@
    "id": "F01",
    "type": "Wood screw",
    "size": "5 × 80 mm",
-   "quantity": 120,
+   "quantity": 110,
    "joins": [
     "BR-F",
     "BR-B",
@@ -1414,9 +1414,65 @@
     "TRIM-1",
     "TRIM-2",
     "CLT-L",
-    "CLT-R"
+    "CLT-R",
+    "PAD-FL1",
+    "PAD-FL2",
+    "PAD-FR1",
+    "PAD-FR2",
+    "PAD-BL1",
+    "PAD-BL2",
+    "PAD-BR1",
+    "PAD-BR2"
    ],
-   "notes": "Estimate – buy a box of 200. Pre-drill near ends."
+   "notes": "Estimate – buy a box of 200. Rail ends, legs through the cross rails, top cross rails, cleats, castor pads. Pre-drill near ends."
+  },
+  {
+   "id": "F12",
+   "type": "Wood screw",
+   "size": "5 × 70 mm",
+   "quantity": 38,
+   "joins": [
+    "LEG-F38",
+    "LEG-B38",
+    "LEG-F880",
+    "LEG-B880",
+    "LEG-F1692",
+    "LEG-B1692",
+    "LEG-F2273",
+    "LEG-B2273",
+    "BR-F",
+    "BR-B",
+    "TR-B",
+    "TR-F",
+    "FB-FL1",
+    "FB-FL2",
+    "FB-FR1",
+    "FB-FR2",
+    "FB-BL1",
+    "FB-BL2",
+    "FB-BR1",
+    "FB-BR2"
+   ],
+   "notes": "Long rails and top rails into the legs (rail + leg is only 76 mm, so 80 mm would poke through), and laminating the foot blocks."
+  },
+  {
+   "id": "F13",
+   "type": "Wood screw",
+   "size": "5 × 120 mm",
+   "quantity": 8,
+   "joins": [
+    "FB-FL1",
+    "FB-FL2",
+    "FB-FR1",
+    "FB-FR2",
+    "FB-BL1",
+    "FB-BL2",
+    "FB-BR1",
+    "FB-BR2",
+    "BR-F",
+    "BR-B"
+   ],
+   "notes": "Foot blocks to the bottom rail, 2 per block (89 mm rail + 31 mm into the block)."
   },
   {
    "id": "F02",
@@ -1443,18 +1499,28 @@
    "id": "F03",
    "type": "Wood screw",
    "size": "4 × 30 mm",
-   "quantity": 60,
+   "quantity": 40,
    "joins": [
     "TOP-U",
-    "TOP-L",
-    "TTRACK"
+    "TOP-L"
    ],
-   "notes": "Upper layer from below on a 300 mm grid, plus T-track."
+   "notes": "Upper layer from below on a 300 mm grid: 12 mm bite, stops 6 mm below the surface."
+  },
+  {
+   "id": "F14",
+   "type": "Countersunk wood screw",
+   "size": "4 × 16 mm",
+   "quantity": 16,
+   "joins": [
+    "TTRACK",
+    "TOP-U"
+   ],
+   "notes": "T-track, about one every 100 mm. Only 23.5 mm of MDF under the groove, so a 30 mm screw would break through. Use the track's own screws if supplied."
   },
   {
    "id": "F04",
    "type": "M8 coach bolt, washer, nut",
-   "size": "M8",
+   "size": "M8 × 50 mm (to confirm)",
    "quantity": 16,
    "joins": [
     "CAS-FL",
@@ -1470,25 +1536,35 @@
     "PAD-BR1",
     "PAD-BR2"
    ],
-   "notes": "4 per castor."
+   "notes": "4 per castor. 50 mm if every hole clears the rails; 140 mm for any hole that also passes through a rail. Confirm against the castor's top plate (size, hole spacing, hole diameter, thickness)."
   },
   {
    "id": "F05",
    "type": "M8 bolt, large washer, nylon lock nut",
-   "size": "M8",
-   "quantity": 8,
+   "size": "M8 × 130 mm, or 1 m of M8 threaded rod",
+   "quantity": 4,
    "joins": [
     "SAWSH",
-    "SAW",
     "CLT-L",
     "CLT-R"
    ],
-   "notes": "4 for the shelf slots, 4 for the saw's roll cage."
+   "notes": "Saw shelf slots: 18 mm shelf + 89 mm cleat + any 18 mm OSB packers. Length depends on the packer stack, known only when levelling the saw – threaded rod cut to length avoids guessing."
+  },
+  {
+   "id": "F15",
+   "type": "M8 bolt, large washer, nylon lock nut",
+   "size": "M8 × 50 mm (to confirm)",
+   "quantity": 4,
+   "joins": [
+    "SAW",
+    "SAWSH"
+   ],
+   "notes": "Saw roll cage to the shelf. Confirm the cage's thickness and hole diameter at the stand's mounting points."
   },
   {
    "id": "F06",
-   "type": "M12 levelling foot + T-nut",
-   "size": "M12, ~60 mm thread",
+   "type": "M12 levelling foot + 4-prong T-nut",
+   "size": "M12, 100 mm thread",
    "quantity": 4,
    "joins": [
     "FOOT-FL",
@@ -1503,38 +1579,64 @@
     "FB-BL2",
     "FB-BR1",
     "FB-BR2"
-   ]
+   ],
+   "notes": "The blocks end 85 mm above the floor, so a 60 mm thread can't reach it. Fit the T-nut in the underside of the block, with a clearance hole above for the thread."
   },
   {
    "id": "F07",
    "type": "M10 coach bolt, washer, nut",
-   "size": "M10",
+   "size": "M10 × 100–120 mm (to confirm)",
    "quantity": 4,
    "joins": [
     "VICE",
     "TOP-U",
     "TOP-L"
-   ]
+   ],
+   "notes": "About 29 mm of top (after the head recess) + packers + vice flange + washer, nut and 2–3 threads. Confirm from the vice: flange-to-jaw-top height, flange thickness, hole size (some take M12)."
+  },
+  {
+   "id": "F16",
+   "type": "Countersunk wood screw",
+   "size": "5 × 40 mm (to confirm)",
+   "quantity": 4,
+   "joins": [
+    "JAW-1",
+    "JAW-2",
+    "VICE"
+   ],
+   "notes": "Vice jaw plate into the CLS outer jaw. Confirm against the jaw plate's thickness and hole size."
   },
   {
    "id": "F08",
    "type": "M6 hex bolt, washer, wing nut",
-   "size": "M6",
+   "size": "M6 × 60 mm",
    "quantity": 6,
    "joins": [
     "TTRACK"
    ],
-   "notes": "T-bolts for the track and featherboards."
+   "notes": "T-bolts. 60 mm suits the 38 mm CLS featherboards; check what the other four will hold, and that the track takes M6 heads."
   },
   {
    "id": "F09",
    "type": "Countersunk machine screw",
-   "size": "to match router sub-base",
+   "size": "Thread to match the sub-base screw, about 8–10 mm longer",
    "quantity": 4,
    "joins": [
     "ROUTER",
     "PLATE"
-   ]
+   ],
+   "notes": "New length = original − sub-base thickness + plate thickness."
+  },
+  {
+   "id": "F17",
+   "type": "Pan-head wood screw",
+   "size": "4 × 25 mm (to confirm)",
+   "quantity": 4,
+   "joins": [
+    "NVR",
+    "TR-F"
+   ],
+   "notes": "NVR switch to the front rail. Confirm against the switch's mounting holes."
   },
   {
    "id": "F10",
@@ -1596,13 +1698,17 @@
    ],
    "fixings": [
     "F04",
+    {
+     "id": "F01",
+     "quantity": 16
+    },
     "F10"
    ]
   },
   {
    "number": 3,
    "title": "Foot blocks and levelling feet",
-   "instruction": "Glue two 120 mm CLS offcuts face to face to make each 76 mm block. Fix one under the bottom long rail beside each castor, about 150 mm in from the corner.\n- Drill for the M12 T-nut, hammer it in from above, screw the foot in from below.\n- Turn the frame upright, wind the feet down until the wheels just lift, and level it both ways with the 1200 mm level.",
+   "instruction": "Glue two 120 mm CLS offcuts face to face to make each 76 mm block. Fix one under the bottom long rail beside each castor, about 150 mm in from the corner.\n- Screw the two layers together with 5 × 70 mm screws, then fix each block up into the rail with two 5 × 120 mm screws.\n- Drill a clearance hole through the block, hammer the M12 T-nut into the underside, and screw the foot (100 mm thread) in from below. A 60 mm thread can't reach the floor from these blocks.\n- Turn the frame upright, wind the feet down until the wheels just lift, and level it both ways with the 1200 mm level.",
    "add": [
     "FB-FL1",
     "FB-FL2",
@@ -1619,6 +1725,11 @@
    ],
    "fixings": [
     "F06",
+    {
+     "id": "F12",
+     "quantity": 8
+    },
+    "F13",
     "F10"
    ],
    "tip": "Mark the floor round each foot with tape so you can return to the same level spot."
@@ -1626,7 +1737,7 @@
   {
    "number": 4,
    "title": "Legs",
-   "instruction": "Stage 2. Cut all eight legs to your leg length and check they match.\n- Stand each leg inside the base frame against the long rail, at 0, 880, 1800 and 2400 mm, 89 mm face along the bench. The legs at 880 go on the bench side of their cross rail.\n- Two 5 × 80 mm screws through the long rail and two through the cross rail.\n- Check each leg plumb on two faces before the glue grabs.",
+   "instruction": "Stage 2. Cut all eight legs to your leg length and check they match.\n- Stand each leg inside the base frame against the long rail, at 0, 880, 1800 and 2400 mm, 89 mm face along the bench. The legs at 880 go on the bench side of their cross rail.\n- Two 5 × 70 mm screws through the long rail (an 80 mm screw would poke through the leg) and two 5 × 80 mm screws through the cross rail.\n- Check each leg plumb on two faces before the glue grabs.",
    "add": [
     "LEG-F38",
     "LEG-B38",
@@ -1639,8 +1750,12 @@
    ],
    "fixings": [
     {
+     "id": "F12",
+     "quantity": 16
+    },
+    {
      "id": "F01",
-     "quantity": 32
+     "quantity": 16
     },
     "F10"
    ]
@@ -1648,7 +1763,7 @@
   {
    "number": 5,
    "title": "Top rails and router trimmers",
-   "instruction": "Screw the 2400 mm back top rail to the outside of the back legs, flush with their tops. Fit the 1520 mm front top rail from 880 to 2400 mm only.\n- Top cross rails at 880 (fixed on the bench side of the 880 legs, so it's clear of the saw body), 1340, 1800 and 2400 mm – none at the left end.\n- Router trimmers with their left faces at 1883 and 2180 mm, either side of the plate centre at 2050 mm. These positions keep every dog hole clear of the rails.",
+   "instruction": "Screw the 2400 mm back top rail to the outside of the back legs, flush with their tops. Fit the 1520 mm front top rail from 880 to 2400 mm only. Use 5 × 70 mm screws into the legs.\n- Top cross rails at 880 (fixed on the bench side of the 880 legs, so it's clear of the saw body), 1340, 1800 and 2400 mm – none at the left end.\n- Router trimmers with their left faces at 1883 and 2180 mm, either side of the plate centre at 2050 mm. These positions keep every dog hole clear of the rails.",
    "add": [
     "TR-B",
     "TR-F",
@@ -1661,8 +1776,12 @@
    ],
    "fixings": [
     {
+     "id": "F12",
+     "quantity": 14
+    },
+    {
      "id": "F01",
-     "quantity": 40
+     "quantity": 26
     }
    ],
    "warning": "Leave the saw section's front top rail and left-end top cross rail out – the saw's controls and extension need the space."
@@ -1717,7 +1836,7 @@
   {
    "number": 9,
    "title": "T-track and dog holes",
-   "instruction": "Stage 4. Rout the T-track groove 50 mm in from the front edge, 900–2350 mm, so the track sits about 0.5 mm below the surface. Screw the track in.\n- Make the CLS drilling guide and 96 mm template strip.\n- Drill 20 mm dog holes on the 96 mm grid, starting 150 mm back and 1086 mm from the left end. This start point keeps every hole clear of the rails underneath.\n- Leave out the vice area (1030–1630 mm, front 350 mm), the router plate area and the saw's outfeed strip.",
+   "instruction": "Stage 4. Rout the T-track groove 50 mm in from the front edge, 900–2350 mm, so the track sits about 0.5 mm below the surface. Screw the track in with 4 × 16 mm countersunk screws (or those supplied) – longer ones break through the underside.\n- Make the CLS drilling guide and 96 mm template strip.\n- Drill 20 mm dog holes on the 96 mm grid, starting 150 mm back and 1086 mm from the left end. This start point keeps every hole clear of the rails underneath.\n- Leave out the vice area (1030–1630 mm, front 350 mm), the router plate area and the saw's outfeed strip.",
    "add": [
     "TTRACK"
    ],
@@ -1726,10 +1845,7 @@
     "TOP-U"
    ],
    "fixings": [
-    {
-     "id": "F03",
-     "quantity": 20
-    },
+    "F14",
     "F08"
    ],
    "tip": "The outfeed strip (no holes) is about 590–690 mm from the front, as in the guide's top view – check it against your saw's actual blade line."
@@ -1744,10 +1860,7 @@
     "SAWSH"
    ],
    "fixings": [
-    {
-     "id": "F05",
-     "quantity": 4
-    },
+    "F05",
     {
      "id": "F01",
      "quantity": 8
@@ -1766,10 +1879,7 @@
     "SAWSH"
    ],
    "fixings": [
-    {
-     "id": "F05",
-     "quantity": 4
-    }
+    "F15"
    ],
    "tip": "With the section widened to 880 mm there is about 753 mm between the legs for a saw of about 730 mm. Measure your saw before cutting the rails – if it's bigger, move the 880 mm rails and legs to suit."
   },
@@ -1800,6 +1910,11 @@
     "FEN-F"
    ],
    "fixings": [
+    "F17",
+    {
+     "id": "F02",
+     "quantity": 8
+    },
     "F10"
    ]
   },
@@ -1814,6 +1929,7 @@
    ],
    "fixings": [
     "F07",
+    "F16",
     "F10"
    ]
   },
