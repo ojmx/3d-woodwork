@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2b2620">
 <title>Woodwork Viewer</title>
+<!--@PWA_HEAD@-->
 <style>
 :root {
   --bg: #f5f2ec; --surface: #ffffff; --surface-2: #efebe3; --text: #1f1c18; --muted: #6a645a;
@@ -1002,6 +1003,7 @@ function renderInfo() {
       <button class="btn primary" data-action="open">Open project file…</button>
       <button class="btn" data-action="sample">Load test project</button>
     </div>
+    <div id="bundled"></div>
     <h3>Project file check</h3>
     ${S.warnings.length ? S.warnings.map((w) => `<div class="note warn">${esc(w)}</div>`).join('') : '<div class="note tip">No problems found.</div>'}
     <h3>Using the viewer</h3>
@@ -1016,6 +1018,31 @@ function renderInfo() {
       <li>The last project you opened is remembered on this device.</li>
     </ul>
     <p class="muted small">All measurements in millimetres.</p>`;
+  showBundled();
+}
+
+// Projects shipped with the installed app (only when served from a website).
+let bundled = null;
+async function loadBundledList() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const res = await fetch('projects/index.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    bundled = await res.json();
+    showBundled();
+  } catch (e) { /* offline and not cached yet, or not hosted */ }
+}
+function showBundled() {
+  const el = $('#bundled');
+  if (!el || !Array.isArray(bundled) || !bundled.length) return;
+  el.innerHTML = `<h3>Projects in this app</h3><div class="btnrow">${bundled.map((b) => `<button class="btn" data-action="bundled" data-url="${esc(b.file)}">${esc(b.name)}</button>`).join('')}</div>`;
+}
+async function openBundled(url, name) {
+  try {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    openText(await res.text(), name);
+  } catch (e) { showToast('Could not open ' + name + ' (' + e.message + ')', true); }
 }
 
 function renderAllDynamic() { renderStep(); renderPart(); renderCut(); renderFix(); }
@@ -1115,6 +1142,7 @@ $('#panel').addEventListener('click', (e) => {
   if (t.dataset.goto != null) return setStep(Number(t.dataset.goto));
   if (t.dataset.action === 'open') return $('#fileInput').click();
   if (t.dataset.action === 'sample') return loadSample(true);
+  if (t.dataset.action === 'bundled') return openBundled(t.dataset.url, t.textContent.trim());
   if (t.dataset.part) return select([t.dataset.part], { source: 'chip' });
   if (t.dataset.cut) {
     const r = S.cutById.get(t.dataset.cut);
@@ -1214,6 +1242,18 @@ async function start() {
   }
   loadSample(false);
 }
+// Installed app: files opened from Windows ("Open with" / double-click) arrive here.
+if ('launchQueue' in window) {
+  window.launchQueue.setConsumer(async (params) => {
+    if (params.files && params.files.length) openFile(await params.files[0].getFile());
+  });
+}
+// Installed app: keep working offline. Only when hosted with an app manifest.
+if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]') && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+loadBundledList();
+
 // Handle for automated checks (camera placement in screenshots).
 window.woodworkViewer = { camera, controls, requestRender };
 start();

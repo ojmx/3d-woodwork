@@ -1,0 +1,99 @@
+{
+  "format": "woodwork-project/1",
+  "project": {
+    "name": "Storage box on legs (test project)",
+    "description": "A simple 18 mm plywood box on four softwood legs, 600 wide × 400 deep × 450 high. Used to test the viewer before loading the workbench.",
+    "author": "",
+    "version": "1",
+    "positionsFrom": "corner",
+    "explodeFactor": 0.45
+  },
+
+  "materials": [
+    { "id": "par44",   "name": "Planed softwood (PAR) 44 × 44 mm", "type": "timber", "colour": "#e6c48e" },
+    { "id": "strip18", "name": "Softwood stripwood 18 × 18 mm",     "type": "timber", "colour": "#efd6a6" },
+    { "id": "ply18",   "name": "18 mm plywood",                      "type": "sheet",  "colour": "#d4a86f" },
+    { "id": "ply12",   "name": "12 mm plywood",                      "type": "sheet",  "colour": "#c99a60" }
+  ],
+
+  "cutList": [
+    { "id": "C1", "name": "Leg",                "material": "par44",   "length": 450, "width": 44,  "thickness": 44, "quantity": 4, "notes": "Square both ends. Ease the bottom edges with sandpaper to stop splintering." },
+    { "id": "C2", "name": "Front / back panel", "material": "ply18",   "length": 512, "width": 200, "thickness": 18, "quantity": 2, "notes": "Drill 2 pocket holes at each end, on the inside face." },
+    { "id": "C3", "name": "Side panel",         "material": "ply18",   "length": 312, "width": 200, "thickness": 18, "quantity": 2, "notes": "Drill 2 pocket holes at each end, on the inside face." },
+    { "id": "C4", "name": "Cleat",              "material": "strip18", "length": 312, "width": 18,  "thickness": 18, "quantity": 2, "notes": "Pre-drill and countersink 4 holes." },
+    { "id": "C5", "name": "Bottom",             "material": "ply12",   "length": 564, "width": 364, "thickness": 12, "quantity": 1, "notes": "Cut a 26 × 26 mm notch from each corner to clear the legs (the viewer shows it as a plain rectangle)." }
+  ],
+
+  "parts": [
+    { "id": "L1", "name": "Leg – front left",  "cutListId": "C1", "orientation": "upright-x", "position": [0,   0,   0] },
+    { "id": "L2", "name": "Leg – front right", "cutListId": "C1", "orientation": "upright-x", "position": [556, 0,   0] },
+    { "id": "L3", "name": "Leg – back left",   "cutListId": "C1", "orientation": "upright-x", "position": [0,   356, 0] },
+    { "id": "L4", "name": "Leg – back right",  "cutListId": "C1", "orientation": "upright-x", "position": [556, 356, 0] },
+
+    { "id": "P1", "name": "Front panel", "cutListId": "C2", "orientation": "edge-x", "position": [44, 0,   250] },
+    { "id": "P2", "name": "Back panel",  "cutListId": "C2", "orientation": "edge-x", "position": [44, 382, 250] },
+    { "id": "P3", "name": "Left side",   "cutListId": "C3", "orientation": "edge-y", "position": [0,   44, 250] },
+    { "id": "P4", "name": "Right side",  "cutListId": "C3", "orientation": "edge-y", "position": [582, 44, 250] },
+
+    { "id": "K1", "name": "Cleat – left",  "cutListId": "C4", "orientation": "flat-y", "position": [18,  44, 250] },
+    { "id": "K2", "name": "Cleat – right", "cutListId": "C4", "orientation": "flat-y", "position": [564, 44, 250] },
+
+    { "id": "B1", "name": "Bottom", "cutListId": "C5", "orientation": "flat-x", "position": [18, 18, 268] }
+  ],
+
+  "fixings": [
+    { "id": "F1", "type": "Pocket-hole screw (coarse thread)", "size": "32 mm",        "quantity": 16, "joins": ["P1", "P2", "P3", "P4", "L1", "L2", "L3", "L4"], "notes": "2 per panel end." },
+    { "id": "F2", "type": "Wood glue (PVA)",                   "size": "small bottle", "quantity": 1,  "joins": [] },
+    { "id": "F3", "type": "Countersunk wood screw",            "size": "4.0 × 30 mm",  "quantity": 8,  "joins": ["K1", "K2", "P3", "P4"], "notes": "4 per cleat." },
+    { "id": "F4", "type": "Countersunk wood screw",            "size": "3.5 × 25 mm",  "quantity": 6,  "joins": ["B1", "K1", "K2"], "notes": "3 per cleat." }
+  ],
+
+  "steps": [
+    {
+      "number": 1,
+      "title": "Front frame",
+      "instruction": "Lay the two front legs on a flat surface with the front panel between them, inside face up.\n- Line the top of the panel up with the tops of the legs.\n- Keep the panel's outside face flush with the outside of the legs.\n- Glue the ends, clamp, then drive 2 pocket-hole screws into each leg.",
+      "add": ["L1", "L2", "P1"],
+      "fixings": [{ "id": "F1", "quantity": 4 }, "F2"],
+      "tip": "Put a 250 mm spacer under the panel so its bottom edge sits at the right height."
+    },
+    {
+      "number": 2,
+      "title": "Back frame",
+      "instruction": "Repeat step 1 with the two back legs and the back panel.",
+      "add": ["L3", "L4", "P2"],
+      "fixings": [{ "id": "F1", "quantity": 4 }, "F2"]
+    },
+    {
+      "number": 3,
+      "title": "Join the frames with the side panels",
+      "instruction": "Stand the front and back frames up and fit the two side panels between them.\n- Glue and screw each side panel to the legs with pocket-hole screws.\n- Check the box is square by measuring the diagonals – they should match.",
+      "add": ["P3", "P4"],
+      "highlight": ["P3", "P4", "L1", "L2", "L3", "L4"],
+      "fixings": [{ "id": "F1", "quantity": 8 }, "F2"],
+      "warning": "Get help holding the frames upright while you clamp – they will tip over on their own."
+    },
+    {
+      "number": 4,
+      "title": "Fit the cleats",
+      "instruction": "Glue and screw a cleat to the inside of each side panel, flush with the panel's bottom edge.",
+      "add": ["K1", "K2"],
+      "fixings": ["F3", "F2"],
+      "tip": "Screw from the cleat into the panel so no screw heads show on the outside."
+    },
+    {
+      "number": 5,
+      "title": "Drop in the bottom",
+      "instruction": "Check the corner notches clear the legs, then lay the bottom on the cleats and screw down into each cleat.",
+      "add": ["B1"],
+      "fixings": ["F4"]
+    },
+    {
+      "number": 6,
+      "title": "Finish",
+      "instruction": "Sand everything to 120 then 180 grit, ease all sharp edges, and apply your chosen finish.",
+      "add": [],
+      "highlight": ["L1", "L2", "L3", "L4", "P1", "P2", "P3", "P4", "K1", "K2", "B1"]
+    }
+  ]
+}

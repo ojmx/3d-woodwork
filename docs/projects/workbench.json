@@ -1,0 +1,1969 @@
+{
+ "format": "woodwork-project/1",
+ "project": {
+  "name": "Budget workbench – saw, flat bench and router",
+  "description": "2400 × 1018 mm mobile workbench: table saw at the left end, flat bench with dog holes, T-track and vice in the middle, router table at the right. Benchtop height 1000 mm (set for a 198 cm user – confirm with the wrist-crease check), legs 803 mm. Changes from the build guide: saw section widened to 880 mm so the saw fits between the legs; saw shelf, bottom shelf and under-saw shelf resized; bottom shelf notched round the legs; top 18 mm deeper to cover the back panel; vice jaw shortened to 450 mm; dog-hole grid and router trimmers placed so no hole lands on a rail.",
+  "author": "Oli",
+  "version": "1 (from the Budget Workbench Build Guide)",
+  "positionsFrom": "corner",
+  "explodeFactor": 0.35
+ },
+ "materials": [
+  {
+   "id": "cls",
+   "name": "CLS 38 × 89 mm",
+   "type": "timber",
+   "colour": "#e8cd98"
+  },
+  {
+   "id": "mdf18",
+   "name": "18 mm MDF",
+   "type": "sheet",
+   "colour": "#b8946a"
+  },
+  {
+   "id": "osb18",
+   "name": "18 mm OSB3",
+   "type": "sheet",
+   "colour": "#cfa65c"
+  },
+  {
+   "id": "dowel20",
+   "name": "20 mm hardwood dowel",
+   "type": "timber",
+   "colour": "#c58f55"
+  },
+  {
+   "id": "hw",
+   "name": "Bought-in hardware",
+   "type": "hardware",
+   "colour": "#8c939b"
+  },
+  {
+   "id": "tool",
+   "name": "Power tool",
+   "type": "hardware",
+   "colour": "#5c6f86"
+  }
+ ],
+ "cutList": [
+  {
+   "id": "C01",
+   "name": "Top layer (lower and upper)",
+   "material": "mdf18",
+   "length": 2400,
+   "width": 1018,
+   "thickness": 18,
+   "quantity": 2,
+   "notes": "Ask the merchant to cut both sheets to 2400 × 1018 (18 mm deeper than the guide, so the top covers the back panel's edge). The 202 mm offcut strips make the router fence and fillers."
+  },
+  {
+   "id": "C02",
+   "name": "Back panel",
+   "material": "osb18",
+   "length": 2400,
+   "width": 803,
+   "thickness": 18,
+   "quantity": 1,
+   "notes": "Height = leg length (803). 150 mm hose hole behind the router bay. The 417 mm offcut strip makes the under-saw shelf and castor pads."
+  },
+  {
+   "id": "C03",
+   "name": "Bottom shelf",
+   "material": "osb18",
+   "length": 1539,
+   "width": 924,
+   "thickness": 18,
+   "quantity": 1,
+   "notes": "Six 89 × 38 mm notches to clear the legs at 880, 1800 and 2400 mm. Rests on the bottom cross rails."
+  },
+  {
+   "id": "C04",
+   "name": "Saw shelf",
+   "material": "osb18",
+   "length": 753,
+   "width": 924,
+   "thickness": 18,
+   "quantity": 1,
+   "notes": "Fits between the legs, resting on the two cleats. Slot 4 bolt holes ~10 × 30 mm for height adjustment."
+  },
+  {
+   "id": "C05",
+   "name": "Small shelf under the saw",
+   "material": "osb18",
+   "length": 861,
+   "width": 400,
+   "thickness": 18,
+   "quantity": 1,
+   "notes": "From the back-panel offcut strip. Rests on the bottom cross rails at the left end and the saw/bench boundary."
+  },
+  {
+   "id": "C06",
+   "name": "Castor pad layer",
+   "material": "osb18",
+   "length": 120,
+   "width": 120,
+   "thickness": 18,
+   "quantity": 8,
+   "notes": "Glue in pairs to make four 36 mm pads."
+  },
+  {
+   "id": "C07",
+   "name": "Leg",
+   "material": "cls",
+   "length": 803,
+   "width": 89,
+   "thickness": 38,
+   "quantity": 8,
+   "notes": "Your leg length. Clamp all eight together to check they match."
+  },
+  {
+   "id": "C08",
+   "name": "Long rail (back top, back bottom, front bottom)",
+   "material": "cls",
+   "length": 2400,
+   "width": 89,
+   "thickness": 38,
+   "quantity": 3,
+   "notes": ""
+  },
+  {
+   "id": "C09",
+   "name": "Front top rail",
+   "material": "cls",
+   "length": 1520,
+   "width": 89,
+   "thickness": 38,
+   "quantity": 1,
+   "notes": "880–2400 mm only; saw section left open."
+  },
+  {
+   "id": "C10",
+   "name": "Cross rail",
+   "material": "cls",
+   "length": 924,
+   "width": 89,
+   "thickness": 38,
+   "quantity": 10,
+   "notes": "4 bottom, 4 top, 2 router trimmers. Check 924 against your rails first."
+  },
+  {
+   "id": "C11",
+   "name": "Saw shelf cleat",
+   "material": "cls",
+   "length": 924,
+   "width": 89,
+   "thickness": 38,
+   "quantity": 2,
+   "notes": ""
+  },
+  {
+   "id": "C12",
+   "name": "Vice outer jaw layer",
+   "material": "cls",
+   "length": 450,
+   "width": 89,
+   "thickness": 38,
+   "quantity": 2,
+   "notes": "Glue face to face (76 × 89 mm). Shortened from 600 mm so it stays clear of the saw section."
+  },
+  {
+   "id": "C13",
+   "name": "Levelling-foot block layer",
+   "material": "cls",
+   "length": 120,
+   "width": 89,
+   "thickness": 38,
+   "quantity": 8,
+   "notes": "Two per foot, glued face to face."
+  },
+  {
+   "id": "C14",
+   "name": "Router fence face",
+   "material": "mdf18",
+   "length": 600,
+   "width": 100,
+   "thickness": 18,
+   "quantity": 1,
+   "notes": "70 mm bit notch in the middle. From the MDF offcut strips."
+  },
+  {
+   "id": "C15",
+   "name": "Router fence base",
+   "material": "mdf18",
+   "length": 600,
+   "width": 100,
+   "thickness": 18,
+   "quantity": 1,
+   "notes": "70 mm bit notch in the middle."
+  },
+  {
+   "id": "C16",
+   "name": "Bench dog",
+   "material": "dowel20",
+   "length": 100,
+   "width": 20,
+   "thickness": 20,
+   "quantity": 6,
+   "notes": "Chamfer both ends. Not drawn in the model."
+  }
+ ],
+ "parts": [
+  {
+   "id": "BR-F",
+   "name": "Bottom long rail – front",
+   "cutListId": "C08",
+   "orientation": "edge-x",
+   "position": [
+    0,
+    0,
+    161
+   ]
+  },
+  {
+   "id": "BR-B",
+   "name": "Bottom long rail – back",
+   "cutListId": "C08",
+   "orientation": "edge-x",
+   "position": [
+    0,
+    962,
+    161
+   ]
+  },
+  {
+   "id": "BX-left",
+   "name": "Bottom cross rail – left end",
+   "cutListId": "C10",
+   "orientation": "edge-y",
+   "position": [
+    0,
+    38,
+    161
+   ]
+  },
+  {
+   "id": "BX-880",
+   "name": "Bottom cross rail – 880 mm",
+   "cutListId": "C10",
+   "orientation": "edge-y",
+   "position": [
+    842,
+    38,
+    161
+   ]
+  },
+  {
+   "id": "BX-1800",
+   "name": "Bottom cross rail – 1800 mm",
+   "cutListId": "C10",
+   "orientation": "edge-y",
+   "position": [
+    1781,
+    38,
+    161
+   ]
+  },
+  {
+   "id": "BX-right",
+   "name": "Bottom cross rail – right end",
+   "cutListId": "C10",
+   "orientation": "edge-y",
+   "position": [
+    2362,
+    38,
+    161
+   ]
+  },
+  {
+   "id": "PAD-FL1",
+   "name": "Castor pad – front left (lower)",
+   "cutListId": "C06",
+   "orientation": "flat-x",
+   "position": [
+    0,
+    0,
+    125
+   ]
+  },
+  {
+   "id": "PAD-FL2",
+   "name": "Castor pad – front left (upper)",
+   "cutListId": "C06",
+   "orientation": "flat-x",
+   "position": [
+    0,
+    0,
+    143
+   ]
+  },
+  {
+   "id": "CAS-FL",
+   "name": "Castor – front left",
+   "bought": true,
+   "material": "hw",
+   "orientation": "flat-x",
+   "position": [
+    15,
+    15,
+    0
+   ],
+   "length": 90,
+   "width": 90,
+   "thickness": 125
+  },
+  {
+   "id": "PAD-FR1",
+   "name": "Castor pad – front right (lower)",
+   "cutListId": "C06",
+   "orientation": "flat-x",
+   "position": [
+    2280,
+    0,
+    125
+   ]
+  },
+  {
+   "id": "PAD-FR2",
+   "name": "Castor pad – front right (upper)",
+   "cutListId": "C06",
+   "orientation": "flat-x",
+   "position": [
+    2280,
+    0,
+    143
+   ]
+  },
+  {
+   "id": "CAS-FR",
+   "name": "Castor – front right",
+   "bought": true,
+   "material": "hw",
+   "orientation": "flat-x",
+   "position": [
+    2295,
+    15,
+    0
+   ],
+   "length": 90,
+   "width": 90,
+   "thickness": 125
+  },
+  {
+   "id": "PAD-BL1",
+   "name": "Castor pad – back left (lower)",
+   "cutListId": "C06",
+   "orientation": "flat-x",
+   "position": [
+    0,
+    880,
+    125
+   ]
+  },
+  {
+   "id": "PAD-BL2",
+   "name": "Castor pad – back left (upper)",
+   "cutListId": "C06",
+   "orientation": "flat-x",
+   "position": [
+    0,
+    880,
+    143
+   ]
+  },
+  {
+   "id": "CAS-BL",
+   "name": "Castor – back left",
+   "bought": true,
+   "material": "hw",
+   "orientation": "flat-x",
+   "position": [
+    15,
+    895,
+    0
+   ],
+   "length": 90,
+   "width": 90,
+   "thickness": 125
+  },
+  {
+   "id": "PAD-BR1",
+   "name": "Castor pad – back right (lower)",
+   "cutListId": "C06",
+   "orientation": "flat-x",
+   "position": [
+    2280,
+    880,
+    125
+   ]
+  },
+  {
+   "id": "PAD-BR2",
+   "name": "Castor pad – back right (upper)",
+   "cutListId": "C06",
+   "orientation": "flat-x",
+   "position": [
+    2280,
+    880,
+    143
+   ]
+  },
+  {
+   "id": "CAS-BR",
+   "name": "Castor – back right",
+   "bought": true,
+   "material": "hw",
+   "orientation": "flat-x",
+   "position": [
+    2295,
+    895,
+    0
+   ],
+   "length": 90,
+   "width": 90,
+   "thickness": 125
+  },
+  {
+   "id": "FB-FL1",
+   "name": "Foot block – front left (lower)",
+   "cutListId": "C13",
+   "orientation": "flat-x",
+   "position": [
+    150,
+    0,
+    85
+   ]
+  },
+  {
+   "id": "FB-FL2",
+   "name": "Foot block – front left (upper)",
+   "cutListId": "C13",
+   "orientation": "flat-x",
+   "position": [
+    150,
+    0,
+    123
+   ]
+  },
+  {
+   "id": "FOOT-FL",
+   "name": "Levelling foot – front left",
+   "bought": true,
+   "material": "hw",
+   "orientation": "flat-x",
+   "position": [
+    185,
+    19.5,
+    0
+   ],
+   "length": 50,
+   "width": 50,
+   "thickness": 85
+  },
+  {
+   "id": "FB-FR1",
+   "name": "Foot block – front right (lower)",
+   "cutListId": "C13",
+   "orientation": "flat-x",
+   "position": [
+    2130,
+    0,
+    85
+   ]
+  },
+  {
+   "id": "FB-FR2",
+   "name": "Foot block – front right (upper)",
+   "cutListId": "C13",
+   "orientation": "flat-x",
+   "position": [
+    2130,
+    0,
+    123
+   ]
+  },
+  {
+   "id": "FOOT-FR",
+   "name": "Levelling foot – front right",
+   "bought": true,
+   "material": "hw",
+   "orientation": "flat-x",
+   "position": [
+    2165,
+    19.5,
+    0
+   ],
+   "length": 50,
+   "width": 50,
+   "thickness": 85
+  },
+  {
+   "id": "FB-BL1",
+   "name": "Foot block – back left (lower)",
+   "cutListId": "C13",
+   "orientation": "flat-x",
+   "position": [
+    150,
+    911,
+    85
+   ]
+  },
+  {
+   "id": "FB-BL2",
+   "name": "Foot block – back left (upper)",
+   "cutListId": "C13",
+   "orientation": "flat-x",
+   "position": [
+    150,
+    911,
+    123
+   ]
+  },
+  {
+   "id": "FOOT-BL",
+   "name": "Levelling foot – back left",
+   "bought": true,
+   "material": "hw",
+   "orientation": "flat-x",
+   "position": [
+    185,
+    930.5,
+    0
+   ],
+   "length": 50,
+   "width": 50,
+   "thickness": 85
+  },
+  {
+   "id": "FB-BR1",
+   "name": "Foot block – back right (lower)",
+   "cutListId": "C13",
+   "orientation": "flat-x",
+   "position": [
+    2130,
+    911,
+    85
+   ]
+  },
+  {
+   "id": "FB-BR2",
+   "name": "Foot block – back right (upper)",
+   "cutListId": "C13",
+   "orientation": "flat-x",
+   "position": [
+    2130,
+    911,
+    123
+   ]
+  },
+  {
+   "id": "FOOT-BR",
+   "name": "Levelling foot – back right",
+   "bought": true,
+   "material": "hw",
+   "orientation": "flat-x",
+   "position": [
+    2165,
+    930.5,
+    0
+   ],
+   "length": 50,
+   "width": 50,
+   "thickness": 85
+  },
+  {
+   "id": "LEG-F38",
+   "name": "Leg – front, left end",
+   "cutListId": "C07",
+   "orientation": "upright-x",
+   "position": [
+    38,
+    38,
+    161
+   ]
+  },
+  {
+   "id": "LEG-B38",
+   "name": "Leg – back, left end",
+   "cutListId": "C07",
+   "orientation": "upright-x",
+   "position": [
+    38,
+    924,
+    161
+   ]
+  },
+  {
+   "id": "LEG-F880",
+   "name": "Leg – front, 880 mm",
+   "cutListId": "C07",
+   "orientation": "upright-x",
+   "position": [
+    880,
+    38,
+    161
+   ]
+  },
+  {
+   "id": "LEG-B880",
+   "name": "Leg – back, 880 mm",
+   "cutListId": "C07",
+   "orientation": "upright-x",
+   "position": [
+    880,
+    924,
+    161
+   ]
+  },
+  {
+   "id": "LEG-F1692",
+   "name": "Leg – front, 1800 mm",
+   "cutListId": "C07",
+   "orientation": "upright-x",
+   "position": [
+    1692,
+    38,
+    161
+   ]
+  },
+  {
+   "id": "LEG-B1692",
+   "name": "Leg – back, 1800 mm",
+   "cutListId": "C07",
+   "orientation": "upright-x",
+   "position": [
+    1692,
+    924,
+    161
+   ]
+  },
+  {
+   "id": "LEG-F2273",
+   "name": "Leg – front, right end",
+   "cutListId": "C07",
+   "orientation": "upright-x",
+   "position": [
+    2273,
+    38,
+    161
+   ]
+  },
+  {
+   "id": "LEG-B2273",
+   "name": "Leg – back, right end",
+   "cutListId": "C07",
+   "orientation": "upright-x",
+   "position": [
+    2273,
+    924,
+    161
+   ]
+  },
+  {
+   "id": "TR-B",
+   "name": "Top long rail – back",
+   "cutListId": "C08",
+   "orientation": "edge-x",
+   "position": [
+    0,
+    962,
+    875
+   ]
+  },
+  {
+   "id": "TR-F",
+   "name": "Front top rail (880–2400 only)",
+   "cutListId": "C09",
+   "orientation": "edge-x",
+   "position": [
+    880,
+    0,
+    875
+   ],
+   "cutouts": [
+    {
+     "from": [
+      150,
+      0
+     ],
+     "size": [
+      180,
+      89
+     ],
+     "depth": 25,
+     "side": "bottom",
+     "note": "notch in the front face for the vice's fixed jaw – depth and width to suit your vice"
+    }
+   ]
+  },
+  {
+   "id": "TX-880",
+   "name": "Top cross rail – 880 mm (bench side of the legs, clear of the saw)",
+   "cutListId": "C10",
+   "orientation": "edge-y",
+   "position": [
+    969,
+    38,
+    875
+   ]
+  },
+  {
+   "id": "TX-1340",
+   "name": "Top cross rail – 1340 mm (mid flat bench)",
+   "cutListId": "C10",
+   "orientation": "edge-y",
+   "position": [
+    1321,
+    38,
+    875
+   ]
+  },
+  {
+   "id": "TX-1800",
+   "name": "Top cross rail – 1800 mm",
+   "cutListId": "C10",
+   "orientation": "edge-y",
+   "position": [
+    1781,
+    38,
+    875
+   ]
+  },
+  {
+   "id": "TX-right",
+   "name": "Top cross rail – right end",
+   "cutListId": "C10",
+   "orientation": "edge-y",
+   "position": [
+    2362,
+    38,
+    875
+   ]
+  },
+  {
+   "id": "TRIM-1",
+   "name": "Router trimmer – left",
+   "cutListId": "C10",
+   "orientation": "edge-y",
+   "position": [
+    1883,
+    38,
+    875
+   ]
+  },
+  {
+   "id": "TRIM-2",
+   "name": "Router trimmer – right",
+   "cutListId": "C10",
+   "orientation": "edge-y",
+   "position": [
+    2180,
+    38,
+    875
+   ]
+  },
+  {
+   "id": "BACK",
+   "name": "Back panel",
+   "cutListId": "C02",
+   "orientation": "edge-x",
+   "position": [
+    0,
+    1000,
+    161
+   ],
+   "cutouts": [
+    {
+     "from": [
+      1975,
+      200
+     ],
+     "size": [
+      150,
+      150
+     ],
+     "note": "150 mm vac hose hole behind the router bay (round in reality)"
+    }
+   ]
+  },
+  {
+   "id": "TOP-L",
+   "name": "Top – lower layer",
+   "cutListId": "C01",
+   "orientation": "flat-x",
+   "position": [
+    0,
+    0,
+    964
+   ],
+   "cutouts": [
+    {
+     "from": [
+      0,
+      0
+     ],
+     "size": [
+      873,
+      960
+     ],
+     "note": "saw opening – check against your saw + 5 mm all round"
+    },
+    {
+     "from": [
+      1950,
+      200
+     ],
+     "size": [
+      200,
+      200
+     ],
+     "note": "router body opening (lower layer only)"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1662,
+      150
+     ],
+     "repeat": {
+      "count": [
+       3,
+       3
+      ],
+      "spacing": [
+       96,
+       96
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      2334,
+      150
+     ],
+     "repeat": {
+      "count": [
+       1,
+       3
+      ],
+      "spacing": [
+       0,
+       96
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1086,
+      438
+     ],
+     "repeat": {
+      "count": [
+       9,
+       1
+      ],
+      "spacing": [
+       96,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      2334,
+      438
+     ],
+     "repeat": {
+      "count": [
+       1,
+       1
+      ],
+      "spacing": [
+       0,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1086,
+      534
+     ],
+     "repeat": {
+      "count": [
+       14,
+       1
+      ],
+      "spacing": [
+       96,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1086,
+      726
+     ],
+     "repeat": {
+      "count": [
+       14,
+       2
+      ],
+      "spacing": [
+       96,
+       96
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    }
+   ]
+  },
+  {
+   "id": "TOP-U",
+   "name": "Top – upper layer (replaceable)",
+   "cutListId": "C01",
+   "orientation": "flat-x",
+   "position": [
+    0,
+    0,
+    982
+   ],
+   "cutouts": [
+    {
+     "from": [
+      0,
+      0
+     ],
+     "size": [
+      873,
+      960
+     ],
+     "note": "saw opening – check against your saw + 5 mm all round"
+    },
+    {
+     "from": [
+      1911,
+      193.5
+     ],
+     "size": [
+      278,
+      213
+     ],
+     "note": "router plate opening, inside the 11 mm lip"
+    },
+    {
+     "from": [
+      1900,
+      182.5
+     ],
+     "size": [
+      300,
+      235
+     ],
+     "depth": 8,
+     "note": "router plate rebate – depth = your plate's thickness"
+    },
+    {
+     "from": [
+      900,
+      35
+     ],
+     "size": [
+      1450,
+      30
+     ],
+     "depth": 12.5,
+     "note": "T-track groove – track depth + 0.5 mm"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1662,
+      150
+     ],
+     "repeat": {
+      "count": [
+       3,
+       3
+      ],
+      "spacing": [
+       96,
+       96
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      2334,
+      150
+     ],
+     "repeat": {
+      "count": [
+       1,
+       3
+      ],
+      "spacing": [
+       0,
+       96
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1086,
+      438
+     ],
+     "repeat": {
+      "count": [
+       9,
+       1
+      ],
+      "spacing": [
+       96,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      2334,
+      438
+     ],
+     "repeat": {
+      "count": [
+       1,
+       1
+      ],
+      "spacing": [
+       0,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1086,
+      534
+     ],
+     "repeat": {
+      "count": [
+       14,
+       1
+      ],
+      "spacing": [
+       96,
+       0
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    },
+    {
+     "circle": 20,
+     "centre": [
+      1086,
+      726
+     ],
+     "repeat": {
+      "count": [
+       14,
+       2
+      ],
+      "spacing": [
+       96,
+       96
+      ]
+     },
+     "note": "dog holes, 96 mm grid"
+    }
+   ]
+  },
+  {
+   "id": "TTRACK",
+   "name": "T-track (front edge)",
+   "bought": true,
+   "material": "hw",
+   "orientation": "flat-x",
+   "position": [
+    900,
+    35,
+    987.5
+   ],
+   "length": 1450,
+   "width": 30,
+   "thickness": 12,
+   "notes": "Sits in a routed groove 50 mm in from the front edge, about 0.5 mm below the surface."
+  },
+  {
+   "id": "CLT-L",
+   "name": "Saw shelf cleat – left",
+   "cutListId": "C11",
+   "orientation": "edge-y",
+   "position": [
+    127,
+    38,
+    563
+   ]
+  },
+  {
+   "id": "CLT-R",
+   "name": "Saw shelf cleat – right",
+   "cutListId": "C11",
+   "orientation": "edge-y",
+   "position": [
+    842,
+    38,
+    563
+   ]
+  },
+  {
+   "id": "SAWSH",
+   "name": "Saw shelf (adjustable)",
+   "cutListId": "C04",
+   "orientation": "flat-x",
+   "position": [
+    127,
+    38,
+    652
+   ]
+  },
+  {
+   "id": "SAW",
+   "name": "Table saw (Evolution R255TBL+) – approx. size",
+   "bought": true,
+   "material": "tool",
+   "orientation": "flat-x",
+   "position": [
+    138.5,
+    35,
+    670
+   ],
+   "length": 730,
+   "width": 920,
+   "thickness": 331,
+   "notes": "Drawn as a block using the guide's expected sizes. Turned so its switch and wheels face the left end."
+  },
+  {
+   "id": "PLATE",
+   "name": "Router insert plate",
+   "bought": true,
+   "material": "hw",
+   "orientation": "flat-x",
+   "position": [
+    1900,
+    182.5,
+    992
+   ],
+   "length": 300,
+   "width": 235,
+   "thickness": 8,
+   "notes": "Thickness assumed 8 mm – the rebate depth must match your plate."
+  },
+  {
+   "id": "ROUTER",
+   "name": "Router (Bosch POF 1400 ACE) – approx. size",
+   "bought": true,
+   "material": "tool",
+   "orientation": "flat-x",
+   "position": [
+    1975,
+    225,
+    732
+   ],
+   "length": 150,
+   "width": 150,
+   "thickness": 260
+  },
+  {
+   "id": "NVR",
+   "name": "NVR paddle switch",
+   "bought": true,
+   "material": "hw",
+   "orientation": "edge-x",
+   "position": [
+    2000,
+    -60,
+    860
+   ],
+   "length": 100,
+   "width": 80,
+   "thickness": 60
+  },
+  {
+   "id": "FEN-B",
+   "name": "Router fence – base",
+   "cutListId": "C15",
+   "orientation": "flat-x",
+   "position": [
+    1750,
+    335,
+    1000
+   ],
+   "cutouts": [
+    {
+     "from": [
+      265,
+      0
+     ],
+     "size": [
+      70,
+      40
+     ],
+     "note": "bit notch"
+    }
+   ]
+  },
+  {
+   "id": "FEN-F",
+   "name": "Router fence – face",
+   "cutListId": "C14",
+   "orientation": "edge-x",
+   "position": [
+    1750,
+    317,
+    1000
+   ],
+   "cutouts": [
+    {
+     "from": [
+      265,
+      0
+     ],
+     "size": [
+      70,
+      40
+     ],
+     "note": "bit notch"
+    }
+   ]
+  },
+  {
+   "id": "VICE",
+   "name": "7in quick-release vice – approx. size",
+   "bought": true,
+   "material": "hw",
+   "orientation": "flat-x",
+   "position": [
+    1030,
+    0,
+    835
+   ],
+   "length": 180,
+   "width": 330,
+   "thickness": 99,
+   "notes": "Fixed jaw sits in a notch in the front top rail."
+  },
+  {
+   "id": "JAW-1",
+   "name": "Vice outer jaw – front layer",
+   "cutListId": "C12",
+   "orientation": "edge-x",
+   "position": [
+    895,
+    -76,
+    911
+   ]
+  },
+  {
+   "id": "JAW-2",
+   "name": "Vice outer jaw – back layer",
+   "cutListId": "C12",
+   "orientation": "edge-x",
+   "position": [
+    895,
+    -38,
+    911
+   ]
+  },
+  {
+   "id": "SHELF",
+   "name": "Bottom shelf (861–2400)",
+   "cutListId": "C03",
+   "orientation": "flat-x",
+   "position": [
+    861,
+    38,
+    250
+   ],
+   "cutouts": [
+    {
+     "from": [
+      19,
+      0
+     ],
+     "size": [
+      89,
+      38
+     ],
+     "note": "notch round leg"
+    },
+    {
+     "from": [
+      19,
+      886
+     ],
+     "size": [
+      89,
+      38
+     ],
+     "note": "notch round leg"
+    },
+    {
+     "from": [
+      831,
+      0
+     ],
+     "size": [
+      89,
+      38
+     ],
+     "note": "notch round leg"
+    },
+    {
+     "from": [
+      831,
+      886
+     ],
+     "size": [
+      89,
+      38
+     ],
+     "note": "notch round leg"
+    },
+    {
+     "from": [
+      1412,
+      0
+     ],
+     "size": [
+      89,
+      38
+     ],
+     "note": "notch round leg"
+    },
+    {
+     "from": [
+      1412,
+      886
+     ],
+     "size": [
+      89,
+      38
+     ],
+     "note": "notch round leg"
+    }
+   ]
+  },
+  {
+   "id": "USHELF",
+   "name": "Small shelf under the saw",
+   "cutListId": "C05",
+   "orientation": "flat-x",
+   "position": [
+    0,
+    260,
+    250
+   ]
+  }
+ ],
+ "fixings": [
+  {
+   "id": "F01",
+   "type": "Wood screw",
+   "size": "5 × 80 mm",
+   "quantity": 110,
+   "joins": [
+    "BR-F",
+    "BR-B",
+    "BX-left",
+    "BX-880",
+    "BX-1800",
+    "BX-right",
+    "LEG-F38",
+    "LEG-B38",
+    "LEG-F880",
+    "LEG-B880",
+    "LEG-F1692",
+    "LEG-B1692",
+    "LEG-F2273",
+    "LEG-B2273",
+    "TR-B",
+    "TR-F",
+    "TX-880",
+    "TX-1340",
+    "TX-1800",
+    "TX-right",
+    "TRIM-1",
+    "TRIM-2",
+    "CLT-L",
+    "CLT-R",
+    "PAD-FL1",
+    "PAD-FL2",
+    "PAD-FR1",
+    "PAD-FR2",
+    "PAD-BL1",
+    "PAD-BL2",
+    "PAD-BR1",
+    "PAD-BR2"
+   ],
+   "notes": "Estimate – buy a box of 200. Rail ends, legs through the cross rails, top cross rails, cleats, castor pads. Pre-drill near ends."
+  },
+  {
+   "id": "F12",
+   "type": "Wood screw",
+   "size": "5 × 70 mm",
+   "quantity": 38,
+   "joins": [
+    "LEG-F38",
+    "LEG-B38",
+    "LEG-F880",
+    "LEG-B880",
+    "LEG-F1692",
+    "LEG-B1692",
+    "LEG-F2273",
+    "LEG-B2273",
+    "BR-F",
+    "BR-B",
+    "TR-B",
+    "TR-F",
+    "FB-FL1",
+    "FB-FL2",
+    "FB-FR1",
+    "FB-FR2",
+    "FB-BL1",
+    "FB-BL2",
+    "FB-BR1",
+    "FB-BR2"
+   ],
+   "notes": "Long rails and top rails into the legs (rail + leg is only 76 mm, so 80 mm would poke through), and laminating the foot blocks."
+  },
+  {
+   "id": "F13",
+   "type": "Wood screw",
+   "size": "5 × 120 mm",
+   "quantity": 8,
+   "joins": [
+    "FB-FL1",
+    "FB-FL2",
+    "FB-FR1",
+    "FB-FR2",
+    "FB-BL1",
+    "FB-BL2",
+    "FB-BR1",
+    "FB-BR2",
+    "BR-F",
+    "BR-B"
+   ],
+   "notes": "Foot blocks to the bottom rail, 2 per block (89 mm rail + 31 mm into the block)."
+  },
+  {
+   "id": "F02",
+   "type": "Wood screw",
+   "size": "4 × 50 mm",
+   "quantity": 150,
+   "joins": [
+    "BACK",
+    "TOP-L",
+    "SHELF",
+    "USHELF",
+    "PAD-FL1",
+    "PAD-FL2",
+    "PAD-FR1",
+    "PAD-FR2",
+    "PAD-BL1",
+    "PAD-BL2",
+    "PAD-BR1",
+    "PAD-BR2"
+   ],
+   "notes": "Estimate – back panel every 150 mm, lower top every 200–250 mm, shelves."
+  },
+  {
+   "id": "F03",
+   "type": "Wood screw",
+   "size": "4 × 30 mm",
+   "quantity": 40,
+   "joins": [
+    "TOP-U",
+    "TOP-L"
+   ],
+   "notes": "Upper layer from below on a 300 mm grid: 12 mm bite, stops 6 mm below the surface."
+  },
+  {
+   "id": "F14",
+   "type": "Countersunk wood screw",
+   "size": "4 × 16 mm",
+   "quantity": 16,
+   "joins": [
+    "TTRACK",
+    "TOP-U"
+   ],
+   "notes": "T-track, about one every 100 mm. Only 23.5 mm of MDF under the groove, so a 30 mm screw would break through. Use the track's own screws if supplied."
+  },
+  {
+   "id": "F04",
+   "type": "M8 coach bolt, washer, nut",
+   "size": "M8 × 50 mm (to confirm)",
+   "quantity": 16,
+   "joins": [
+    "CAS-FL",
+    "CAS-FR",
+    "CAS-BL",
+    "CAS-BR",
+    "PAD-FL1",
+    "PAD-FL2",
+    "PAD-FR1",
+    "PAD-FR2",
+    "PAD-BL1",
+    "PAD-BL2",
+    "PAD-BR1",
+    "PAD-BR2"
+   ],
+   "notes": "4 per castor. 50 mm if every hole clears the rails; 140 mm for any hole that also passes through a rail. Confirm against the castor's top plate (size, hole spacing, hole diameter, thickness)."
+  },
+  {
+   "id": "F05",
+   "type": "M8 bolt, large washer, nylon lock nut",
+   "size": "M8 × 130 mm, or 1 m of M8 threaded rod",
+   "quantity": 4,
+   "joins": [
+    "SAWSH",
+    "CLT-L",
+    "CLT-R"
+   ],
+   "notes": "Saw shelf slots: 18 mm shelf + 89 mm cleat + any 18 mm OSB packers. Length depends on the packer stack, known only when levelling the saw – threaded rod cut to length avoids guessing."
+  },
+  {
+   "id": "F15",
+   "type": "M8 bolt, large washer, nylon lock nut",
+   "size": "M8 × 50 mm (to confirm)",
+   "quantity": 4,
+   "joins": [
+    "SAW",
+    "SAWSH"
+   ],
+   "notes": "Saw roll cage to the shelf. Confirm the cage's thickness and hole diameter at the stand's mounting points."
+  },
+  {
+   "id": "F06",
+   "type": "M12 levelling foot + 4-prong T-nut",
+   "size": "M12, 100 mm thread",
+   "quantity": 4,
+   "joins": [
+    "FOOT-FL",
+    "FOOT-FR",
+    "FOOT-BL",
+    "FOOT-BR",
+    "FB-FL1",
+    "FB-FL2",
+    "FB-FR1",
+    "FB-FR2",
+    "FB-BL1",
+    "FB-BL2",
+    "FB-BR1",
+    "FB-BR2"
+   ],
+   "notes": "The blocks end 85 mm above the floor, so a 60 mm thread can't reach it. Fit the T-nut in the underside of the block, with a clearance hole above for the thread."
+  },
+  {
+   "id": "F07",
+   "type": "M10 coach bolt, washer, nut",
+   "size": "M10 × 100–120 mm (to confirm)",
+   "quantity": 4,
+   "joins": [
+    "VICE",
+    "TOP-U",
+    "TOP-L"
+   ],
+   "notes": "About 29 mm of top (after the head recess) + packers + vice flange + washer, nut and 2–3 threads. Confirm from the vice: flange-to-jaw-top height, flange thickness, hole size (some take M12)."
+  },
+  {
+   "id": "F16",
+   "type": "Countersunk wood screw",
+   "size": "5 × 40 mm (to confirm)",
+   "quantity": 4,
+   "joins": [
+    "JAW-1",
+    "JAW-2",
+    "VICE"
+   ],
+   "notes": "Vice jaw plate into the CLS outer jaw. Confirm against the jaw plate's thickness and hole size."
+  },
+  {
+   "id": "F08",
+   "type": "M6 hex bolt, washer, wing nut",
+   "size": "M6 × 60 mm",
+   "quantity": 6,
+   "joins": [
+    "TTRACK"
+   ],
+   "notes": "T-bolts. 60 mm suits the 38 mm CLS featherboards; check what the other four will hold, and that the track takes M6 heads."
+  },
+  {
+   "id": "F09",
+   "type": "Countersunk machine screw",
+   "size": "Thread to match the sub-base screw, about 8–10 mm longer",
+   "quantity": 4,
+   "joins": [
+    "ROUTER",
+    "PLATE"
+   ],
+   "notes": "New length = original − sub-base thickness + plate thickness."
+  },
+  {
+   "id": "F17",
+   "type": "Pan-head wood screw",
+   "size": "4 × 25 mm (to confirm)",
+   "quantity": 4,
+   "joins": [
+    "NVR",
+    "TR-F"
+   ],
+   "notes": "NVR switch to the front rail. Confirm against the switch's mounting holes."
+  },
+  {
+   "id": "F10",
+   "type": "PVA wood glue, D3",
+   "size": "1 litre",
+   "quantity": 1,
+   "joins": []
+  },
+  {
+   "id": "F11",
+   "type": "MDF sealer or varnish",
+   "size": "1 litre",
+   "quantity": 1,
+   "joins": [
+    "TOP-U",
+    "TOP-L"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "number": 1,
+   "title": "Base frame",
+   "instruction": "Stage 1. On a flat floor, stand the two 2400 mm long rails on edge, 1000 mm apart outside to outside.\n- Set the four 924 mm cross rails between them at 0, 880, 1800 and 2400 mm (880 rather than the guide's 800 – it widens the saw section so the saw fits between the legs).\n- Pre-drill, then drive two 5 × 80 mm screws through the long rail into the end of each cross rail.\n- Square it: diagonals equal within 2 mm, then glue and add a third screw at each corner.",
+   "add": [
+    "BR-F",
+    "BR-B",
+    "BX-left",
+    "BX-880",
+    "BX-1800",
+    "BX-right"
+   ],
+   "fixings": [
+    {
+     "id": "F01",
+     "quantity": 24
+    },
+    "F10"
+   ],
+   "tip": "Check the 924 mm against your actual rails before cutting all four."
+  },
+  {
+   "number": 2,
+   "title": "Castor pads and castors",
+   "instruction": "Glue the 120 × 120 mm OSB pieces in pairs to make four 36 mm pads. Glue and screw one under each corner, turn the frame over, and bolt a castor through each pad with four M8 coach bolts.",
+   "add": [
+    "PAD-FL1",
+    "PAD-FL2",
+    "PAD-FR1",
+    "PAD-FR2",
+    "PAD-BL1",
+    "PAD-BL2",
+    "PAD-BR1",
+    "PAD-BR2",
+    "CAS-FL",
+    "CAS-FR",
+    "CAS-BL",
+    "CAS-BR"
+   ],
+   "fixings": [
+    "F04",
+    {
+     "id": "F01",
+     "quantity": 16
+    },
+    "F10"
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Foot blocks and levelling feet",
+   "instruction": "Glue two 120 mm CLS offcuts face to face to make each 76 mm block. Fix one under the bottom long rail beside each castor, about 150 mm in from the corner.\n- Screw the two layers together with 5 × 70 mm screws, then fix each block up into the rail with two 5 × 120 mm screws.\n- Drill a clearance hole through the block, hammer the M12 T-nut into the underside, and screw the foot (100 mm thread) in from below. A 60 mm thread can't reach the floor from these blocks.\n- Turn the frame upright, wind the feet down until the wheels just lift, and level it both ways with the 1200 mm level.",
+   "add": [
+    "FB-FL1",
+    "FB-FL2",
+    "FB-FR1",
+    "FB-FR2",
+    "FB-BL1",
+    "FB-BL2",
+    "FB-BR1",
+    "FB-BR2",
+    "FOOT-FL",
+    "FOOT-FR",
+    "FOOT-BL",
+    "FOOT-BR"
+   ],
+   "fixings": [
+    "F06",
+    {
+     "id": "F12",
+     "quantity": 8
+    },
+    "F13",
+    "F10"
+   ],
+   "tip": "Mark the floor round each foot with tape so you can return to the same level spot."
+  },
+  {
+   "number": 4,
+   "title": "Legs",
+   "instruction": "Stage 2. Cut all eight legs to your leg length and check they match.\n- Stand each leg inside the base frame against the long rail, at 0, 880, 1800 and 2400 mm, 89 mm face along the bench. The legs at 880 go on the bench side of their cross rail.\n- Two 5 × 70 mm screws through the long rail (an 80 mm screw would poke through the leg) and two 5 × 80 mm screws through the cross rail.\n- Check each leg plumb on two faces before the glue grabs.",
+   "add": [
+    "LEG-F38",
+    "LEG-B38",
+    "LEG-F880",
+    "LEG-B880",
+    "LEG-F1692",
+    "LEG-B1692",
+    "LEG-F2273",
+    "LEG-B2273"
+   ],
+   "fixings": [
+    {
+     "id": "F12",
+     "quantity": 16
+    },
+    {
+     "id": "F01",
+     "quantity": 16
+    },
+    "F10"
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Top rails and router trimmers",
+   "instruction": "Screw the 2400 mm back top rail to the outside of the back legs, flush with their tops. Fit the 1520 mm front top rail from 880 to 2400 mm only. Use 5 × 70 mm screws into the legs.\n- Top cross rails at 880 (fixed on the bench side of the 880 legs, so it's clear of the saw body), 1340, 1800 and 2400 mm – none at the left end.\n- Router trimmers with their left faces at 1883 and 2180 mm, either side of the plate centre at 2050 mm. These positions keep every dog hole clear of the rails.",
+   "add": [
+    "TR-B",
+    "TR-F",
+    "TX-880",
+    "TX-1340",
+    "TX-1800",
+    "TX-right",
+    "TRIM-1",
+    "TRIM-2"
+   ],
+   "fixings": [
+    {
+     "id": "F12",
+     "quantity": 14
+    },
+    {
+     "id": "F01",
+     "quantity": 26
+    }
+   ],
+   "warning": "Leave the saw section's front top rail and left-end top cross rail out – the saw's controls and extension need the space."
+  },
+  {
+   "number": 6,
+   "title": "Back panel",
+   "instruction": "Cut the OSB to 2400 mm × leg length. Glue and screw it to the back of the frame every 150 mm with 4 × 50 mm screws. Cut the 150 mm hose hole behind the router bay, about 200 mm up. Re-check the diagonals of each section.",
+   "add": [
+    "BACK"
+   ],
+   "fixings": [
+    {
+     "id": "F02",
+     "quantity": 60
+    },
+    "F10"
+   ],
+   "tip": "Don't skip this – the back panel is what stops the frame racking."
+  },
+  {
+   "number": 7,
+   "title": "Lower top layer",
+   "instruction": "Stage 3. Clamp both MDF sheets (2400 × 1018 mm) together on the frame, flush with the front and ends so the back overhangs the frame by 18 mm to cover the back panel, and jigsaw the saw opening through both, from your saw measurements plus 5 mm clearance.\n- Cut the ~200 mm router-body opening in the lower sheet only, centred 2050 mm along and 300 mm back.\n- Screw the lower sheet into every rail every 200–250 mm with countersunk 4 × 50 mm screws.",
+   "add": [
+    "TOP-L"
+   ],
+   "fixings": [
+    {
+     "id": "F02",
+     "quantity": 50
+    }
+   ],
+   "tip": "The model already shows the dog holes; you drill those in step 9."
+  },
+  {
+   "number": 8,
+   "title": "Upper top layer",
+   "instruction": "Seal the upper sheet's underside and edges (two coats) and the lower sheet's edges. Lay it on, edges flush, and fix it from underneath only with 4 × 30 mm screws on a 300 mm grid – no glue, so it can be replaced.\n- Keep screws clear of the dog holes, T-track groove and router plate.\n- Seal the top (2–3 coats, 180 grit between) and round over the edges.",
+   "add": [
+    "TOP-U"
+   ],
+   "fixings": [
+    {
+     "id": "F03",
+     "quantity": 40
+    },
+    "F11"
+   ],
+   "warning": "MDF dust is very fine: FFP3 mask and the vac running whenever you cut, sand or rout it."
+  },
+  {
+   "number": 9,
+   "title": "T-track and dog holes",
+   "instruction": "Stage 4. Rout the T-track groove 50 mm in from the front edge, 900–2350 mm, so the track sits about 0.5 mm below the surface. Screw the track in with 4 × 16 mm countersunk screws (or those supplied) – longer ones break through the underside.\n- Make the CLS drilling guide and 96 mm template strip.\n- Drill 20 mm dog holes on the 96 mm grid, starting 150 mm back and 1086 mm from the left end. This start point keeps every hole clear of the rails underneath.\n- Leave out the vice area (1030–1630 mm, front 350 mm), the router plate area and the saw's outfeed strip.",
+   "add": [
+    "TTRACK"
+   ],
+   "highlight": [
+    "TTRACK",
+    "TOP-U"
+   ],
+   "fixings": [
+    "F14",
+    "F08"
+   ],
+   "tip": "The outfeed strip (no holes) is about 590–690 mm from the front, as in the guide's top view – check it against your saw's actual blade line."
+  },
+  {
+   "number": 10,
+   "title": "Saw cleats and shelf",
+   "instruction": "Stage 5. Cleat top = benchtop height − saw height − 18 mm (652 mm with a 1000 mm top and the guide's 330 mm saw height).\n- Screw a cleat front to back on the inside faces of the legs at the left end and at 880 mm; check each is level.\n- The shelf is 753 × 924 mm, fitting between the legs.\n- Slot four holes in the shelf ends, lay it on the cleats and bolt finger-tight.",
+   "add": [
+    "CLT-L",
+    "CLT-R",
+    "SAWSH"
+   ],
+   "fixings": [
+    "F05",
+    {
+     "id": "F01",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "title": "Install the saw",
+   "instruction": "With a helper (about 23 kg), lift the saw in with its switch and wheels facing the left end, pushed towards the back.\n- Slide the extension fully out – it must not catch on the legs.\n- Pack the shelf until the saw table is 1–2 mm above the bench along the blade line, then tighten.\n- Bolt the roll cage down, fit MDF filler strips, and check you can reach the switch and wheels from the left end.",
+   "add": [
+    "SAW"
+   ],
+   "highlight": [
+    "SAW",
+    "SAWSH"
+   ],
+   "fixings": [
+    "F15"
+   ],
+   "tip": "With the section widened to 880 mm there is about 753 mm between the legs for a saw of about 730 mm. Measure your saw before cutting the rails – if it's bigger, move the 880 mm rails and legs to suit."
+  },
+  {
+   "number": 12,
+   "title": "Router plate and router",
+   "instruction": "Stage 6. Drill the plate to match the router's sub-base. Rout the rebate in the upper layer with battens and a flush-trim bit to exactly the plate's thickness, then jigsaw the centre leaving a 10–12 mm lip.\n- Screw the router to the plate, drop it in, and level it flush with the levelling screws.\n- Check at least 350 mm clear below the top.",
+   "add": [
+    "PLATE",
+    "ROUTER"
+   ],
+   "highlight": [
+    "PLATE",
+    "ROUTER",
+    "TOP-U"
+   ],
+   "fixings": [
+    "F09"
+   ]
+  },
+  {
+   "number": 13,
+   "title": "NVR switch and router fence",
+   "instruction": "Screw the NVR paddle switch to the front rail of the router section where you can knock it off with your knee. Lock the router's own trigger on and test: after a power cut it must not restart.\n- Make the fence: 600 × 100 mm face and base with a 70 mm notch, glued and screwed into an L, braced, with a dust box and T-track.\n- Make two CLS featherboards (not drawn).",
+   "add": [
+    "NVR",
+    "FEN-B",
+    "FEN-F"
+   ],
+   "fixings": [
+    "F17",
+    {
+     "id": "F02",
+     "quantity": 8
+    },
+    "F10"
+   ]
+  },
+  {
+   "number": 14,
+   "title": "Front vice",
+   "instruction": "Stage 7. Glue the two 450 mm CLS lengths into a 76 × 89 mm outer jaw (shortened from 600 mm so it stays clear of the saw section).\n- Position the vice under the front of the top, left edge about 1030 mm from the left end (150 mm in from the saw section); notch the front rail so the fixed jaw is flush.\n- Pack it so the metal jaws sit about 10 mm below the surface, recess the bolt heads and bolt through with M10 coach bolts.\n- Fix the outer jaw, top edge flush with the bench, and check the quick-release.",
+   "add": [
+    "VICE",
+    "JAW-1",
+    "JAW-2"
+   ],
+   "fixings": [
+    "F07",
+    "F16",
+    "F10"
+   ]
+  },
+  {
+   "number": 15,
+   "title": "Storage, dust and electrics",
+   "instruction": "Stage 8. Notch the 1539 × 924 mm bottom shelf round the six legs (89 × 38 mm each) and screw it onto the bottom cross rails from 861 to 2400 mm. Fit the 861 × 400 mm shelf under the saw.\n- Saw: adaptors on both ports to a Y-piece, hose clipped along the back panel.\n- Router: router port and fence dust box to a second Y-piece.\n- RCD-protected supply; clip all cables inside the back panel.",
+   "add": [
+    "SHELF",
+    "USHELF"
+   ],
+   "fixings": [
+    {
+     "id": "F02",
+     "quantity": 40
+    }
+   ]
+  },
+  {
+   "number": 16,
+   "title": "Commission and first cuts",
+   "instruction": "Stage 9, on scrap and in this order:\n- Level the bench on its feet (wheels off the floor).\n- Blade 90° to the table; rip fence parallel.\n- Bench 1–2 mm below the saw along the whole blade line; test rip a 1 m CLS offcut.\n- Router plate flush in four directions; fence square; 3 mm test groove.\n- Run the vac with each tool; wax the saw table, plate and top.",
+   "add": [],
+   "highlight": [
+    "SAW",
+    "ROUTER",
+    "PLATE",
+    "TOP-U",
+    "FOOT-FL",
+    "FOOT-FR",
+    "FOOT-BL",
+    "FOOT-BR"
+   ],
+   "warning": "Never run the saw or router with the bench on its wheels."
+  }
+ ]
+}
