@@ -521,7 +521,12 @@ function loadProject(data, sourceLabel) {
   });
   if (steps.length) parts.forEach((p) => { if (!partStep.has(p.id)) warn.push(`Part "${p.id}" isn't added in any step (it only shows in the overview).`); });
 
+  // Cutting plan: how to get the cut-list parts out of the stock you buy (optional, free text).
+  const cuttingPlan = (Array.isArray(data.cuttingPlan) ? data.cuttingPlan : []).map((r) => ({
+    stock: r.stock || '', material: r.material || '', quantity: r.quantity ?? '', cuts: [].concat(r.cuts || []), notes: r.notes || '',
+  }));
   Object.assign(S, {
+    cuttingPlan,
     project: { name: P.name || 'Untitled project', description: P.description || '', author: P.author || '', version: P.version || '', explodeFactor: toNum(P.explodeFactor) || 0.45, source: sourceLabel, format: data.format || '' },
     parts, partById, cut, cutById, fix, fixById, materials, steps, partStep, warnings: warn,
     step: 0, selected: new Set(), selCut: null, selFix: null,
@@ -966,6 +971,15 @@ function renderCut() {
         </tr>`).join('')}
       </tbody>
     </table>
+    ${S.cuttingPlan && S.cuttingPlan.length ? `<h3>Cutting plan – what to buy and cut it into</h3>
+    <table>
+      <thead><tr><th>Buy</th><th class="num">Qty</th><th>Cut each into</th></tr></thead>
+      <tbody>${S.cuttingPlan.map((r) => `<tr>
+        <td>${r.material && S.materials.get(r.material) ? `<span class="swatch" style="background:${esc(S.materials.get(r.material).colour)}"></span>` : ''}${esc(r.stock)}</td>
+        <td class="num">${esc(r.quantity)}</td>
+        <td>${r.cuts.map((c) => esc(c)).join('<br>')}${r.notes ? `<span class="sub">${esc(r.notes)}</span>` : ''}</td>
+      </tr>`).join('')}</tbody>
+    </table>` : ''}
     <h3>Material totals (before waste)</h3>
     <table><tbody>${[...totals.values()].map((t) => `<tr><td><span class="swatch" style="background:${esc(t.m.colour || '#ccc')}"></span>${esc(t.m.name)}</td>
       <td class="num">${t.m.type === 'sheet' ? t.area.toFixed(2) + ' m²' : t.m.type === 'timber' ? t.len.toFixed(2) + ' m run' : t.pieces + ' pcs'}</td></tr>`).join('')}</tbody></table>

@@ -115,7 +115,7 @@
    "width": 89,
    "thickness": 38,
    "quantity": 8,
-   "notes": "Your leg length. Clamp all eight together to check they match."
+   "notes": "Your leg length. Cut from 3.0 m and 2.4 m lengths – see the cutting plan. Clamp all eight together to check they match."
   },
   {
    "id": "C08",
@@ -125,7 +125,7 @@
    "width": 89,
    "thickness": 38,
    "quantity": 3,
-   "notes": ""
+   "notes": "Cut from 3.0 m lengths so both ends can be squared."
   },
   {
    "id": "C09",
@@ -135,7 +135,7 @@
    "width": 89,
    "thickness": 38,
    "quantity": 1,
-   "notes": "880–2400 mm only; saw section left open."
+   "notes": "880–2400 mm only; saw section left open. Cut from a 2.4 m length with one leg."
   },
   {
    "id": "C10",
@@ -145,7 +145,7 @@
    "width": 89,
    "thickness": 38,
    "quantity": 10,
-   "notes": "4 bottom, 4 top, 2 router trimmers. Check 924 against your rails first."
+   "notes": "4 bottom, 4 top, 2 router trimmers. Two per 2.4 m length. Check 924 against your rails first."
   },
   {
    "id": "C11",
@@ -155,7 +155,7 @@
    "width": 89,
    "thickness": 38,
    "quantity": 2,
-   "notes": ""
+   "notes": "Two per 2.4 m length, with the cross rails."
   },
   {
    "id": "C12",
@@ -206,6 +206,101 @@
    "thickness": 20,
    "quantity": 6,
    "notes": "Chamfer both ends. Not drawn in the model."
+  }
+ ],
+ "cuttingPlan": [
+  {
+   "stock": "CLS 38 × 89 mm, 3.0 m",
+   "material": "cls",
+   "quantity": 2,
+   "cuts": [
+    "1 × 2400 long rail + 1 × 450 vice-jaw piece"
+   ]
+  },
+  {
+   "stock": "CLS 38 × 89 mm, 3.0 m",
+   "material": "cls",
+   "quantity": 1,
+   "cuts": [
+    "1 × 2400 long rail + 4 × 120 foot-block pieces"
+   ]
+  },
+  {
+   "stock": "CLS 38 × 89 mm, 3.0 m",
+   "material": "cls",
+   "quantity": 1,
+   "cuts": [
+    "3 × 803 legs + 2 × 120 foot-block pieces"
+   ]
+  },
+  {
+   "stock": "CLS 38 × 89 mm, 2.4 m",
+   "material": "cls",
+   "quantity": 1,
+   "cuts": [
+    "1520 front top rail + 1 × 803 leg"
+   ]
+  },
+  {
+   "stock": "CLS 38 × 89 mm, 2.4 m",
+   "material": "cls",
+   "quantity": 2,
+   "cuts": [
+    "2 × 803 legs",
+    "Offcuts (~770): 2 × 300 featherboards from one, 2 × 150 drilling-guide blocks from the other"
+   ]
+  },
+  {
+   "stock": "CLS 38 × 89 mm, 2.4 m",
+   "material": "cls",
+   "quantity": 6,
+   "cuts": [
+    "2 × 924 cross rails or saw-shelf cleats (10 cross rails + 2 cleats)",
+    "One offcut (~530): 2 × 120 foot-block pieces"
+   ]
+  },
+  {
+   "stock": "CLS 38 × 89 mm, 2.4 m",
+   "material": "cls",
+   "quantity": 1,
+   "cuts": [
+    "Spare, for a twisted or split length"
+   ],
+   "notes": "10 × 2.4 m in total – 2 fewer than the build guide's 12. Every length allows 3 mm per saw cut and 10 mm to square each end."
+  },
+  {
+   "stock": "18 mm MDF, 2440 × 1220",
+   "material": "mdf18",
+   "quantity": 2,
+   "cuts": [
+    "Merchant cuts each to 2400 × 1018 (top layers)",
+    "Offcut strips (202): router fence face and base, 600 × 100 each, plus filler strips"
+   ]
+  },
+  {
+   "stock": "18 mm OSB3, 2440 × 1220",
+   "material": "osb18",
+   "quantity": 1,
+   "cuts": [
+    "2400 × 803 back panel",
+    "Offcut strip (417): 861 × 400 under-saw shelf + 8 × 120 × 120 castor-pad pieces"
+   ]
+  },
+  {
+   "stock": "18 mm OSB3, 2440 × 1220",
+   "material": "osb18",
+   "quantity": 1,
+   "cuts": [
+    "1539 × 924 bottom shelf + 753 × 924 saw shelf"
+   ]
+  },
+  {
+   "stock": "20 mm hardwood dowel, 1 m",
+   "material": "dowel20",
+   "quantity": 1,
+   "cuts": [
+    "6 × 100 bench dogs"
+   ]
   }
  ],
  "parts": [
@@ -1660,7 +1755,7 @@
   {
    "number": 1,
    "title": "Base frame",
-   "instruction": "Stage 1. On a flat floor, stand the two 2400 mm long rails on edge, 1000 mm apart outside to outside.\n- Set the four 924 mm cross rails between them at 0, 880, 1800 and 2400 mm (880 rather than the guide's 800 – it widens the saw section so the saw fits between the legs).\n- Pre-drill, then drive two 5 × 80 mm screws through the long rail into the end of each cross rail.\n- Square it: diagonals equal within 2 mm, then glue and add a third screw at each corner.",
+   "instruction": "Stage 1. Cut the parts: the two 2400 mm long rails from 3.0 m lengths, and four 924 mm cross rails from 2.4 m lengths, two per length (see the cutting plan in the Cut list tab). Square both ends of every piece.\n- On a flat floor, stand the long rails on edge, 1000 mm apart outside to outside. Set the cross rails between them at 0, 880, 1800 and 2400 mm (880 rather than the guide's 800 – it widens the saw section so the saw fits between the legs).\n- At each joint, spread PVA on the end of the cross rail, then pre-drill and drive two 5 × 80 mm screws through the long rail into it.\n- While the glue is still wet (about 10 minutes), square the frame: diagonals equal within 2 mm. Then add a third screw at each joint.",
    "add": [
     "BR-F",
     "BR-B",
@@ -1676,7 +1771,7 @@
     },
     "F10"
    ],
-   "tip": "Check the 924 mm against your actual rails before cutting all four."
+   "tip": "Check the 924 mm against your actual rails before cutting all four. Glue in end grain adds little strength – the screws do the work – but it stops the joints creaking."
   },
   {
    "number": 2,
@@ -1708,7 +1803,7 @@
   {
    "number": 3,
    "title": "Foot blocks and levelling feet",
-   "instruction": "Glue two 120 mm CLS offcuts face to face to make each 76 mm block. Fix one under the bottom long rail beside each castor, about 150 mm in from the corner.\n- Screw the two layers together with 5 × 70 mm screws, then fix each block up into the rail with two 5 × 120 mm screws.\n- Drill a clearance hole through the block, hammer the M12 T-nut into the underside, and screw the foot (100 mm thread) in from below. A 60 mm thread can't reach the floor from these blocks.\n- Turn the frame upright, wind the feet down until the wheels just lift, and level it both ways with the 1200 mm level.",
+   "instruction": "Cut eight 120 mm pieces from CLS offcuts (see the cutting plan). Spread PVA on one face of each pair and press them together to make each 76 mm block. Fix one under the bottom long rail beside each castor, about 150 mm in from the corner.\n- Screw the two layers together with 5 × 70 mm screws, then fix each block up into the rail with two 5 × 120 mm screws.\n- Drill a clearance hole through the block, hammer the M12 T-nut into the underside, and screw the foot (100 mm thread) in from below. A 60 mm thread can't reach the floor from these blocks.\n- Turn the frame upright, wind the feet down until the wheels just lift, and level it both ways with the 1200 mm level.",
    "add": [
     "FB-FL1",
     "FB-FL2",
@@ -1737,7 +1832,7 @@
   {
    "number": 4,
    "title": "Legs",
-   "instruction": "Stage 2. Cut all eight legs to your leg length and check they match.\n- Stand each leg inside the base frame against the long rail, at 0, 880, 1800 and 2400 mm, 89 mm face along the bench. The legs at 880 go on the bench side of their cross rail.\n- Two 5 × 70 mm screws through the long rail (an 80 mm screw would poke through the leg) and two 5 × 80 mm screws through the cross rail.\n- Check each leg plumb on two faces before the glue grabs.",
+   "instruction": "Stage 2. Cut all eight legs to your leg length from the 3.0 m and 2.4 m lengths in the cutting plan, and check they match.\n- Stand each leg inside the base frame against the long rail, at 0, 880, 1800 and 2400 mm, 89 mm face along the bench. The legs at 880 go on the bench side of their cross rail.\n- Two 5 × 70 mm screws through the long rail (an 80 mm screw would poke through the leg) and two 5 × 80 mm screws through the cross rail.\n- Before screwing, spread PVA on the two faces of the leg that touch the long rail and the cross rail.\n- Check each leg plumb on two faces before the glue grabs (about 10 minutes).",
    "add": [
     "LEG-F38",
     "LEG-B38",
@@ -1763,7 +1858,7 @@
   {
    "number": 5,
    "title": "Top rails and router trimmers",
-   "instruction": "Screw the 2400 mm back top rail to the outside of the back legs, flush with their tops. Fit the 1520 mm front top rail from 880 to 2400 mm only. Use 5 × 70 mm screws into the legs.\n- Top cross rails at 880 (fixed on the bench side of the 880 legs, so it's clear of the saw body), 1340, 1800 and 2400 mm – none at the left end.\n- Router trimmers with their left faces at 1883 and 2180 mm, either side of the plate centre at 2050 mm. These positions keep every dog hole clear of the rails.",
+   "instruction": "Cut the 2400 mm back top rail from a 3.0 m length, the 1520 mm front top rail from a 2.4 m length, and six more 924 mm rails from 2.4 m lengths (four top cross rails, two router trimmers).\n- Screw the 2400 mm back top rail to the outside of the back legs, flush with their tops. Fit the 1520 mm front top rail from 880 to 2400 mm only. Use 5 × 70 mm screws into the legs.\n- Top cross rails at 880 (fixed on the bench side of the 880 legs, so it's clear of the saw body), 1340, 1800 and 2400 mm – none at the left end.\n- Router trimmers with their left faces at 1883 and 2180 mm, either side of the plate centre at 2050 mm. These positions keep every dog hole clear of the rails.",
    "add": [
     "TR-B",
     "TR-F",
@@ -1853,7 +1948,7 @@
   {
    "number": 10,
    "title": "Saw cleats and shelf",
-   "instruction": "Stage 5. Cleat top = benchtop height − saw height − 18 mm (652 mm with a 1000 mm top and the guide's 330 mm saw height).\n- Screw a cleat front to back on the inside faces of the legs at the left end and at 880 mm; check each is level.\n- The shelf is 753 × 924 mm, fitting between the legs.\n- Slot four holes in the shelf ends, lay it on the cleats and bolt finger-tight.",
+   "instruction": "Stage 5. Cleat top = benchtop height − saw height − 18 mm (652 mm with a 1000 mm top and the guide's 330 mm saw height).\n- Cut the two 924 mm cleats from a 2.4 m length. Screw a cleat front to back on the inside faces of the legs at the left end and at 880 mm; check each is level.\n- The shelf is 753 × 924 mm, fitting between the legs.\n- Slot four holes in the shelf ends, lay it on the cleats and bolt finger-tight.",
    "add": [
     "CLT-L",
     "CLT-R",
@@ -1921,7 +2016,7 @@
   {
    "number": 14,
    "title": "Front vice",
-   "instruction": "Stage 7. Glue the two 450 mm CLS lengths into a 76 × 89 mm outer jaw (shortened from 600 mm so it stays clear of the saw section).\n- Position the vice under the front of the top, left edge about 1030 mm from the left end (150 mm in from the saw section); notch the front rail so the fixed jaw is flush.\n- Pack it so the metal jaws sit about 10 mm below the surface, recess the bolt heads and bolt through with M10 coach bolts.\n- Fix the outer jaw, top edge flush with the bench, and check the quick-release.",
+   "instruction": "Stage 7. Cut the two 450 mm pieces from the long-rail offcuts and glue them face to face into a 76 × 89 mm outer jaw (shortened from 600 mm so it stays clear of the saw section).\n- Position the vice under the front of the top, left edge about 1030 mm from the left end (150 mm in from the saw section); notch the front rail so the fixed jaw is flush.\n- Pack it so the metal jaws sit about 10 mm below the surface, recess the bolt heads and bolt through with M10 coach bolts.\n- Fix the outer jaw, top edge flush with the bench, and check the quick-release.",
    "add": [
     "VICE",
     "JAW-1",

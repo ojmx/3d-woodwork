@@ -9,6 +9,7 @@ project file
 ├── project    – name, description, settings
 ├── materials  – the stock you buy (colour used in 3D)
 ├── cutList    – one row per distinct piece you cut (with quantity)
+├── cuttingPlan – optional: stock to buy and what to cut from each piece
 ├── parts      – every individual piece in the model, placed in 3D
 ├── fixings    – screws, bolts, glue etc. and what they join
 └── steps      – the build guide, in order
@@ -62,6 +63,21 @@ For anything at an odd angle (a diagonal brace, say), add `"rotation": [x, y, z]
 ### `cutList`
 `id` (e.g. `"C1"`), `name`, `material` (a material id), `length`, `width`, `thickness`, `quantity`, `notes`.
 The viewer warns you if the quantity doesn't match the number of parts using that row.
+
+### `cuttingPlan` *(optional)*
+Shows what stock to buy and what to cut from each piece. It appears on the Cut list tab. Each row has:
+- `stock`: what you buy, e.g. `"CLS 38 × 89 mm, 2.4 m"`
+- `material`: optional, for the colour swatch
+- `quantity`: how many to buy
+- `cuts`: a list of lines saying what to cut from each piece
+- `notes`: optional
+
+```json
+"cuttingPlan": [
+  { "stock": "CLS 38 × 89 mm, 2.4 m", "material": "cls", "quantity": 6,
+    "cuts": ["2 × 924 cross rails", "One offcut: 2 × 120 foot-block pieces"] }
+]
+```
 
 ### `parts`
 | Field | Meaning |
