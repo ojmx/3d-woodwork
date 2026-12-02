@@ -2,7 +2,7 @@
  "format": "woodwork-project/1",
  "project": {
   "name": "Budget workbench – saw, flat bench and router",
-  "description": "2400 × 1018 mm mobile workbench: table saw at the left end, flat bench with dog holes, T-track and vice in the middle, router table at the right. Benchtop height 1000 mm (set for a 198 cm user – confirm with the wrist-crease check), legs 803 mm. Changes from the build guide: saw section widened to 880 mm so the saw fits between the legs; saw shelf, bottom shelf and under-saw shelf resized; bottom shelf notched round the legs; top 18 mm deeper to cover the back panel; vice jaw shortened to 450 mm; dog-hole grid and router trimmers placed so no hole lands on a rail. Build order also differs: shelves go in before the top, the vice before the dog holes, and the top is sealed after all its cutting.",
+  "description": "2400 × 1018 mm mobile workbench: table saw at the left end, flat bench with dog holes, T-track and vice in the middle, router table at the right. Benchtop height 1150 mm (about 50 mm below elbow height for a 198 cm user, chosen for saw and router work – mock it up before cutting the legs), legs 953 mm. Changes from the build guide: saw section widened to 880 mm so the saw fits between the legs; saw shelf, bottom shelf and under-saw shelf resized; bottom shelf notched round the legs; top 18 mm deeper to cover the back panel; vice jaw shortened to 450 mm; dog-hole grid and router trimmers placed so no hole lands on a rail. Build order also differs: shelves go in before the top, the vice before the dog holes, and the top is sealed after all its cutting.",
   "author": "Oli",
   "version": "1 (from the Budget Workbench Build Guide)",
   "positionsFrom": "corner",
@@ -62,10 +62,10 @@
    "name": "Back panel",
    "material": "osb18",
    "length": 2400,
-   "width": 803,
+   "width": 953,
    "thickness": 18,
    "quantity": 1,
-   "notes": "Height = leg length (803). 150 mm hose hole behind the router bay. The 417 mm offcut strip makes the under-saw shelf and castor pads."
+   "notes": "Height = leg length (953). 150 mm hose hole behind the router bay. The 267 mm offcut strip makes the under-saw shelf and castor pads."
   },
   {
    "id": "C03",
@@ -92,10 +92,10 @@
    "name": "Small shelf under the saw",
    "material": "osb18",
    "length": 861,
-   "width": 400,
+   "width": 290,
    "thickness": 18,
    "quantity": 1,
-   "notes": "From the back-panel offcut strip. Rests on the bottom cross rails at the left end and the saw/bench boundary."
+   "notes": "From the offcut strip of the shelves' OSB sheet. Rests on the bottom cross rails at the left end and the saw/bench boundary."
   },
   {
    "id": "C06",
@@ -111,7 +111,7 @@
    "id": "C07",
    "name": "Leg",
    "material": "cls",
-   "length": 803,
+   "length": 953,
    "width": 89,
    "thickness": 38,
    "quantity": 8,
@@ -230,15 +230,7 @@
    "material": "cls",
    "quantity": 1,
    "cuts": [
-    "3 × 803 legs + 2 × 120 foot-block pieces"
-   ]
-  },
-  {
-   "stock": "CLS 38 × 89 mm, 2.4 m",
-   "material": "cls",
-   "quantity": 1,
-   "cuts": [
-    "1520 front top rail + 1 × 803 leg"
+    "3 × 953 legs"
    ]
   },
   {
@@ -246,8 +238,23 @@
    "material": "cls",
    "quantity": 2,
    "cuts": [
-    "2 × 803 legs",
-    "Offcuts (~770): 2 × 300 featherboards from one, 2 × 150 drilling-guide blocks from the other"
+    "2 × 953 legs"
+   ]
+  },
+  {
+   "stock": "CLS 38 × 89 mm, 2.4 m",
+   "material": "cls",
+   "quantity": 1,
+   "cuts": [
+    "1 × 953 leg + 2 × 120 foot-block pieces + 2 × 300 featherboards"
+   ]
+  },
+  {
+   "stock": "CLS 38 × 89 mm, 2.4 m",
+   "material": "cls",
+   "quantity": 1,
+   "cuts": [
+    "1520 front top rail + 2 × 120 foot-block pieces + 2 × 150 drilling-guide blocks"
    ]
   },
   {
@@ -255,8 +262,7 @@
    "material": "cls",
    "quantity": 6,
    "cuts": [
-    "2 × 924 cross rails or saw-shelf cleats (10 cross rails + 2 cleats)",
-    "One offcut (~530): 2 × 120 foot-block pieces"
+    "2 × 924 cross rails or saw-shelf cleats (10 cross rails + 2 cleats)"
    ]
   },
   {
@@ -266,7 +272,7 @@
    "cuts": [
     "Spare, for a twisted or split length"
    ],
-   "notes": "10 × 2.4 m in total – 2 fewer than the build guide's 12. Every length allows 3 mm per saw cut and 10 mm to square each end."
+   "notes": "11 × 2.4 m in total – one fewer than the build guide's 12. Every length allows 3 mm per saw cut and 10 mm to square each end."
   },
   {
    "stock": "18 mm MDF, 2440 × 1220",
@@ -282,8 +288,8 @@
    "material": "osb18",
    "quantity": 1,
    "cuts": [
-    "2400 × 803 back panel",
-    "Offcut strip (417): 861 × 400 under-saw shelf + 8 × 120 × 120 castor-pad pieces"
+    "2400 × 953 back panel",
+    "Offcut strip (267): 8 × 120 × 120 castor-pad pieces"
    ]
   },
   {
@@ -291,7 +297,8 @@
    "material": "osb18",
    "quantity": 1,
    "cuts": [
-    "1539 × 924 bottom shelf + 753 × 924 saw shelf"
+    "1539 × 924 bottom shelf + 753 × 924 saw shelf",
+    "Offcut strip (296): 861 × 290 under-saw shelf"
    ]
   },
   {
@@ -762,7 +769,7 @@
    "position": [
     0,
     962,
-    875
+    1025
    ]
   },
   {
@@ -773,7 +780,7 @@
    "position": [
     880,
     0,
-    875
+    1025
    ],
    "cutouts": [
     {
@@ -799,7 +806,7 @@
    "position": [
     969,
     38,
-    875
+    1025
    ]
   },
   {
@@ -810,7 +817,7 @@
    "position": [
     1321,
     38,
-    875
+    1025
    ]
   },
   {
@@ -821,7 +828,7 @@
    "position": [
     1781,
     38,
-    875
+    1025
    ]
   },
   {
@@ -832,7 +839,7 @@
    "position": [
     2362,
     38,
-    875
+    1025
    ]
   },
   {
@@ -843,7 +850,7 @@
    "position": [
     1883,
     38,
-    875
+    1025
    ]
   },
   {
@@ -854,7 +861,7 @@
    "position": [
     2180,
     38,
-    875
+    1025
    ]
   },
   {
@@ -889,7 +896,7 @@
    "position": [
     0,
     0,
-    964
+    1114
    ],
    "cutouts": [
     {
@@ -1032,7 +1039,7 @@
    "position": [
     0,
     0,
-    982
+    1132
    ],
    "cutouts": [
     {
@@ -1200,7 +1207,7 @@
    "position": [
     900,
     35,
-    987.5
+    1137.5
    ],
    "length": 1450,
    "width": 30,
@@ -1215,7 +1222,7 @@
    "position": [
     127,
     38,
-    563
+    713
    ]
   },
   {
@@ -1226,7 +1233,7 @@
    "position": [
     842,
     38,
-    563
+    713
    ]
   },
   {
@@ -1237,7 +1244,7 @@
    "position": [
     127,
     38,
-    652
+    802
    ]
   },
   {
@@ -1249,7 +1256,7 @@
    "position": [
     138.5,
     35,
-    670
+    820
    ],
    "length": 730,
    "width": 920,
@@ -1265,7 +1272,7 @@
    "position": [
     1900,
     182.5,
-    992
+    1142
    ],
    "length": 300,
    "width": 235,
@@ -1281,7 +1288,7 @@
    "position": [
     1975,
     225,
-    732
+    882
    ],
    "length": 150,
    "width": 150,
@@ -1310,7 +1317,7 @@
    "position": [
     1750,
     335,
-    1000
+    1150
    ],
    "cutouts": [
     {
@@ -1334,7 +1341,7 @@
    "position": [
     1750,
     317,
-    1000
+    1150
    ],
    "cutouts": [
     {
@@ -1359,7 +1366,7 @@
    "position": [
     1030,
     0,
-    835
+    985
    ],
    "length": 180,
    "width": 330,
@@ -1374,7 +1381,7 @@
    "position": [
     895,
     -76,
-    911
+    1061
    ]
   },
   {
@@ -1385,7 +1392,7 @@
    "position": [
     895,
     -38,
-    911
+    1061
    ]
   },
   {
@@ -1474,7 +1481,7 @@
    "orientation": "flat-x",
    "position": [
     0,
-    260,
+    355,
     250
    ]
   }
@@ -1989,7 +1996,7 @@
   {
    "number": 5,
    "title": "Shelves (before the top goes on)",
-   "instruction": "Fit both shelves now. Once the top rails are on, they can't be lowered in between the legs.\n- Cut the 1539 × 924 mm bottom shelf from the second OSB sheet. Mark the six legs it meets (at 880, 1800 and 2400 mm, front and back) on its edges, and cut an 89 × 38 mm notch at each.\n- Lower it in from above, notches round the legs, onto the bottom cross rails from 861 mm to 2400 mm. Screw it to each cross rail with 4 × 50 mm screws every 200 mm. No glue, so it can come out.\n- Cut the 861 × 400 mm saw-section shelf from the back-panel offcut. Lay it across the cross rails at 0 and 880 mm, centred front to back, and screw it down the same way.",
+   "instruction": "Fit both shelves now. Once the top rails are on, they can't be lowered in between the legs.\n- Cut the 1539 × 924 mm bottom shelf from the second OSB sheet. Mark the six legs it meets (at 880, 1800 and 2400 mm, front and back) on its edges, and cut an 89 × 38 mm notch at each.\n- Lower it in from above, notches round the legs, onto the bottom cross rails from 861 mm to 2400 mm. Screw it to each cross rail with 4 × 50 mm screws every 200 mm. No glue, so it can come out.\n- Cut the 861 × 290 mm saw-section shelf from the offcut strip of the same sheet. Lay it across the cross rails at 0 and 880 mm, centred front to back, and screw it down the same way.",
    "tools": [
     "Circular or track saw",
     "Jigsaw (for the notches)",
@@ -2251,7 +2258,7 @@
   {
    "number": 16,
    "title": "Saw cleats and shelf",
-   "instruction": "Work out the cleat height: cleat top = benchtop height − saw height − 18 mm (652 mm with a 1000 mm top and the guide's 330 mm saw height).\n- Cut two 924 mm cleats from a 2.4 m length. Screw one, front to back, to the inside faces of the left-end legs, and one to the 880 mm legs, with two 5 × 80 mm screws into each leg. Check each is level.\n- Cut the 753 × 924 mm saw shelf from the second OSB sheet. Drill four slotted holes about 10 × 30 mm through its ends where it crosses the cleats, and drill 9 mm holes down through the cleats to match.\n- Lay the shelf on the cleats and bolt it finger-tight for now. You'll fit packers and tighten it in the next step.",
+   "instruction": "Work out the cleat height: cleat top = benchtop height − saw height − 18 mm (802 mm with an 1150 mm top and the guide's 330 mm saw height).\n- Cut two 924 mm cleats from a 2.4 m length. Screw one, front to back, to the inside faces of the left-end legs, and one to the 880 mm legs, with two 5 × 80 mm screws into each leg. Check each is level.\n- Cut the 753 × 924 mm saw shelf from the second OSB sheet. Drill four slotted holes about 10 × 30 mm through its ends where it crosses the cleats, and drill 9 mm holes down through the cleats to match.\n- Lay the shelf on the cleats and bolt it finger-tight for now. You'll fit packers and tighten it in the next step.",
    "tools": [
     "Mitre saw",
     "Tape measure and level",
