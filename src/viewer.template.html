@@ -57,6 +57,7 @@ button { font: inherit; color: inherit; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
 .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--text); font-weight: 600; }
 .btn:disabled { opacity: .4; cursor: default; }
+.btn[hidden] { display: none; }
 .btn:focus-visible, .tab:focus-visible, tr:focus-visible, .chip:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; }
 
 /* Header */
@@ -107,6 +108,13 @@ main { display: grid; grid-template-columns: minmax(0,1fr) 400px; min-height: 0;
 }
 .part-label b { display: block; font-size: 11px; }
 .part-label.sel { border-color: var(--select); }
+.cut-label { border-color: var(--edge); }
+.cutnote {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; display: none;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; box-shadow: var(--shadow); font-size: 14px; text-align: center; max-width: 80%;
+}
+.cutnote.show { display: block; }
 
 /* Side / bottom panel */
 #panel { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-left: 1px solid var(--border); }
@@ -226,6 +234,7 @@ dl.kv dd { margin: 0; font-variant-numeric: tabular-nums; }
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>
       </button>
     </div>
+    <div class="cutnote" id="cutnote">Nothing is cut in this step.</div>
     <div class="hint" id="hint">Drag to rotate · pinch or scroll to zoom · two fingers / right-drag to pan</div>
     <div class="selbar" id="selbar">
       <button class="what" id="selWhat" title="Show details"></button>
@@ -298,7 +307,8 @@ const FALLBACK_COLOURS = ['#d4a86f', '#e6c48e', '#b98a55', '#c9a27a', '#a8774a',
 /* ---------------- state ---------------- */
 const S = {
   project: null, parts: [], partById: new Map(), cut: [], cutById: new Map(), fix: [], fixById: new Map(),
-  materials: new Map(), steps: [], partStep: new Map(), objs: new Map(), warnings: [],
+  materials: new Map(), steps: [], partStep: new Map(), objs: new Map(), cutObjs: new Map(), warnings: [],
+  cutView: false, savedView: null,
   step: 0, exploded: false, explodeT: 0, dims: false,
   selected: new Set(), selCut: null, selFix: null, tab: 'step',
   centre: new THREE.Vector3(), size: new THREE.Vector3(),
@@ -336,7 +346,9 @@ root.rotation.x = -Math.PI / 2;
 scene.add(root);
 const partsGroup = new THREE.Group();
 const dimGroup = new THREE.Group();
-root.add(partsGroup, dimGroup);
+const cutGroup = new THREE.Group(); // "cut view": the step's pieces laid out flat
+cutGroup.visible = false;
+root.add(partsGroup, dimGroup, cutGroup);
 let grid = null;
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -675,7 +687,11 @@ function partGeometry(p) {
 
 function buildScene() {
   disposeGroup(partsGroup);
-  S.objs.clear();
+  disposeGroup(cutGroup);
+  S.objs.clear(); S.cutObjs.clear();
+  S.cutView = false; S.savedView = null;
+  partsGroup.visible = true; dimGroup.visible = true; cutGroup.visible = false;
+  $('#explodeBtn').hidden = false; $('#dimsBtn').hidden = false; $('#cutnote').classList.remove('show');
   const box = new THREE.Box3();
   S.parts.forEach((p) => {
     const g = new THREE.Group();
@@ -698,6 +714,7 @@ function buildScene() {
     label.visible = false;
     g.add(label);
     S.objs.set(p.id, { group: g, mesh, edges, mat, edgeMat, label, base: new THREE.Vector3(...p.centre), dir: new THREE.Vector3() });
+    if (!p.bought) buildCutPiece(p);
   });
   if (box.isEmpty()) box.set(new THREE.Vector3(-300, -300, 0), new THREE.Vector3(300, 300, 600));
   box.getCenter(S.centre); box.getSize(S.size);
@@ -718,7 +735,111 @@ function buildScene() {
   applyExplode();
 }
 
+// The same part, lying flat (length left–right, width front–back), for the cut view.
+function buildCutPiece(p) {
+  const flat = { ...p, orientation: 'flat-x', size: [p.length, p.width, p.thickness] };
+  const { geo, edges } = partGeometry(flat);
+  geo.computeBoundingBox();
+  const mat = new THREE.MeshStandardMaterial({ color: p.material.colour, roughness: 0.78, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.userData.partId = p.id;
+  const edgeMat = new THREE.LineBasicMaterial({ color: theme.edge });
+  const g = new THREE.Group();
+  g.add(mesh, new THREE.LineSegments(edges, edgeMat));
+  const label = new THREE.CSS2DObject(document.createElement('div'));
+  label.element.className = 'part-label cut-label';
+  const title = p.row ? `${p.row.id} · ${p.row.name}` : p.name;
+  label.element.innerHTML = `<b>${esc(title)}</b>${num(p.length)} × ${num(p.width)} × ${num(p.thickness)}`;
+  label.position.set(0, 0, p.thickness / 2 + 2);
+  g.add(label);
+  g.visible = false;
+  cutGroup.add(g);
+  S.cutObjs.set(p.id, { group: g, mesh, mat, edgeMat, label });
+}
+
+// Pieces cut in the current step (all pieces on the overview), bought items left out.
+function stepCutParts() {
+  const ids = S.step ? S.steps[S.step - 1].add : S.parts.map((p) => p.id);
+  return ids.map((id) => S.partById.get(id)).filter((p) => p && !p.bought);
+}
+
+// Lay the step's pieces out flat in rows, longest first, centred on the model's footprint.
+function layoutCuts() {
+  // Identical pieces (same cut-list row) sit together and share one label: "… (×4)".
+  const groups = new Map();
+  stepCutParts().forEach((p) => { const k = p.row ? p.row.id : p.id; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); });
+  const ordered = [...groups.values()].sort((a, b) => b[0].length - a[0].length || b[0].width - a[0].width);
+  const parts = ordered.flat();
+  ordered.forEach((g) => g.forEach((p, i) => {
+    const o = S.cutObjs.get(p.id);
+    const show = i === Math.floor((g.length - 1) / 2);
+    o.label.visible = show;
+    if (show) {
+      const title = p.row ? `${p.row.id} · ${p.row.name}` : p.name;
+      o.label.element.innerHTML = `<b>${esc(title)}</b>${num(p.length)} × ${num(p.width)} × ${num(p.thickness)}${g.length > 1 ? ` (×${g.length})` : ''}`;
+    }
+  }));
+  S.cutObjs.forEach((o) => { o.group.visible = false; });
+  $('#cutnote').classList.toggle('show', !parts.length);
+  if (!parts.length) { requestRender(); return null; }
+  const gap = 90, rowMax = Math.max(2400, parts[0].length);
+  let x = 0, y = 0, rowDepth = 0;
+  const placed = [];
+  parts.forEach((p) => {
+    if (x > 0 && x + p.length > rowMax) { x = 0; y += rowDepth + gap * 1.6; rowDepth = 0; }
+    placed.push({ p, cx: x + p.length / 2, cy: y + p.width / 2 });
+    x += p.length + gap; rowDepth = Math.max(rowDepth, p.width);
+  });
+  const w = Math.max(...placed.map((q) => q.cx + q.p.length / 2)), d = y + rowDepth;
+  const ox = S.centre.x - w / 2, oy = S.centre.y - d / 2;
+  placed.forEach(({ p, cx, cy }) => {
+    const o = S.cutObjs.get(p.id);
+    o.group.position.set(ox + cx, oy + cy, p.thickness / 2);
+    o.group.visible = true;
+  });
+  const maxT = Math.max(...parts.map((p) => p.thickness));
+  requestRender();
+  return { centre: new THREE.Vector3(S.centre.x, S.centre.y, maxT / 2), size: new THREE.Vector3(w, d, maxT) };
+}
+
+// Switch the 3D view between the assembled build and the cut view (Cut list tab).
+function updateCutView(refit) {
+  const on = S.tab === 'cut';
+  if (on !== S.cutView) {
+    if (on) S.savedView = { pos: camera.position.clone(), target: controls.target.clone() };
+    S.cutView = on;
+    partsGroup.visible = !on; dimGroup.visible = !on; cutGroup.visible = on;
+    $('#explodeBtn').hidden = on; $('#dimsBtn').hidden = on;
+    if (!on) {
+      $('#cutnote').classList.remove('show');
+      if (S.savedView) { camera.position.copy(S.savedView.pos); controls.target.copy(S.savedView.target); controls.update(); }
+      requestRender();
+      return;
+    }
+    refit = true;
+  }
+  if (!on) return;
+  const box = layoutCuts();
+  if (box && refit) fitView(box.centre, new THREE.Vector3(Math.max(box.size.x, 600), Math.max(box.size.y * 1.5, 300), 0), new THREE.Vector3(0.05, 1.7, 1));
+}
+
+function fitView(centre, size, dirIn) {
+  const r = Math.max(size.length() / 2, 100);
+  const target = new THREE.Vector3(centre.x, centre.z, -centre.y);
+  const vfov = THREE.MathUtils.degToRad(camera.fov);
+  const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
+  const dist = r / Math.sin(Math.min(vfov, hfov) / 2) * 1.1;
+  camera.position.copy(target).addScaledVector(dirIn.clone().normalize(), dist);
+  camera.near = Math.max(1, dist / 200); camera.far = Math.max(camera.far, dist * 50);
+  camera.updateProjectionMatrix();
+  controls.target.copy(target);
+  controls.maxDistance = Math.max(controls.maxDistance, dist * 6);
+  controls.update();
+  requestRender();
+}
+
 function fitCamera() {
+  if (S.cutView) { updateCutView(true); return; }
   const r = Math.max(S.size.length() / 2, 100);
   const target = new THREE.Vector3(S.centre.x, S.centre.z, -S.centre.y);
   const vfov = THREE.MathUtils.degToRad(camera.fov);
@@ -769,6 +890,15 @@ function applyStyles() {
     let showLabel = false;
     if (S.dims) showLabel = anySel ? sel : status === 'current';
     o.label.visible = showLabel && o.group.visible;
+    o.label.element.classList.toggle('sel', sel);
+  });
+  S.cutObjs.forEach((o, pid) => {
+    const p = S.partById.get(pid);
+    const sel = S.selected.has(pid);
+    o.mat.color.set(p.material.colour);
+    o.mat.emissive.setRGB(0, 0, 0);
+    if (sel) { o.mat.color.lerp(theme.select, 0.55); o.mat.emissive.copy(theme.select); o.mat.emissiveIntensity = 0.2; }
+    o.edgeMat.color.copy(sel ? theme.select : theme.edge);
     o.label.element.classList.toggle('sel', sel);
   });
   // Selection bar
@@ -958,7 +1088,31 @@ function renderCut() {
     t.area += (r.length * r.width * r.quantity) / 1e6; t.len += (r.length * r.quantity) / 1000; t.pieces += r.quantity;
     totals.set(m.id, t);
   });
+  const stepParts = stepCutParts();
+  const groups = new Map();
+  stepParts.forEach((p) => {
+    const key = p.row ? p.row.id : p.id;
+    const g = groups.get(key) || { row: p.row, p, n: 0 };
+    g.n++; groups.set(key, g);
+  });
+  const stepTitle = S.step ? `Cuts for step ${S.steps[S.step - 1].number}` : 'Every piece to cut';
+  const stepTable = !stepParts.length
+    ? `<p class="muted">Nothing is cut in this step. Use Next or Prev to move to a step with cuts.</p>`
+    : `<table>
+      <thead><tr><th>Ref</th><th>Piece</th><th class="num">Qty</th><th class="num">L × W × T</th></tr></thead>
+      <tbody>${[...groups.values()].map((g) => `
+        <tr class="click ${g.row && S.selCut === g.row.id ? 'sel' : ''}" ${g.row ? `data-cut="${esc(g.row.id)}"` : `data-part="${esc(g.p.id)}"`} tabindex="0">
+          <td><b>${esc(g.row ? g.row.id : '')}</b></td>
+          <td>${esc(g.row ? g.row.name : g.p.name)}${g.row && g.row.notes ? `<span class="sub">${esc(g.row.notes)}</span>` : ''}</td>
+          <td class="num">${g.n}</td>
+          <td class="num">${num(g.p.length)} × ${num(g.p.width)} × ${num(g.p.thickness)}</td>
+        </tr>`).join('')}</tbody>
+    </table>`;
   el.innerHTML = `
+    <h3 style="margin-top:0">${esc(stepTitle)}</h3>
+    <p class="muted small">The 3D view shows these pieces laid out flat with their sizes (mm, length × width × thickness). Prev and Next move through the steps' cuts.</p>
+    ${stepTable}
+    <h3>Full cut list</h3>
     <p class="muted small">All sizes in mm: length × width × thickness. Tap a row to highlight the part.</p>
     <table>
       <thead><tr><th>Ref</th><th>Part</th><th class="num">Qty</th><th class="num">L × W × T</th></tr></thead>
@@ -1027,6 +1181,7 @@ function renderInfo() {
       <li><b>Pan:</b> drag with two fingers (or right mouse).</li>
       <li><b>Steps:</b> Prev / Next or the slider. Parts for the current step are in colour, earlier parts grey, later parts hidden. Step 0 is the finished build.</li>
       <li><b>Tap a part</b> for its size and cut-list entry. Tap empty space to clear.</li>
+      <li><b>Cut list tab:</b> the 3D view switches to the pieces cut in the current step, laid out flat with their sizes. Prev and Next step through the cuts; any other tab brings the build back.</li>
       <li><b>Exploded</b> pulls the parts apart; <b>Dimensions</b> shows overall sizes and labels the step's parts.</li>
       <li>On a computer you can also drag a project file onto the page, and use the ← → keys for steps.</li>
       <li>The last project you opened is remembered on this device.</li>
@@ -1067,6 +1222,7 @@ function setTab(name) {
   document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
   document.querySelectorAll('.content').forEach((c) => { c.hidden = c.id !== 'tab-' + name; });
   if (document.body.classList.contains('collapsed')) toggleCollapse(false);
+  updateCutView();
 }
 
 function setStep(n, opts = {}) {
@@ -1080,7 +1236,8 @@ function setStep(n, opts = {}) {
   $('#stepTitle').textContent = st ? `Step ${st.number}${st.title ? ': ' + st.title : ''}` : 'Overview – finished build';
   $('#stepCount').textContent = S.steps.length ? `${n} / ${S.steps.length}` : '';
   applyStyles(); buildDims(); renderAllDynamic();
-  if (!opts.keepTab) setTab('step');
+  if (S.cutView) updateCutView(true);
+  else if (!opts.keepTab) setTab('step');
   $('#tab-step').scrollTop = 0;
 }
 
@@ -1191,12 +1348,13 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   const ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
   raycaster.setFromCamera(ndc, camera);
   const meshes = [];
-  S.objs.forEach((o) => { if (o.group.visible && !o.mat.transparent) meshes.push(o.mesh); });
+  if (S.cutView) S.cutObjs.forEach((o) => { if (o.group.visible) meshes.push(o.mesh); });
+  else S.objs.forEach((o) => { if (o.group.visible && !o.mat.transparent) meshes.push(o.mesh); });
   const hit = raycaster.intersectObjects(meshes, false)[0];
   if (hit) {
     const pid = hit.object.userData.partId;
     if (S.selected.size === 1 && S.selected.has(pid) && !S.selCut && !S.selFix) clearSelection();
-    else select([pid], { source: 'model' });
+    else select([pid], { source: S.cutView ? 'cutview' : 'model' });
   } else clearSelection();
 });
 
