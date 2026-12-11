@@ -1747,7 +1747,7 @@
   },
   {
    "id": "F10",
-   "type": "PVA wood glue, D3",
+   "type": "Wood glue (PVA, D3)",
    "size": "1 litre",
    "quantity": 1,
    "joins": []
@@ -1865,7 +1865,7 @@
   {
    "number": 1,
    "title": "Base frame",
-   "instruction": "Cut the two 2400 mm long rails from 3.0 m lengths and four 924 mm cross rails from 2.4 m lengths, two per length (see the cutting plan in the Cut list tab). Square both ends of every piece, and check the 924 mm against the actual gap between your rails before cutting all four.\n- On a flat floor, stand the long rails on edge, 1000 mm apart outside to outside. Set the cross rails between them at 0, 880, 1800 and 2400 mm (880 rather than the guide's 800 – it widens the saw section so the saw fits between the legs).\n- Dry-fit first: clamp each joint and pre-drill two holes through the long rail into the cross rail.\n- One joint at a time: unclamp, spread PVA on the end of the cross rail, re-clamp and drive the two 5 × 80 mm screws.\n- While the glue is still wet (about 10 minutes), square the frame: diagonals equal within 2 mm. Then pre-drill and add a third screw at each joint.",
+   "instruction": "Cut the two 2400 mm long rails from 3.0 m lengths and four 924 mm cross rails from 2.4 m lengths, two per length (see the cutting plan in the Cut list tab). Square both ends of every piece, and check the 924 mm against the actual gap between your rails before cutting all four.\n- On a flat floor, stand the long rails on edge, 1000 mm apart outside to outside. Set the cross rails between them at 0, 880, 1800 and 2400 mm (880 rather than the guide's 800 – it widens the saw section so the saw fits between the legs).\n- Dry-fit first: clamp each joint and pre-drill two holes through the long rail into the cross rail.\n- One joint at a time: unclamp, spread wood glue on the end of the cross rail, re-clamp and drive the two 5 × 80 mm screws.\n- While the glue is still wet (about 10 minutes), square the frame: diagonals equal within 2 mm. Then pre-drill and add a third screw at each joint.",
    "tip": "Glue in end grain adds little strength – the screws do the work – but it stops the joints creaking.",
    "tools": [
     "Mitre saw or circular saw",
@@ -1893,7 +1893,7 @@
   {
    "number": 2,
    "title": "Castor pads and castors",
-   "instruction": "Turn the frame upside down – the pads and castors go on its underside.\n- Cut eight 120 × 120 mm pieces from the back-panel offcut (cut the back panel itself now, 2400 mm × leg length, and set it aside). Spread PVA between each pair and clamp them into four 36 mm pads. Leave the glue to set for an hour.\n- Hold a castor centred on each pad and mark its four bolt holes. Drill 9 mm holes right through.\n- On the face of the pad that will go against the frame, counterbore each hole about 20 mm wide and 6 mm deep, and tap an M8 coach bolt in from that side so its square neck bites into the OSB and its head sits below the surface.\n- Spread PVA on that face and fix the pad under the corner with four 5 × 80 mm screws into the rails, keeping clear of the bolts.\n- Fit each castor over its bolts, then a washer and nut on each, and tighten.",
+   "instruction": "Turn the frame upside down – the pads and castors go on its underside.\n- Cut eight 120 × 120 mm pieces from the back-panel offcut (cut the back panel itself now, 2400 mm × leg length, and set it aside). Spread wood glue between each pair and clamp them into four 36 mm pads. Leave the glue to set for an hour.\n- Hold a castor centred on each pad and mark its four bolt holes. Drill 9 mm holes right through.\n- On the face of the pad that will go against the frame, counterbore each hole about 20 mm wide and 6 mm deep, and tap an M8 coach bolt in from that side so its square neck bites into the OSB and its head sits below the surface.\n- Spread wood glue on that face and fix the pad under the corner with four 5 × 80 mm screws into the rails, keeping clear of the bolts.\n- Fit each castor over its bolts, then a washer and nut on each, and tighten.",
    "tip": "Fitting the bolts into the pad before it goes on means the square necks grip the wood. Bolted the other way, with the heads against the castor's steel plate, they would just spin.",
    "tools": [
     "Circular or track saw (OSB)",
@@ -1928,7 +1928,7 @@
   {
    "number": 3,
    "title": "Foot blocks and levelling feet",
-   "instruction": "With the frame still upside down, cut eight 120 mm pieces of CLS from offcuts (see the cutting plan).\n- Make four blocks: spread PVA on one face of each pair, press them together and drive two 5 × 70 mm screws near the ends, clear of the middle. Leave the glue to set.\n- Drill a 14 mm clearance hole through the middle of each block. On the face that will be at the bottom, counterbore to suit the T-nut's barrel and hammer the M12 T-nut in.\n- Glue each block, T-nut face outwards, to the underside of the long rail beside a castor, about 150 mm in from the corner. Fix it with two 5 × 120 mm screws through the block into the rail, clear of the hole.\n- Drill on through the hole about 25 mm into the rail, so the 100 mm thread can wind fully up. Screw a foot into each T-nut.\n- Turn the frame the right way up, roll it to its spot, wind the feet down until the wheels just lift, and level it both ways with the 1200 mm level.",
+   "instruction": "With the frame still upside down, cut eight 120 mm pieces of CLS from offcuts (see the cutting plan).\n- Make four blocks: spread wood glue on one face of each pair, press them together and drive two 5 × 70 mm screws near the ends, clear of the middle. Leave the glue to set.\n- Drill a 14 mm clearance hole through the middle of each block. On the face that will be at the bottom, counterbore to suit the T-nut's barrel and hammer the M12 T-nut in.\n- Glue each block, T-nut face outwards, to the underside of the long rail beside a castor, about 150 mm in from the corner. Fix it with two 5 × 120 mm screws through the block into the rail, clear of the hole.\n- Drill on through the hole about 25 mm into the rail, so the 100 mm thread can wind fully up. Screw a foot into each T-nut.\n- Turn the frame the right way up, roll it to its spot, wind the feet down until the wheels just lift, and level it both ways with the 1200 mm level.",
    "tip": "Mark the floor round each foot with tape so you can return to the same level spot.",
    "tools": [
     "Mitre saw",
@@ -1964,7 +1964,7 @@
   {
    "number": 4,
    "title": "Legs",
-   "instruction": "Cut all eight legs to your leg length from the 3.0 m and 2.4 m lengths in the cutting plan. Clamp them together and check they're identical.\n- Each leg stands inside the frame in the corner between a long rail and a cross rail, 89 mm face along the bench: at the left end and at 880 mm on the right-hand side of the cross rail, at 1800 mm and 2400 mm on the left-hand side.\n- Its bottom end is flush with the underside of the rails. At the ends it sits on the castor pad.\n- One leg at a time: spread PVA on the two faces that touch the long rail and the cross rail, and clamp the leg in place.\n- Check it's plumb on two faces, then drive two 5 × 70 mm screws through the long rail (an 80 mm screw would poke through the leg) and two 5 × 80 mm screws through the cross rail.\n- Re-check plumb before the glue grabs (about 10 minutes).",
+   "instruction": "Cut all eight legs to your leg length from the 3.0 m and 2.4 m lengths in the cutting plan. Clamp them together and check they're identical.\n- Each leg stands inside the frame in the corner between a long rail and a cross rail, 89 mm face along the bench: at the left end and at 880 mm on the right-hand side of the cross rail, at 1800 mm and 2400 mm on the left-hand side.\n- Its bottom end is flush with the underside of the rails. At the ends it sits on the castor pad.\n- One leg at a time: spread wood glue on the two faces that touch the long rail and the cross rail, and clamp the leg in place.\n- Check it's plumb on two faces, then drive two 5 × 70 mm screws through the long rail (an 80 mm screw would poke through the leg) and two 5 × 80 mm screws through the cross rail.\n- Re-check plumb before the glue grabs (about 10 minutes).",
    "tools": [
     "Mitre saw",
     "Clamps",
@@ -2017,7 +2017,7 @@
   {
    "number": 6,
    "title": "Top rails and router trimmers",
-   "instruction": "Check that all eight leg tops are level with each other (straight edge and level); trim any high one.\n- Cut the 2400 mm back top rail from a 3.0 m length, the 1520 mm front top rail from a 2.4 m length, and six 924 mm rails from 2.4 m lengths (four top cross rails, two router trimmers).\n- Back top rail: spread PVA on the outer faces of the back legs, clamp the rail flush with the leg tops, and fix it with two 5 × 70 mm screws into each leg.\n- Front top rail: the same, on the front legs from 880 mm to 2400 mm only.\n- Top cross rails at 880 mm (on the bench side of the 880 legs, clear of the saw body), 1340, 1800 and 2400 mm, flush with the tops. Two 5 × 80 mm screws through each long rail into each end.\n- Measure your router plate before fitting the trimmers. They go with their left faces at 1883 and 2180 mm, either side of the plate centre at 2050 mm, which keeps every dog hole clear of the rails. They're fixed the same way as the cross rails.",
+   "instruction": "Check that all eight leg tops are level with each other (straight edge and level); trim any high one.\n- Cut the 2400 mm back top rail from a 3.0 m length, the 1520 mm front top rail from a 2.4 m length, and six 924 mm rails from 2.4 m lengths (four top cross rails, two router trimmers).\n- Back top rail: spread wood glue on the outer faces of the back legs, clamp the rail flush with the leg tops, and fix it with two 5 × 70 mm screws into each leg.\n- Front top rail: the same, on the front legs from 880 mm to 2400 mm only.\n- Top cross rails at 880 mm (on the bench side of the 880 legs, clear of the saw body), 1340, 1800 and 2400 mm, flush with the tops. Two 5 × 80 mm screws through each long rail into each end.\n- Measure your router plate before fitting the trimmers. They go with their left faces at 1883 and 2180 mm, either side of the plate centre at 2050 mm, which keeps every dog hole clear of the rails. They're fixed the same way as the cross rails.",
    "warning": "Leave the saw section's front top rail and left-end top cross rail out – the saw's controls and extension need the space.",
    "tools": [
     "Mitre saw",
@@ -2050,7 +2050,7 @@
   {
    "number": 7,
    "title": "Back panel",
-   "instruction": "Square each section of the frame first (diagonals equal) – the back panel locks it.\n- Cut the 150 mm hose hole in the back panel before fitting it: behind the router bay, about 200 mm up from the bottom edge.\n- Spread PVA on the backs of the legs and the two back long rails. Offer the panel up, flush with the bottom of the rails, the leg tops and both ends, and fix it with 4 × 50 mm screws every 150 mm.",
+   "instruction": "Square each section of the frame first (diagonals equal) – the back panel locks it.\n- Cut the 150 mm hose hole in the back panel before fitting it: behind the router bay, about 200 mm up from the bottom edge.\n- Spread wood glue on the backs of the legs and the two back long rails. Offer the panel up, flush with the bottom of the rails, the leg tops and both ends, and fix it with 4 × 50 mm screws every 150 mm.",
    "tip": "Don't skip this – the back panel is what stops the frame racking.",
    "tools": [
     "150 mm hole saw or jigsaw",
@@ -2223,7 +2223,7 @@
   {
    "number": 15,
    "title": "NVR switch and router fence",
-   "instruction": "Screw the NVR paddle switch to the front rail of the router section, where you can knock it off with your knee. Plug the router into it and lock the router's own trigger on. Test it: pull the plug at the wall, restore power, and check the router does not restart until you press the switch.\n- Fence: cut a 600 × 100 mm face and base from the MDF offcut strips, with a 70 mm notch in the middle of each for the bit. Spread PVA along the base's edge, clamp the face on square, and screw through the face into the base with 4 × 50 mm screws. Glue and screw two triangular offcut braces behind.\n- Make a small open-backed box from offcuts behind the notch, glued and screwed with 4 × 30 mm screws, and fit the 35 mm spigot for the vac. Screw the 500 mm T-track offcut along the fence face with 4 × 16 mm screws.\n- Featherboards: cut two 300 mm CLS offcuts, angle one end at 30°, saw slots about 3 mm apart and 75 mm deep along the grain, and cut a slot for an M6 T-bolt in each.\n- Clamp the fence to the top with F-clamps at each end.",
+   "instruction": "Screw the NVR paddle switch to the front rail of the router section, where you can knock it off with your knee. Plug the router into it and lock the router's own trigger on. Test it: pull the plug at the wall, restore power, and check the router does not restart until you press the switch.\n- Fence: cut a 600 × 100 mm face and base from the MDF offcut strips, with a 70 mm notch in the middle of each for the bit. Spread wood glue along the base's edge, clamp the face on square, and screw through the face into the base with 4 × 50 mm screws. Glue and screw two triangular offcut braces behind.\n- Make a small open-backed box from offcuts behind the notch, glued and screwed with 4 × 30 mm screws, and fit the 35 mm spigot for the vac. Screw the 500 mm T-track offcut along the fence face with 4 × 16 mm screws.\n- Featherboards: cut two 300 mm CLS offcuts, angle one end at 30°, saw slots about 3 mm apart and 75 mm deep along the grain, and cut a slot for an M6 T-bolt in each.\n- Clamp the fence to the top with F-clamps at each end.",
    "tools": [
     "Jigsaw or saw",
     "Clamps and F-clamps",

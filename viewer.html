@@ -5288,7 +5288,7 @@ async function openBundled(url, name) {
   try {
     const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    openText(await res.text(), name);
+    openText(await res.text(), name, true, url);
   } catch (e) { showToast('Could not open ' + name + ' (' + e.message + ')', true); }
 }
 
@@ -5336,13 +5336,13 @@ function showToast(msg, error = false) {
   showToast.timer = setTimeout(() => t.classList.remove('show'), error ? 7000 : 3000);
 }
 
-function openText(text, label, remember = true) {
+function openText(text, label, remember = true, url = null) {
   let data;
   try { data = JSON.parse(text); }
   catch (e) { showToast('That file isn\'t a valid project file (JSON error: ' + e.message + ')', true); return false; }
   try { loadProject(data, label); }
   catch (e) { console.error(e); showToast('Could not open project: ' + e.message, true); return false; }
-  if (remember) { try { localStorage.setItem(STORE_KEY, JSON.stringify({ label, text })); } catch (e) { /* storage unavailable or full */ } }
+  if (remember) { try { localStorage.setItem(STORE_KEY, JSON.stringify({ label, text, url })); } catch (e) { /* storage unavailable or full */ } }
   showToast('Opened “' + S.project.name + '”' + (S.warnings.length ? ` – ${S.warnings.length} problem(s), see Info` : ''));
   return true;
 }
@@ -5469,6 +5469,27 @@ function frame(now) {
 }
 
 /* ---------------- start-up ---------------- */
+// Finds the up-to-date copy of a remembered project in the app's own project list:
+// by the address it was opened from, or – for copies saved before addresses were
+// kept – by project name. Returns null when offline or not hosted.
+async function freshBundledCopy(saved) {
+  if (!/^https?:$/.test(location.protocol)) return null;
+  try {
+    let url = saved.url, name = saved.label;
+    if (!url) {
+      const list = await (await fetch('projects/index.json', { cache: 'no-cache' })).json();
+      let savedName = '';
+      try { savedName = JSON.parse(saved.text).project?.name || ''; } catch (e) { /* ignore */ }
+      const hit = list.find((b) => b.name === saved.label || b.name === savedName);
+      if (!hit) return null;
+      url = hit.file; name = hit.name;
+    }
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) return null;
+    return { text: await res.text(), url, name };
+  } catch (e) { return null; }
+}
+
 async function start() {
   resize();
   requestAnimationFrame(frame);
@@ -5483,6 +5504,12 @@ async function start() {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { saved = null; }
     if (saved && saved.text) {
+      // A remembered copy of a project built into the app is refreshed from the app,
+      // so changes published since it was first opened always show.
+      const fresh = await freshBundledCopy(saved);
+      if (fresh && fresh.text !== saved.text) {
+        if (openText(fresh.text, fresh.name, true, fresh.url)) { showToast('Opened the latest version of “' + S.project.name + '”'); return; }
+      }
       try { loadProject(JSON.parse(saved.text), saved.label + ' (remembered)'); return; }
       catch (e) { /* fall back to sample */ }
     }
