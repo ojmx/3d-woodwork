@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench timber cut guide</title>
+<meta name="claude:search" content="A workshop cut guide for a workbench build: each delivered length of CLS timber and the dowel has a cutting diagram, the pieces to cut from it in order, and a checkbox per piece. A sheet of printable labels names every piece, its size and the build step it is used in. Also called a cutting list, cut sheet or board layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171512);--ink:light-dark(#1c1a17,#efe9df);--muted:light-dark(#6b645a,#a89f92);--line:light-dark(#e4ddd1,#38332c);--band:#23201c;--wood:#e2c08d;--wood2:#c99c5c;--hi:#f5c400;--panel:light-dark(#f6f2ea,#211e1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{background:var(--band);color:#f4efe6}
+.top h1{font-size:clamp(34px,6vw,52px)}
+.top p{max-width:68ch;color:#d9d1c4;margin:.6em 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+.facts div{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1}
+.facts small{display:block;font:13px Inter,sans-serif;color:#bdb3a4;margin-top:4px}
+.prog{margin-top:22px;height:12px;background:#3a352e;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--hi);transition:width .3s}
+#progtxt{font-size:14px;color:#d9d1c4;margin-top:6px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--wood2)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px;margin:0;padding:0;list-style:none}
+.rules li{border-top:3px solid var(--wood);padding-top:10px}
+.rules strong{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.board{background:var(--panel);border-radius:14px;padding:16px 18px;break-inside:avoid}
+.board header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.board h3{font-size:40px}
+.board header p{margin:0;color:var(--muted)}
+.bar{display:flex;height:34px;margin:12px 0 6px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar b{background:linear-gradient(180deg,var(--wood),var(--wood2));display:flex;align-items:center;justify-content:center;color:#2b2116;font:700 15px "Barlow Condensed",sans-serif;border-inline:1px solid #8a6a3c}
+.bar i.w{background:#b8a58a}.bar i.k{background:#1c1a17}.bar i.o{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(0,0,0,.12) 6px 8px)}
+ol{list-style:none;margin:8px 0 0;padding:0}
+ol li{border-top:1px solid var(--line)}
+ol label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#b07a2e}
+.code{font:700 20px "Barlow Condensed",sans-serif;background:var(--hi);color:#1c1a17;border-radius:4px;padding:0 6px;flex:none}
+.what small{display:block;color:var(--muted);font-size:13px}
+li:has(input:checked) .what{opacity:.5;text-decoration:line-through}
+.off{color:var(--muted);font-size:14px;margin:8px 0 0}
+.sheets{background:var(--panel)}
+.sheets ul{margin:0;padding-left:20px;max-width:80ch}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.lab{border:2px dashed var(--wood2);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:1px;font-size:14px;break-inside:avoid}
+.lab .lc{font:700 28px "Barlow Condensed",sans-serif;line-height:1}
+.lab strong{font-size:15px}
+.lab .stg{color:var(--muted);font-size:13px}
+@media print{nav,.prog,#progtxt,input{display:none}.top{background:none;color:#000}.top p,.facts small{color:#333}.board{background:none;border:1px solid #999}body{background:#fff;color:#000}.labs{grid-template-columns:repeat(3,1fr)}#labels{break-before:page}}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<section class="band top">
+<h1>Workbench timber cut guide</h1>
+<p>Cut every delivered length into its pieces, write the code and step on each piece as you go, and stack them by step. Tick each piece once it's cut and labelled.</p>
+<div class="facts">
+<div>4<small>3.0 m CLS lengths (A1–A4)</small></div>
+<div>10<small>2.4 m CLS lengths (B1–B10), plus any spares left whole</small></div>
+<div>1<small>1 m dowel (D1)</small></div>
+<div>44<small>pieces to cut and label</small></div>
+</div>
+<div class="prog"><i id="bar"></i></div><div id="progtxt">0 of 44 pieces cut</div>
+</section>
+<nav aria-label="Sections"><a href="#before">Before you cut</a><a href="#A1">3.0 m lengths</a><a href="#B1">2.4 m lengths</a><a href="#D1">Dowel</a><a href="#sheets">Sheets</a><a href="#labels">Labels</a></nav>
+<section class="band" id="before">
+<h2>Before you cut</h2>
+<ul class="rules">
+<li><strong>Pick lengths for the long pieces</strong>Sight along every length. Use the straightest 3.0 m lengths for A1 and A2 (bottom long rails) and the straightest 2.4 m lengths for B1, B2 and B4 (legs and front top rail). Twisted or bowed ones become cross rails or the spare.</li>
+<li><strong>Square first, then measure</strong>Take about 10 mm off one end of each length to square it, then measure every piece from a freshly squared end. Each saw cut takes about 3 mm, already allowed for.</li>
+<li><strong>Legs are cut 15 mm long</strong>Cut them at 968 mm and trim all eight together to 953 mm in step 4, once you've mocked up the 1150 mm height. If the height is settled, cut them at 953 mm now.</li>
+<li><strong>Check the cross-rail length</strong>924 mm is 1000 mm minus two 38 mm rails. Measure the thickness of two of your lengths first: if they're not 38 mm, cut cross rails and cleats to 1000 minus both thicknesses.</li>
+<li><strong>Label on the face that will be hidden</strong>Write the code and step in pencil on an inside face or end, so the marks don't show. Use the labels at the bottom if you'd rather print and tape them on.</li>
+<li><strong>Store by step</strong>Bundle and tape the pieces for each step together. Small pieces (foot blocks, featherboards, guide blocks, bench dogs) go in one labelled box.</li>
+</ul>
+</section>
+<section class="band"><h2>3.0 m lengths</h2><div class="grid"><article class="board" id="A1">
+<header><h3>A1</h3><p>3.0 m CLS · <em>Straightest 3.0 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for A1"><i class="w" style="width:0.33%"></i><b style="width:80.00%" title="A1-a"><span>a</span></b><i class="k" style="width:0.10%"></i><b style="width:15.00%" title="A1-b"><span>b</span></b><i class="k" style="width:0.10%"></i><i class="o" style="width:4.47%"></i></div>
+<ol><li><label><input type="checkbox" id="c-A1-a"><span class="code">A1-a</span>
+<span class="what"><strong>2,400 mm</strong> Bottom long rail – front<small>Step 1 · Base frame</small></span></label></li><li><label><input type="checkbox" id="c-A1-b"><span class="code">A1-b</span>
+<span class="what"><strong>450 mm</strong> Vice-jaw piece<small>Step 9 · Upper top layer – Glued up in step 9, fitted in step 10</small></span></label></li></ol>
+<p class="off">Offcut about 134 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="A2">
+<header><h3>A2</h3><p>3.0 m CLS · <em>Second straightest 3.0 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for A2"><i class="w" style="width:0.33%"></i><b style="width:80.00%" title="A2-a"><span>a</span></b><i class="k" style="width:0.10%"></i><b style="width:15.00%" title="A2-b"><span>b</span></b><i class="k" style="width:0.10%"></i><i class="o" style="width:4.47%"></i></div>
+<ol><li><label><input type="checkbox" id="c-A2-a"><span class="code">A2-a</span>
+<span class="what"><strong>2,400 mm</strong> Bottom long rail – back<small>Step 1 · Base frame</small></span></label></li><li><label><input type="checkbox" id="c-A2-b"><span class="code">A2-b</span>
+<span class="what"><strong>450 mm</strong> Vice-jaw piece<small>Step 9 · Upper top layer – Glued up in step 9, fitted in step 10</small></span></label></li></ol>
+<p class="off">Offcut about 134 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="A3">
+<header><h3>A3</h3><p>3.0 m CLS · <em>3.0 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for A3"><i class="w" style="width:0.33%"></i><b style="width:80.00%" title="A3-a"><span>a</span></b><i class="k" style="width:0.10%"></i><b style="width:4.00%" title="A3-b"><span>b</span></b><i class="k" style="width:0.10%"></i><b style="width:4.00%" title="A3-c"><span>c</span></b><i class="k" style="width:0.10%"></i><b style="width:4.00%" title="A3-d"><span>d</span></b><i class="k" style="width:0.10%"></i><b style="width:4.00%" title="A3-e"><span>e</span></b><i class="k" style="width:0.10%"></i><i class="o" style="width:3.17%"></i></div>
+<ol><li><label><input type="checkbox" id="c-A3-a"><span class="code">A3-a</span>
+<span class="what"><strong>2,400 mm</strong> Top long rail – back<small>Step 6 · Top rails and router trimmers</small></span></label></li><li><label><input type="checkbox" id="c-A3-b"><span class="code">A3-b</span>
+<span class="what"><strong>120 mm</strong> Foot-block piece<small>Step 3 · Foot blocks and levelling feet</small></span></label></li><li><label><input type="checkbox" id="c-A3-c"><span class="code">A3-c</span>
+<span class="what"><strong>120 mm</strong> Foot-block piece<small>Step 3 · Foot blocks and levelling feet</small></span></label></li><li><label><input type="checkbox" id="c-A3-d"><span class="code">A3-d</span>
+<span class="what"><strong>120 mm</strong> Foot-block piece<small>Step 3 · Foot blocks and levelling feet</small></span></label></li><li><label><input type="checkbox" id="c-A3-e"><span class="code">A3-e</span>
+<span class="what"><strong>120 mm</strong> Foot-block piece<small>Step 3 · Foot blocks and levelling feet</small></span></label></li></ol>
+<p class="off">Offcut about 95 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="A4">
+<header><h3>A4</h3><p>3.0 m CLS · <em>3.0 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for A4"><i class="w" style="width:0.33%"></i><b style="width:32.27%" title="A4-a"><span>a</span></b><i class="k" style="width:0.10%"></i><b style="width:32.27%" title="A4-b"><span>b</span></b><i class="k" style="width:0.10%"></i><b style="width:32.27%" title="A4-c"><span>c</span></b><i class="k" style="width:0.10%"></i><i class="o" style="width:2.57%"></i></div>
+<ol><li><label><input type="checkbox" id="c-A4-a"><span class="code">A4-a</span>
+<span class="what"><strong>968 mm</strong> Leg<small>Step 4 · Legs – Cut 968, trim to 953 in step 4</small></span></label></li><li><label><input type="checkbox" id="c-A4-b"><span class="code">A4-b</span>
+<span class="what"><strong>968 mm</strong> Leg<small>Step 4 · Legs – Cut 968, trim to 953 in step 4</small></span></label></li><li><label><input type="checkbox" id="c-A4-c"><span class="code">A4-c</span>
+<span class="what"><strong>968 mm</strong> Leg<small>Step 4 · Legs – Cut 968, trim to 953 in step 4</small></span></label></li></ol>
+<p class="off">Offcut about 77 mm – keep it for packers and test cuts.</p>
+</article></div></section>
+<section class="band"><h2>2.4 m lengths</h2><div class="grid"><article class="board" id="B1">
+<header><h3>B1</h3><p>2.4 m CLS · <em>A straight 2.4 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for B1"><i class="w" style="width:0.42%"></i><b style="width:40.33%" title="B1-a"><span>a</span></b><i class="k" style="width:0.12%"></i><b style="width:40.33%" title="B1-b"><span>b</span></b><i class="k" style="width:0.12%"></i><i class="o" style="width:18.67%"></i></div>
+<ol><li><label><input type="checkbox" id="c-B1-a"><span class="code">B1-a</span>
+<span class="what"><strong>968 mm</strong> Leg<small>Step 4 · Legs – Cut 968, trim to 953 in step 4</small></span></label></li><li><label><input type="checkbox" id="c-B1-b"><span class="code">B1-b</span>
+<span class="what"><strong>968 mm</strong> Leg<small>Step 4 · Legs – Cut 968, trim to 953 in step 4</small></span></label></li></ol>
+<p class="off">Offcut about 448 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="B2">
+<header><h3>B2</h3><p>2.4 m CLS · <em>A straight 2.4 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for B2"><i class="w" style="width:0.42%"></i><b style="width:40.33%" title="B2-a"><span>a</span></b><i class="k" style="width:0.12%"></i><b style="width:40.33%" title="B2-b"><span>b</span></b><i class="k" style="width:0.12%"></i><i class="o" style="width:18.67%"></i></div>
+<ol><li><label><input type="checkbox" id="c-B2-a"><span class="code">B2-a</span>
+<span class="what"><strong>968 mm</strong> Leg<small>Step 4 · Legs – Cut 968, trim to 953 in step 4</small></span></label></li><li><label><input type="checkbox" id="c-B2-b"><span class="code">B2-b</span>
+<span class="what"><strong>968 mm</strong> Leg<small>Step 4 · Legs – Cut 968, trim to 953 in step 4</small></span></label></li></ol>
+<p class="off">Offcut about 448 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="B3">
+<header><h3>B3</h3><p>2.4 m CLS · <em>2.4 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for B3"><i class="w" style="width:0.42%"></i><b style="width:40.33%" title="B3-a"><span>a</span></b><i class="k" style="width:0.12%"></i><b style="width:5.00%" title="B3-b"><span>b</span></b><i class="k" style="width:0.12%"></i><b style="width:5.00%" title="B3-c"><span>c</span></b><i class="k" style="width:0.12%"></i><b style="width:12.50%" title="B3-d"><span>d</span></b><i class="k" style="width:0.12%"></i><b style="width:12.50%" title="B3-e"><span>e</span></b><i class="k" style="width:0.12%"></i><i class="o" style="width:23.62%"></i></div>
+<ol><li><label><input type="checkbox" id="c-B3-a"><span class="code">B3-a</span>
+<span class="what"><strong>968 mm</strong> Leg<small>Step 4 · Legs – Cut 968, trim to 953 in step 4</small></span></label></li><li><label><input type="checkbox" id="c-B3-b"><span class="code">B3-b</span>
+<span class="what"><strong>120 mm</strong> Foot-block piece<small>Step 3 · Foot blocks and levelling feet</small></span></label></li><li><label><input type="checkbox" id="c-B3-c"><span class="code">B3-c</span>
+<span class="what"><strong>120 mm</strong> Foot-block piece<small>Step 3 · Foot blocks and levelling feet</small></span></label></li><li><label><input type="checkbox" id="c-B3-d"><span class="code">B3-d</span>
+<span class="what"><strong>300 mm</strong> Featherboard<small>Step 15 · NVR switch and router fence</small></span></label></li><li><label><input type="checkbox" id="c-B3-e"><span class="code">B3-e</span>
+<span class="what"><strong>300 mm</strong> Featherboard<small>Step 15 · NVR switch and router fence</small></span></label></li></ol>
+<p class="off">Offcut about 567 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="B4">
+<header><h3>B4</h3><p>2.4 m CLS · <em>A straight 2.4 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for B4"><i class="w" style="width:0.42%"></i><b style="width:63.33%" title="B4-a"><span>a</span></b><i class="k" style="width:0.12%"></i><b style="width:5.00%" title="B4-b"><span>b</span></b><i class="k" style="width:0.12%"></i><b style="width:5.00%" title="B4-c"><span>c</span></b><i class="k" style="width:0.12%"></i><b style="width:6.25%" title="B4-d"><span>d</span></b><i class="k" style="width:0.12%"></i><b style="width:6.25%" title="B4-e"><span>e</span></b><i class="k" style="width:0.12%"></i><i class="o" style="width:13.12%"></i></div>
+<ol><li><label><input type="checkbox" id="c-B4-a"><span class="code">B4-a</span>
+<span class="what"><strong>1,520 mm</strong> Front top rail<small>Step 6 · Top rails and router trimmers</small></span></label></li><li><label><input type="checkbox" id="c-B4-b"><span class="code">B4-b</span>
+<span class="what"><strong>120 mm</strong> Foot-block piece<small>Step 3 · Foot blocks and levelling feet</small></span></label></li><li><label><input type="checkbox" id="c-B4-c"><span class="code">B4-c</span>
+<span class="what"><strong>120 mm</strong> Foot-block piece<small>Step 3 · Foot blocks and levelling feet</small></span></label></li><li><label><input type="checkbox" id="c-B4-d"><span class="code">B4-d</span>
+<span class="what"><strong>150 mm</strong> Drilling-guide block<small>Step 11 · T-track groove and dog holes</small></span></label></li><li><label><input type="checkbox" id="c-B4-e"><span class="code">B4-e</span>
+<span class="what"><strong>150 mm</strong> Drilling-guide block<small>Step 11 · T-track groove and dog holes</small></span></label></li></ol>
+<p class="off">Offcut about 315 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="B5">
+<header><h3>B5</h3><p>2.4 m CLS · <em>2.4 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for B5"><i class="w" style="width:0.42%"></i><b style="width:38.50%" title="B5-a"><span>a</span></b><i class="k" style="width:0.12%"></i><b style="width:38.50%" title="B5-b"><span>b</span></b><i class="k" style="width:0.12%"></i><i class="o" style="width:22.33%"></i></div>
+<ol><li><label><input type="checkbox" id="c-B5-a"><span class="code">B5-a</span>
+<span class="what"><strong>924 mm</strong> Bottom cross rail<small>Step 1 · Base frame</small></span></label></li><li><label><input type="checkbox" id="c-B5-b"><span class="code">B5-b</span>
+<span class="what"><strong>924 mm</strong> Bottom cross rail<small>Step 1 · Base frame</small></span></label></li></ol>
+<p class="off">Offcut about 536 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="B6">
+<header><h3>B6</h3><p>2.4 m CLS · <em>2.4 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for B6"><i class="w" style="width:0.42%"></i><b style="width:38.50%" title="B6-a"><span>a</span></b><i class="k" style="width:0.12%"></i><b style="width:38.50%" title="B6-b"><span>b</span></b><i class="k" style="width:0.12%"></i><i class="o" style="width:22.33%"></i></div>
+<ol><li><label><input type="checkbox" id="c-B6-a"><span class="code">B6-a</span>
+<span class="what"><strong>924 mm</strong> Bottom cross rail<small>Step 1 · Base frame</small></span></label></li><li><label><input type="checkbox" id="c-B6-b"><span class="code">B6-b</span>
+<span class="what"><strong>924 mm</strong> Bottom cross rail<small>Step 1 · Base frame</small></span></label></li></ol>
+<p class="off">Offcut about 536 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="B7">
+<header><h3>B7</h3><p>2.4 m CLS · <em>2.4 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for B7"><i class="w" style="width:0.42%"></i><b style="width:38.50%" title="B7-a"><span>a</span></b><i class="k" style="width:0.12%"></i><b style="width:38.50%" title="B7-b"><span>b</span></b><i class="k" style="width:0.12%"></i><i class="o" style="width:22.33%"></i></div>
+<ol><li><label><input type="checkbox" id="c-B7-a"><span class="code">B7-a</span>
+<span class="what"><strong>924 mm</strong> Top cross rail<small>Step 6 · Top rails and router trimmers</small></span></label></li><li><label><input type="checkbox" id="c-B7-b"><span class="code">B7-b</span>
+<span class="what"><strong>924 mm</strong> Top cross rail<small>Step 6 · Top rails and router trimmers</small></span></label></li></ol>
+<p class="off">Offcut about 536 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="B8">
+<header><h3>B8</h3><p>2.4 m CLS · <em>2.4 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for B8"><i class="w" style="width:0.42%"></i><b style="width:38.50%" title="B8-a"><span>a</span></b><i class="k" style="width:0.12%"></i><b style="width:38.50%" title="B8-b"><span>b</span></b><i class="k" style="width:0.12%"></i><i class="o" style="width:22.33%"></i></div>
+<ol><li><label><input type="checkbox" id="c-B8-a"><span class="code">B8-a</span>
+<span class="what"><strong>924 mm</strong> Top cross rail<small>Step 6 · Top rails and router trimmers</small></span></label></li><li><label><input type="checkbox" id="c-B8-b"><span class="code">B8-b</span>
+<span class="what"><strong>924 mm</strong> Top cross rail<small>Step 6 · Top rails and router trimmers</small></span></label></li></ol>
+<p class="off">Offcut about 536 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="B9">
+<header><h3>B9</h3><p>2.4 m CLS · <em>2.4 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for B9"><i class="w" style="width:0.42%"></i><b style="width:38.50%" title="B9-a"><span>a</span></b><i class="k" style="width:0.12%"></i><b style="width:38.50%" title="B9-b"><span>b</span></b><i class="k" style="width:0.12%"></i><i class="o" style="width:22.33%"></i></div>
+<ol><li><label><input type="checkbox" id="c-B9-a"><span class="code">B9-a</span>
+<span class="what"><strong>924 mm</strong> Router trimmer<small>Step 6 · Top rails and router trimmers</small></span></label></li><li><label><input type="checkbox" id="c-B9-b"><span class="code">B9-b</span>
+<span class="what"><strong>924 mm</strong> Router trimmer<small>Step 6 · Top rails and router trimmers</small></span></label></li></ol>
+<p class="off">Offcut about 536 mm – keep it for packers and test cuts.</p>
+</article><article class="board" id="B10">
+<header><h3>B10</h3><p>2.4 m CLS · <em>2.4 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for B10"><i class="w" style="width:0.42%"></i><b style="width:38.50%" title="B10-a"><span>a</span></b><i class="k" style="width:0.12%"></i><b style="width:38.50%" title="B10-b"><span>b</span></b><i class="k" style="width:0.12%"></i><i class="o" style="width:22.33%"></i></div>
+<ol><li><label><input type="checkbox" id="c-B10-a"><span class="code">B10-a</span>
+<span class="what"><strong>924 mm</strong> Saw-shelf cleat<small>Step 16 · Saw cleats and shelf</small></span></label></li><li><label><input type="checkbox" id="c-B10-b"><span class="code">B10-b</span>
+<span class="what"><strong>924 mm</strong> Saw-shelf cleat<small>Step 16 · Saw cleats and shelf</small></span></label></li></ol>
+<p class="off">Offcut about 536 mm – keep it for packers and test cuts.</p>
+</article></div>
+<p class="off">If you bought more than ten 2.4 m lengths, leave the rest whole as spares for a split or twisted piece.</p></section>
+<section class="band"><h2>Dowel</h2><div class="grid"><article class="board" id="D1">
+<header><h3>D1</h3><p>1 m dowel · <em>20 mm hardwood dowel, 1 m</em></p></header>
+<div class="bar" role="img" aria-label="Cutting layout for D1"><i class="w" style="width:1.00%"></i><b style="width:10.00%" title="D1-a"><span>a</span></b><i class="k" style="width:0.30%"></i><b style="width:10.00%" title="D1-b"><span>b</span></b><i class="k" style="width:0.30%"></i><b style="width:10.00%" title="D1-c"><span>c</span></b><i class="k" style="width:0.30%"></i><b style="width:10.00%" title="D1-d"><span>d</span></b><i class="k" style="width:0.30%"></i><b style="width:10.00%" title="D1-e"><span>e</span></b><i class="k" style="width:0.30%"></i><b style="width:10.00%" title="D1-f"><span>f</span></b><i class="k" style="width:0.30%"></i><i class="o" style="width:37.20%"></i></div>
+<ol><li><label><input type="checkbox" id="c-D1-a"><span class="code">D1-a</span>
+<span class="what"><strong>100 mm</strong> Bench dog<small>Step 11 · T-track groove and dog holes</small></span></label></li><li><label><input type="checkbox" id="c-D1-b"><span class="code">D1-b</span>
+<span class="what"><strong>100 mm</strong> Bench dog<small>Step 11 · T-track groove and dog holes</small></span></label></li><li><label><input type="checkbox" id="c-D1-c"><span class="code">D1-c</span>
+<span class="what"><strong>100 mm</strong> Bench dog<small>Step 11 · T-track groove and dog holes</small></span></label></li><li><label><input type="checkbox" id="c-D1-d"><span class="code">D1-d</span>
+<span class="what"><strong>100 mm</strong> Bench dog<small>Step 11 · T-track groove and dog holes</small></span></label></li><li><label><input type="checkbox" id="c-D1-e"><span class="code">D1-e</span>
+<span class="what"><strong>100 mm</strong> Bench dog<small>Step 11 · T-track groove and dog holes</small></span></label></li><li><label><input type="checkbox" id="c-D1-f"><span class="code">D1-f</span>
+<span class="what"><strong>100 mm</strong> Bench dog<small>Step 11 · T-track groove and dog holes</small></span></label></li></ol>
+<p class="off">Offcut about 372 mm – keep it for packers and test cuts.</p>
+</article></div></section>
+<section class="band sheets" id="sheets">
+<h2>Sheets: leave them whole for now</h2>
+<ul>
+<li>MDF: if the merchant has already cut both sheets to 2400 × 1018 mm, they're final. Store them flat on battens. Their saw and router openings are cut in step 8.</li>
+<li>OSB: keep both sheets whole until the frame is built. The back panel's height is your leg length, and the shelves are notched round the legs where they actually end up. Cut them in steps 2 and 5.</li>
+<li>Store sheets flat on at least three level battens. Leaning them against a wall makes them bow.</li>
+</ul>
+</section>
+<section class="band" id="labels">
+<h2>Labels</h2>
+<p class="off" style="margin:-6px 0 14px">One per piece: print this section (it starts on a new page), cut along the dashed lines and tape each label on, or copy the code and step onto the wood in pencil.</p>
+<div class="labs"><div class="lab"><span class="lc">A1-a</span><strong>Bottom long rail – front</strong><span>2,400 × 89 × 38 mm</span><span>Step 1 · Base frame</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">A1-b</span><strong>Vice-jaw piece</strong><span>450 × 89 × 38 mm</span><span>Step 9 · Upper top layer</span><span class="stg">Build guide stage 3</span></div><div class="lab"><span class="lc">A2-a</span><strong>Bottom long rail – back</strong><span>2,400 × 89 × 38 mm</span><span>Step 1 · Base frame</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">A2-b</span><strong>Vice-jaw piece</strong><span>450 × 89 × 38 mm</span><span>Step 9 · Upper top layer</span><span class="stg">Build guide stage 3</span></div><div class="lab"><span class="lc">A3-a</span><strong>Top long rail – back</strong><span>2,400 × 89 × 38 mm</span><span>Step 6 · Top rails and router trimmers</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">A3-b</span><strong>Foot-block piece</strong><span>120 × 89 × 38 mm</span><span>Step 3 · Foot blocks and levelling feet</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">A3-c</span><strong>Foot-block piece</strong><span>120 × 89 × 38 mm</span><span>Step 3 · Foot blocks and levelling feet</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">A3-d</span><strong>Foot-block piece</strong><span>120 × 89 × 38 mm</span><span>Step 3 · Foot blocks and levelling feet</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">A3-e</span><strong>Foot-block piece</strong><span>120 × 89 × 38 mm</span><span>Step 3 · Foot blocks and levelling feet</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">A4-a</span><strong>Leg</strong><span>968 × 89 × 38 mm</span><span>Step 4 · Legs</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">A4-b</span><strong>Leg</strong><span>968 × 89 × 38 mm</span><span>Step 4 · Legs</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">A4-c</span><strong>Leg</strong><span>968 × 89 × 38 mm</span><span>Step 4 · Legs</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B1-a</span><strong>Leg</strong><span>968 × 89 × 38 mm</span><span>Step 4 · Legs</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B1-b</span><strong>Leg</strong><span>968 × 89 × 38 mm</span><span>Step 4 · Legs</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B2-a</span><strong>Leg</strong><span>968 × 89 × 38 mm</span><span>Step 4 · Legs</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B2-b</span><strong>Leg</strong><span>968 × 89 × 38 mm</span><span>Step 4 · Legs</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B3-a</span><strong>Leg</strong><span>968 × 89 × 38 mm</span><span>Step 4 · Legs</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B3-b</span><strong>Foot-block piece</strong><span>120 × 89 × 38 mm</span><span>Step 3 · Foot blocks and levelling feet</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">B3-c</span><strong>Foot-block piece</strong><span>120 × 89 × 38 mm</span><span>Step 3 · Foot blocks and levelling feet</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">B3-d</span><strong>Featherboard</strong><span>300 × 89 × 38 mm</span><span>Step 15 · NVR switch and router fence</span><span class="stg">Build guide stage 6</span></div><div class="lab"><span class="lc">B3-e</span><strong>Featherboard</strong><span>300 × 89 × 38 mm</span><span>Step 15 · NVR switch and router fence</span><span class="stg">Build guide stage 6</span></div><div class="lab"><span class="lc">B4-a</span><strong>Front top rail</strong><span>1,520 × 89 × 38 mm</span><span>Step 6 · Top rails and router trimmers</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B4-b</span><strong>Foot-block piece</strong><span>120 × 89 × 38 mm</span><span>Step 3 · Foot blocks and levelling feet</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">B4-c</span><strong>Foot-block piece</strong><span>120 × 89 × 38 mm</span><span>Step 3 · Foot blocks and levelling feet</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">B4-d</span><strong>Drilling-guide block</strong><span>150 × 89 × 38 mm</span><span>Step 11 · T-track groove and dog holes</span><span class="stg">Build guide stage 5</span></div><div class="lab"><span class="lc">B4-e</span><strong>Drilling-guide block</strong><span>150 × 89 × 38 mm</span><span>Step 11 · T-track groove and dog holes</span><span class="stg">Build guide stage 5</span></div><div class="lab"><span class="lc">B5-a</span><strong>Bottom cross rail</strong><span>924 × 89 × 38 mm</span><span>Step 1 · Base frame</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">B5-b</span><strong>Bottom cross rail</strong><span>924 × 89 × 38 mm</span><span>Step 1 · Base frame</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">B6-a</span><strong>Bottom cross rail</strong><span>924 × 89 × 38 mm</span><span>Step 1 · Base frame</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">B6-b</span><strong>Bottom cross rail</strong><span>924 × 89 × 38 mm</span><span>Step 1 · Base frame</span><span class="stg">Build guide stage 1</span></div><div class="lab"><span class="lc">B7-a</span><strong>Top cross rail</strong><span>924 × 89 × 38 mm</span><span>Step 6 · Top rails and router trimmers</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B7-b</span><strong>Top cross rail</strong><span>924 × 89 × 38 mm</span><span>Step 6 · Top rails and router trimmers</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B8-a</span><strong>Top cross rail</strong><span>924 × 89 × 38 mm</span><span>Step 6 · Top rails and router trimmers</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B8-b</span><strong>Top cross rail</strong><span>924 × 89 × 38 mm</span><span>Step 6 · Top rails and router trimmers</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B9-a</span><strong>Router trimmer</strong><span>924 × 89 × 38 mm</span><span>Step 6 · Top rails and router trimmers</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B9-b</span><strong>Router trimmer</strong><span>924 × 89 × 38 mm</span><span>Step 6 · Top rails and router trimmers</span><span class="stg">Build guide stage 2</span></div><div class="lab"><span class="lc">B10-a</span><strong>Saw-shelf cleat</strong><span>924 × 89 × 38 mm</span><span>Step 16 · Saw cleats and shelf</span><span class="stg">Build guide stage 7</span></div><div class="lab"><span class="lc">B10-b</span><strong>Saw-shelf cleat</strong><span>924 × 89 × 38 mm</span><span>Step 16 · Saw cleats and shelf</span><span class="stg">Build guide stage 7</span></div><div class="lab"><span class="lc">D1-a</span><strong>Bench dog</strong><span>100 mm × Ø20 mm</span><span>Step 11 · T-track groove and dog holes</span><span class="stg">Build guide stage 5</span></div><div class="lab"><span class="lc">D1-b</span><strong>Bench dog</strong><span>100 mm × Ø20 mm</span><span>Step 11 · T-track groove and dog holes</span><span class="stg">Build guide stage 5</span></div><div class="lab"><span class="lc">D1-c</span><strong>Bench dog</strong><span>100 mm × Ø20 mm</span><span>Step 11 · T-track groove and dog holes</span><span class="stg">Build guide stage 5</span></div><div class="lab"><span class="lc">D1-d</span><strong>Bench dog</strong><span>100 mm × Ø20 mm</span><span>Step 11 · T-track groove and dog holes</span><span class="stg">Build guide stage 5</span></div><div class="lab"><span class="lc">D1-e</span><strong>Bench dog</strong><span>100 mm × Ø20 mm</span><span>Step 11 · T-track groove and dog holes</span><span class="stg">Build guide stage 5</span></div><div class="lab"><span class="lc">D1-f</span><strong>Bench dog</strong><span>100 mm × Ø20 mm</span><span>Step 11 · T-track groove and dog holes</span><span class="stg">Build guide stage 5</span></div></div>
+</section>
+<script>
+{
+const boxes = [...document.querySelectorAll('input[type=checkbox]')];
+const KEY = 'workbench-cut-guide';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+const show = () => {
+  const n = boxes.filter((b) => b.checked).length;
+  document.getElementById('bar').style.width = (n / boxes.length * 100) + '%';
+  document.getElementById('progtxt').textContent = n + ' of ' + boxes.length + ' pieces cut';
+};
+boxes.forEach((b) => {
+  if (saved[b.id]) b.checked = true;
+  b.addEventListener('change', () => {
+    saved[b.id] = b.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* not available */ }
+    show();
+  });
+});
+show();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
